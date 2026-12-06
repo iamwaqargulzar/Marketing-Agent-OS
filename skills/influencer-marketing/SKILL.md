@@ -3,7 +3,7 @@ name: influencer-marketing
 description: "When the user wants creator, influencer, or ambassador partnerships, or asks which creators fit, what to pay, which rights to buy, or whether a sponsorship worked: vetting, contracts, briefs, UGC, newsletter and podcast sponsorships, FTC disclosure. For affiliate payouts, see referrals. For community advocacy, see community-marketing. For creator content as ads, see ad-creative."
 license: MIT AND Apache-2.0
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   domain: "influencer"
   provenance: "source-d"
 ---
@@ -193,7 +193,7 @@ For the community-led, unpaid advocate end of this (badges, recognition, communi
 
 For implementation, see the [tools registry](references/shared/tools-REGISTRY.md).
 
-| Tool | Best for | Guide |
+| Tool | Fits | Guide |
 |------|----------|-------|
 | **SparkToro** | Audience intelligence — where your ICP actually pays attention, and vetting a creator's real audience | [sparktoro.md](references/shared/tools-integrations-sparktoro.md) |
 

@@ -25,7 +25,10 @@ MARKDOWN_LINK = re.compile(r"\]\(([^()\s]+)\)")
 UPSTREAM_NAME = re.compile(r"aaron|zubair|trabzada|agrici|corey|haines|marketingskills|claude-seo|geo-seo-claude|CLAUDE_PLUGIN_ROOT", re.I)
 # Credit that a license or an honest citation requires stays where it is.
 ATTRIBUTION = re.compile(r"©|CC BY|\(MIT\)|Founding Marketing|citing Grammarly|Aaron Ross|Haines Index|^Source: github\.com|built on \[")
-PROMOTION = re.compile(r"skool\.com/ai-marketing|magistermarketing|Verified Partner|marketing-skills\.com/sponsorship|◆")
+PROMOTION = re.compile(
+    r"skool\.com/ai-marketing|magistermarketing|Verified Partner|marketing-skills\.com/sponsorship|◆"
+    r"|\bhouse tool\b|built by this (?:repository|library)['’]s maintainer", re.I
+)
 
 
 def digest(path: Path) -> str:

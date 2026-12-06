@@ -3,7 +3,7 @@ name: onboarding
 description: "When the user wants better onboarding and activation, or asks why new users don't stick or what the first session should do: first-run experience, aha moments, checklists, empty states, time to value. For the signup flow itself, see signup. For onboarding emails, see emails."
 license: MIT AND Apache-2.0
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   domain: "cro"
   provenance: "source-d"
 ---

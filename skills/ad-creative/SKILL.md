@@ -3,7 +3,7 @@ name: ad-creative
 description: "When the user wants to write or judge ad creative, or asks which ad, hook, or angle to run or kill: headlines, primary text, and variations for Google, Meta, LinkedIn, and TikTok, fresh angles when creative fatigues. Test hypotheses name the metric, comparison, and expected direction. No AI tells like 'it's not X, it's Y'. For campaign strategy, see ads. For landing pages, see copywriting."
 license: MIT AND Apache-2.0
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   domain: "paid-measurement"
   provenance: "source-d"
 ---
@@ -174,7 +174,7 @@ For detailed specs and format variations, see [references/platform-specs.md](ref
 
 For image and video generation tools, see [references/generative-tools.md](references/generative-tools.md) for the complete guide covering:
 
-- **Image generation** — Nano Banana Pro (Gemini), Flux, Ideogram for static ad images
+- **Image generation** — Gemini image (Nano Banana), Flux, Ideogram for static ad images
 - **Video generation** — Veo, Kling, Runway, Seedance, Higgsfield for video ads
 - **Voice & audio** — ElevenLabs, OpenAI TTS, Cartesia for voiceovers, cloning, multilingual
 - **Code-based video** — Remotion or Hyperframes for templated, data-driven video at scale
@@ -458,9 +458,7 @@ node tools/clis/google-ads.js reports get --type ad_performance --date-range las
 # 5. Upload to platform
 ```
 
-> To run the pull yourself instead, use the repo's ad platform CLIs (setup in
-> [tools/SETUP.md](references/shared/tools-SETUP.md)),
-> or a reporting connector such as Supermetrics or Coupler.
+**If wiring up step 1 for each platform is the obstacle**, there are three routes: the repo's ad platform CLIs (setup in [tools/SETUP.md](references/shared/tools-SETUP.md)), a reporting connector such as [Supermetrics](references/shared/tools-integrations-supermetrics.md) or [Coupler](references/shared/tools-integrations-coupler.md), or one connection to several ad accounts through an MCP gateway such as [Composio](references/shared/tools-integrations-composio.md), [Cogny](references/shared/tools-integrations-cogny.md), or Magister.
 
 ---
 

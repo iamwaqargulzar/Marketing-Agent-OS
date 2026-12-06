@@ -3,7 +3,7 @@ name: customer-research
 description: "When the user wants to run or synthesize customer research, or asks what customer quotes, reviews, or feedback really mean, what is safe to conclude, and what to ask next: interviews, surveys, voice of customer, personas, JTBD, mining Reddit and reviews. For copy from research, see copywriting. For acting on it in pages, see cro."
 license: MIT AND Apache-2.0
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   domain: "strategy"
   provenance: "source-d"
 ---

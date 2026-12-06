@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 2.3.0 — 2026-12-06
+
+- Refresh the marketing operations, SEO, and marketing workflow sources. All four original source archives ship in the combined install, with 2,571 tracked entries, 243 portable skills, and 25 agent briefs.
+- Update the SEO workflows with site crawling, keyword discovery, JSON-LD generation, audit data validation, and revised specialist briefs. Original provider clients, authentication helpers and hooks remain available in their source runtime.
+- Update the marketing workflows with press release guidance, Chinese social platform references, new integration guides and CLI fixes.
+- Remove paid placement text and upstream ownership claims from portable instructions while preserving original documents and attribution in the archives.
+
 ## 2.2.0 — 2026-11-18
 
 - Refresh source A to `0d4f52b3`, source B to `468ed5b0`, and source D to `73573e94`. Source C remains current at `989cae01`.

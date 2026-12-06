@@ -3,7 +3,7 @@ name: events
 description: "When the user wants to plan, run, sponsor, or speak at events, or asks whether an event or booth is worth the money: webinars, conferences, booths, meetups, show-up rates, and follow-up into pipeline. For launches, see launch. For joint webinars, see co-marketing. For community programs, see community-marketing. For podcasts, see public-relations. For event emails, see emails."
 license: MIT AND Apache-2.0
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   domain: "event-marketing"
   provenance: "source-d"
 ---
@@ -121,6 +121,11 @@ Events produce your highest-proof content — capture it deliberately:
 - **Counting badge scans as leads.** A scan is a person who walked slowly. Qualify before it enters the pipeline.
 - **Writing off "events" after one bad conference.** Each event is its own ecosystem — judge them individually, not as a single channel.
 - **Chasing the biggest conferences.** Size correlates with noise and audience dilution, not ROI — niche and regional events often win on cost-per-qualified-meeting.
+
+## Tool Integrations
+
+For implementation, see the [tools registry](references/shared/tools-REGISTRY.md); webinar platforms are listed under [Webinar](references/shared/tools-REGISTRY.md).
+
 
 ## Related Skills
 

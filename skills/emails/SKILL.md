@@ -3,7 +3,7 @@ name: emails
 description: "When the user wants to create or improve automated email sequences, or asks what to send, when, or whether an email or flow is working: welcome, onboarding, nurture, and win-back flows. No AI tells like 'it's not X, it's Y', 'no X, no Y, no Z' lists, or fake 'Re:' subject lines. For cold outreach, see cold-email. For in-app onboarding, see onboarding. For texts, see sms."
 license: MIT AND Apache-2.0
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   domain: "lifecycle"
   provenance: "source-d"
 ---
@@ -324,14 +324,14 @@ What to measure and benchmarks
 
 For implementation, see the [tools registry](references/shared/tools-REGISTRY.md). Key email tools:
 
-| Tool | Best For | MCP | Guide |
+| Tool | Fits | MCP | Guide |
 |------|----------|:---:|-------|
-| **Customer.io** | Behavior-based automation | - | [customer-io.md](references/shared/tools-integrations-customer-io.md) |
+| **Customer.io** | Behavior-based automation | ✓ | [customer-io.md](references/shared/tools-integrations-customer-io.md) |
 | **Mailchimp** | SMB email marketing | ✓ | [mailchimp.md](references/shared/tools-integrations-mailchimp.md) |
 | **Nitrosend** | AI-native email (sequences via prompts) | ✓ | [nitrosend.md](references/shared/tools-integrations-nitrosend.md) |
 | **Resend** | Developer-friendly transactional | ✓ | [resend.md](references/shared/tools-integrations-resend.md) |
 | **SendGrid** | Transactional email at scale | - | [sendgrid.md](references/shared/tools-integrations-sendgrid.md) |
-| **Kit** | Creator/newsletter focused | - | [kit.md](references/shared/tools-integrations-kit.md) |
+| **Kit** | Creator/newsletter focused | ✓ | [kit.md](references/shared/tools-integrations-kit.md) |
 
 ---
 

@@ -26,7 +26,7 @@ When given a URL and a FLOW stage (find, leverage, optimize, win, or local):
 ```
 # FLOW Analysis: {STAGE} ({domain})
 
-> Framework and prompts © Daniel Agrici, CC BY 4.0: github.com/AgriciDaniel/flow
+> Framework and prompts © Alex Taylor, CC BY 4.0: github.com/AgriciDaniel/flow
 
 ## Prompts Applied
 - {prompt-filename}: {one-line rationale}

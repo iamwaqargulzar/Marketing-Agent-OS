@@ -3,7 +3,7 @@
   "schema_version": 1,
   "sources": {
     "source-a": {
-      "commit": "0d4f52b376da850d5b3a8825548f39aff09d0a5b",
+      "commit": "de11d29eba00ee6190b5ca06d3390abbef7e2dae",
       "declared_names": 120,
       "missing_from_normalized_layer": [],
       "skill_files": 120,
@@ -13,13 +13,13 @@
       "unique_skill_names": 120
     },
     "source-b": {
-      "commit": "468ed5b0d9e3249394783710e54abb02837e326b",
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
       "declared_names": 40,
       "missing_from_normalized_layer": [],
       "skill_files": 40,
       "snapshot_matches_lock": true,
       "snapshot_path": "upstreams/source-b",
-      "tracked_entries": 575,
+      "tracked_entries": 633,
       "unique_skill_names": 35
     },
     "source-c": {
@@ -33,13 +33,13 @@
       "unique_skill_names": 16
     },
     "source-d": {
-      "commit": "73573e94a06a39965978b3fa1f9c1eace8cebc7c",
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
       "declared_names": 53,
       "missing_from_normalized_layer": [],
       "skill_files": 53,
       "snapshot_matches_lock": true,
       "snapshot_path": "upstreams/source-d",
-      "tracked_entries": 840,
+      "tracked_entries": 906,
       "unique_skill_names": 53
     }
   }

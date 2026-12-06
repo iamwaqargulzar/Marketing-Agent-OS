@@ -1,9 +1,9 @@
 {
-  "audited_on": "2026-11-18",
+  "audited_on": "2026-12-06",
   "schema_version": 1,
   "sources": {
     "source-a": {
-      "commit": "0d4f52b376da850d5b3a8825548f39aff09d0a5b",
+      "commit": "de11d29eba00ee6190b5ca06d3390abbef7e2dae",
       "file_count": 961,
       "file_modes": {
         ".githooks/pre-commit": "100755",
@@ -34,12 +34,12 @@
       "license": "Apache-2.0",
       "path": "upstreams/source-a",
       "repository": "aaron-he-zhu/aaron-marketing-skills",
-      "tree_sha256": "edfda5ea2c1134d01badf6269c0721f0709a706e2f49ae2c171362fd3fb1551c",
+      "tree_sha256": "36043dd40da7bed1523295cc07f36cebb36cb30660c16b3699c94b18a70345c3",
       "url": "https://github.com/aaron-he-zhu/aaron-marketing-skills.git"
     },
     "source-b": {
-      "commit": "468ed5b0d9e3249394783710e54abb02837e326b",
-      "file_count": 575,
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "file_count": 633,
       "file_modes": {
         "extensions/ahrefs/install.sh": "100755",
         "extensions/ahrefs/uninstall.sh": "100755",
@@ -89,7 +89,7 @@
       "license": "MIT",
       "path": "upstreams/source-b",
       "repository": "AgriciDaniel/claude-seo",
-      "tree_sha256": "e7efcb2182ddafa7e1e36613cef71d2f05d5401e7d4b95f9cab29b46fdfb01e0",
+      "tree_sha256": "4a67de871ae9f6e8de313326184cd2f644ce5eb415dc2b23e702334129fb8666",
       "url": "https://github.com/AgriciDaniel/claude-seo.git"
     },
     "source-c": {
@@ -106,11 +106,12 @@
       "url": "https://github.com/zubair-trabzada/geo-seo-claude.git"
     },
     "source-d": {
-      "commit": "73573e94a06a39965978b3fa1f9c1eace8cebc7c",
-      "file_count": 840,
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "file_count": 906,
       "file_modes": {
         "CLAUDE.md": "120000",
         "skills/conversion-tracking/scripts/check_recipes.py": "100755",
+        "tests/run-official-validator-regression.sh": "100755",
         "tests/run-regression.sh": "100755",
         "tools/clis/activecampaign.js": "100755",
         "tools/clis/adobe-analytics.js": "100755",
@@ -156,6 +157,7 @@
         "tools/clis/optimizely.js": "100755",
         "tools/clis/outreach.js": "100755",
         "tools/clis/paddle.js": "100755",
+        "tools/clis/parallel.js": "100755",
         "tools/clis/partnerstack.js": "100755",
         "tools/clis/pendo.js": "100755",
         "tools/clis/plausible.js": "100755",
@@ -183,7 +185,7 @@
       "license": "MIT",
       "path": "upstreams/source-d",
       "repository": "coreyhaines31/marketingskills",
-      "tree_sha256": "fb3f6735d534d0837b4b06017b5f21329f7492f94dd674c89719936e28765d29",
+      "tree_sha256": "2232a8144bc5e285a7fbc18b3ea816d4203ea1e143721a390cf97610b9b4b140",
       "url": "https://github.com/coreyhaines31/marketingskills.git"
     }
   }

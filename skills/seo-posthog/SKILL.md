@@ -3,7 +3,7 @@ name: seo-posthog
 description: "PostHog MCP extension. PostHog analytics as a GA4 alternative or complement. Organic traffic, landing pages, device / country breakdowns, referrers, via the PostHog MCP server. Triggers on \"PostHog\", \"posthog analytics\", \"GA4 alternative\", \"product analytics SEO\"."
 license: MIT
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   domain: "analytics"
   provenance: "source-b"
 ---

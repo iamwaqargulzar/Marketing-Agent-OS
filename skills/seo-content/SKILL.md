@@ -3,7 +3,7 @@ name: seo-content
 description: "Evaluate page content for usefulness, E-E-A-T, readability, thinness, and AI citation readiness, plus last-mile draft cleanup (AI-typical phrasing and invisible Unicode watermark characters). Use for content-only analysis, not full-page technical checks."
 license: MIT
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   domain: "seo-geo"
   provenance: "source-b"
 ---

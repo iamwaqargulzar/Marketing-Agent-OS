@@ -1,5 +1,6 @@
 # Truelist
 
+
 Email verification and list hygiene. Verifies single addresses synchronously and lists asynchronously as batches, resolves catch-all (accept-all) domains with its Enhanced strategy, and returns an `email_state` plus a more specific `email_sub_state` for each address. Truelist also sells **Outbound**, sending infrastructure for cold email (see below).
 
 API facts below were checked against Truelist's live spec ([truelist.io/spec.yaml](https://truelist.io/spec.yaml), v0.2.2; reference at [truelist.io/docs/api](https://truelist.io/docs/api)) and [MCP docs](https://truelist.io/docs/sdks/mcp) on 2026-10-07. The older [GitHub OpenAPI repo](https://github.com/Truelist-Labs/truelist-openapi) lags the live spec.
@@ -33,7 +34,7 @@ node tools/clis/truelist.js verify --email jane@acme.com
 node tools/clis/truelist.js verify --email "jane@acme.com,bo@beta.io" --strategy enhanced
 ```
 
-Underlying call: `POST /api/v1/verify_inline?email=<space-separated addresses>&validation_strategy=<strategy>`.
+Underlying call: `POST /api/v1/verify_inline?email=<space-separated addresses>&validation_strategy=<strategy>`. Inline verification accepts up to 3 addresses per request; use `batch create` for more.
 
 | Strategy | Use when |
 |----------|----------|

@@ -3,7 +3,7 @@ name: seo-shopify
 description: "Uncapped, sitemap-complete crawl of a Shopify storefront using the merchant's Crawler Access signature from a project-local .shopify-env, feeding the standard seo-audit pipeline. Use when the user says 'Shopify audit', 'crawl the whole store', 'Crawler access', 'signature-agent', 'web-bot-auth', 'rate limited while crawling', or audits a host listed in .shopify-env."
 license: MIT
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   domain: "seo-geo"
   provenance: "source-b"
 ---

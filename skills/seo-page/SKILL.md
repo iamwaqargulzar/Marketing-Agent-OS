@@ -3,7 +3,7 @@ name: seo-page
 description: "Analyze one supplied URL across on-page, content, technical metadata, schema, images, and performance. Use only for a single-page review."
 license: MIT
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   domain: "seo-geo"
   provenance: "source-b"
 ---
@@ -31,7 +31,9 @@ The JSON holds `facts` (lengths and counts), `findings` (each with a stable
 `not_checked`, `thresholds`, and a `summary` count per severity. An
 `X-Robots-Tag` rule addressed to a crawler other than Googlebot is not a
 finding; it is listed in `facts.x_robots_other_agents`, so mention it when the
-user cares about that crawler. It covers 47 checks:
+user cares about that crawler. It covers 47 deterministic on-page checks plus
+security checks (such as `ai-directive-text` for hidden prompt-injection /
+AI-gaming directives):
 
 | Area | Finding ids |
 |------|-------------|

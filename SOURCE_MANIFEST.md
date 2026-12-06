@@ -13,10 +13,10 @@ The package was checked against these upstream revisions. The snapshot date refl
 
 | Repository | Commit |
 |---|---|
-| `aaron-marketing-skills` | `0d4f52b376da850d5b3a8825548f39aff09d0a5b` |
-| `claude-seo` | `468ed5b0d9e3249394783710e54abb02837e326b` |
+| `aaron-marketing-skills` | `de11d29eba00ee6190b5ca06d3390abbef7e2dae` |
+| `claude-seo` | `b209a0976b2bf5b1363c537c2505a53c2680316f` |
 | `geo-seo-claude` | `989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c` |
-| `marketingskills` | `73573e94a06a39965978b3fa1f9c1eace8cebc7c` |
+| `marketingskills` | `7f27586ad939437a79600c5643278073cdbc089d` |
 
 ## Scope and structure
 
@@ -34,4 +34,4 @@ This repository ships both a clean normalized compatibility layer and complete s
 | `source-c` | `geo-seo-claude` |
 | `source-d` | `marketingskills` |
 
-See `docs/MAINTENANCE.md` for the update workflow, `docs/UPSTREAM_REVIEW-2026-11-18.md` for the latest review decisions, and `UPSTREAM_STATUS.json` for the inventory reconciliation.
+See `docs/MAINTENANCE.md` for the update workflow, `docs/UPSTREAM_REVIEW-2026-12-06.md` for the latest review decisions, and `UPSTREAM_STATUS.json` for the inventory reconciliation.

@@ -3,7 +3,7 @@ name: co-marketing
 description: "When the user wants co-marketing partners or joint campaigns, or asks whether a partner fits, a size mismatch matters, or how to split work and leads: integration partners, cross-promotion, co-branded content, joint webinars. For referral programs, see referrals. For launch partnerships, see launch. For running the event, see events."
 license: MIT AND Apache-2.0
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   domain: "social-growth"
   provenance: "source-d"
 ---
@@ -298,7 +298,7 @@ Would you be open to a quick call to explore?
 
 For implementation, see the [tools registry](references/shared/tools-REGISTRY.md). Key tools for co-marketing:
 
-| Tool | Best For | Guide |
+| Tool | Fits | Guide |
 |------|----------|-------|
 | **Crossbeam** | Account overlap with partners | [crossbeam.md](references/shared/tools-integrations-crossbeam.md) |
 | **Introw** | Partner program management, deal registration | [introw.md](references/shared/tools-integrations-introw.md) |

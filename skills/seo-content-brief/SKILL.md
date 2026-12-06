@@ -3,7 +3,7 @@ name: seo-content-brief
 description: "Generate competitive SEO content briefs with per-section word counts, competitor scoring, keyword placement guidance, and page-type templates. Supports both new page briefs and improve-existing-page briefs. Use when user says \"content brief\", \"write a brief\", \"content outline\", \"blog brief\", \"service page brief\", \"brief for\", \"writing brief\", \"content plan\", or \"outline for\"."
 license: MIT
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   domain: "seo-geo"
   provenance: "source-b"
 ---

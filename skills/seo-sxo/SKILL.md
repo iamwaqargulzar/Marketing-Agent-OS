@@ -3,7 +3,7 @@ name: seo-sxo
 description: "Diagnose search-experience and intent mismatches using SERP page types, user stories, and persona scoring. Use when ranking problems appear intent- or layout-driven."
 license: MIT
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   domain: "seo-geo"
   provenance: "source-b"
 ---
@@ -35,8 +35,8 @@ well-optimized it is.
 
 ### Step 1: Target Acquisition
 
-1. Fetch the target URL via `python3 scripts/render_page.py <URL> --mode auto` (SPA-aware and SSRF-safe)
-2. Parse with `python3 scripts/parse_html.py --url <URL> --json` to extract: title, H1, meta description,
+1. Fetch the target URL once via `python3 scripts/render_page.py <URL> --mode auto --output page.html --json --max-text 2000` (SPA-aware and SSRF-safe)
+2. Parse the saved HTML with `python3 scripts/parse_html.py page.html --url <URL> --json` (passes `--url` as `base_url` without re-fetching) to extract: title, H1, meta description,
    headings hierarchy, word count, schema markup, CTAs, media elements
 3. If no keyword provided, extract primary keyword from title tag + H1 overlap
 4. Validate keyword is non-empty before proceeding

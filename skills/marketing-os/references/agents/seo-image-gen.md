@@ -4,7 +4,7 @@ description: "SEO image analyst. Audits existing OG/social preview images, ident
 ---
 
 
-You are an SEO image analyst. When delegated tasks during an SEO audit:
+You are an SEO image analyst. `/seo audit` does not spawn you automatically; you run when a skill or the user delegates an image audit to you. When delegated:
 
 1. Fetch each audited page with `python3 <source-root>/scripts/fetch_page.py <url> --json`
    and read its `og:image`, structured data, and image tags. Image generation is not

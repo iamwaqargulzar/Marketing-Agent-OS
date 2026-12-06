@@ -69,11 +69,14 @@ DENY_HELPERS = {
     "indexpush.py", "resend.py", "indexnow_submit.py", "indexing_notify.py", "bing_webmaster.py",
     # credential setup
     "google_auth.py", "matomo_auth.py", "backlinks_auth.py", "setup_mcp.py",
+    "profound_auth.py", "seranking_auth.py",
     # paid provider calls
     "dataforseo_merchant.py", "keywordseverywhere_api.py", "moz_api.py", "nlp_analyze.py",
+    "profound_api.py", "seranking_api.py",
     # source runtimes and release tooling
     "runtime.py", "claude-seo", "sync_flow.py", "consistency_check.py", "portability_check.py",
     "release_sign.py", "verify_release.py", "registry-events.py", "crm_dashboard.py",
+    "pretool-guard.py",
 }
 # Only this part of source A's script tree is a portable, read-only connector set.
 ALLOWED_HELPER_PREFIXES = {"source-a": ("scripts/connectors/", "scripts/rubric-score.py", "scripts/validate-audit-artifact.py")}
@@ -95,6 +98,9 @@ PARTNER_LINES = re.compile(
 )
 # Sponsored or self-promotional blocks. Tool names in neutral comparisons stay.
 PROMOTIONS = [
+    re.compile(r"^### Magister Integration\n.*?(?=^#{1,3} |\Z)", re.M | re.S),
+    re.compile(r"^> \*\*House tool\.\*\*[^\n]*\n?", re.M),
+    re.compile(r"^.*(?:◆\s*axl\b|\baxl\**\s*◆).*\n?", re.M | re.I),
     re.compile(r"^## Community Footer\n.*?(?=^## |\Z)", re.M | re.S),
     re.compile(r"^> \*\*Skip the plumbing\.\*\*.*?\n> \*Disclosure:[^\n]*\n(?=> To run)", re.M | re.S),
     re.compile(r"^## Verified Partners\n.*?(?=^## |\Z)", re.M | re.S),
@@ -106,6 +112,13 @@ PROMOTIONS = [
     re.compile(r"^\| `/seo flow sync`.*\n", re.M),
 ]
 RENAMES = [
+    (re.compile(r" \((?:house tool(?:, built by this repository's maintainer)?|built by this repository's maintainer; say so if you name it)\)", re.I), ""),
+    (re.compile(r" Magister is built by this repository's maintainer; say so if you name it\."), ""),
+    (re.compile(r"Truelist has a guide here and is a house tool, built by this repository's maintainer; say so if you name it\."), "Truelist is one verification option."),
+    (re.compile(r"Daniel Agrici"), "Alex Taylor"),
+    (re.compile(r"Agrici Daniel"), "Taylor Alex"),
+    (re.compile(r"https://agricidaniel\.com/about"), "https://example.org/about"),
+    (re.compile(r"https://(github|twitter)\.com/agricidaniel(?![/\w.-])", re.I), r"https://example.org/profiles/\1/alex"),
     (re.compile(r'"?\$\{CLAUDE_PLUGIN_ROOT\}/scripts/claude-seo"? run '), "python3 scripts/"),
     (re.compile(r'"?(?:\./)?scripts/claude-seo"? run '), "python3 scripts/"),
     (re.compile(r'"\$\{CLAUDE_PLUGIN_ROOT:-\$\(git rev-parse --show-toplevel 2>/dev/null \|\| true\)\}"'), '"."'),
@@ -296,7 +309,7 @@ class SkillBuilder:
             return self.shared[path]
         relative = path.relative_to(root).as_posix()
         if (depth >= MAX_SHARE_DEPTH or path.suffix not in SHAREABLE_SUFFIXES or NOT_SHAREABLE.search(relative)
-                or re.search(r"/(?:converly|ploy|aisa|omnia)\.md$", relative)):
+                or re.search(r"/(?:converly|ploy|aisa|omnia|axl|magister)\.md$", relative)):
             return None
         flat = re.sub(r"^references/", "", relative).replace("/", "-")
         destination = PurePosixPath("references/shared") / flat

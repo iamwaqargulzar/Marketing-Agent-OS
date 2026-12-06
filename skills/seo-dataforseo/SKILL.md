@@ -3,7 +3,7 @@ name: seo-dataforseo
 description: "Live SEO data via DataForSEO MCP server: SERP analysis, keyword research (volume, difficulty, intent, trends), backlink profiles, on-page analysis, competitor and content analysis, business listings, AI visibility (LLM mention tracking), and domain analytics. Requires DataForSEO extension installed. Use when user says \"dataforseo\", \"live SERP\", \"keyword volume\", \"backlink data\", \"AI visibility check\", or \"real search data\"."
 license: MIT
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   domain: "seo-geo"
   provenance: "source-b"
 ---
@@ -47,7 +47,9 @@ python3 scripts/dataforseo_costs.py check <endpoint> [--count N]
 - If `"status": "needs_approval"` → show the cost estimate to the user and ask for confirmation before proceeding
 - If `"status": "blocked"` → inform the user that the daily budget limit would be exceeded; do NOT proceed
 
-**After each API call completes**, log the cost:
+**After each API call completes:**
+- On Claude Code plugin installs, the `PostToolUse` hook (`hooks/pretool-guard.py`) automatically logs estimated spend to `dataforseo-ledger.json` (do NOT run `dataforseo_costs.py log` manually or spend will be double-counted).
+- On manual installs or non-Claude-Code harnesses without `hooks/hooks.json`, log the cost manually:
 ```
 python3 scripts/dataforseo_costs.py log <endpoint> <actual_cost>
 ```

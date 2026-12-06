@@ -3,7 +3,7 @@ name: seo-schema
 description: "Detect, validate, or generate Schema.org JSON-LD for a supplied page or entity. Use only when structured data or rich-result markup is requested."
 license: MIT
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   domain: "seo-geo"
   provenance: "source-b"
 ---
@@ -81,7 +81,7 @@ When generating schema for a page:
 1. Identify page type from content analysis
 2. Select appropriate schema type(s)
 3. Generate valid JSON-LD with all required + recommended properties
-4. Include only truthful, verifiable data. Use placeholders clearly marked for user to fill
+4. Follow the Verified-Facts / `TO CONFIRM` Honesty Gate: include only verified, truthful facts in live `.jsonld` files (omit unverified properties rather than inserting placeholder brackets or `TO CONFIRM` tokens inside live JSON-LD) and list missing facts under `TO CONFIRM` in accompanying notes or `fixes/README.md`
 5. Validate output before presenting
 6. For review markup, reject fake reviews and undisclosed incentivized reviews.
    An incentive must be clearly and prominently disclosed on the page.

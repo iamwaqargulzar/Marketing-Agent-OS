@@ -4,7 +4,7 @@
 
 Canonical repository: https://github.com/iamwaqargulzar/Marketing-Agent-OS
 License: Apache-2.0 for the wrapper and local additions; each derived skill keeps its source license (MIT or Apache-2.0) in its folder.
-Current version: 2.2.0
+Current version: 2.3.0
 Last package verification: 2026-11-01; historical native-host checks are dated in the compatibility matrix.
 
 ## Start here
@@ -17,7 +17,7 @@ Last package verification: 2026-11-01; historical native-host checks are dated i
 - [Audit report](https://github.com/iamwaqargulzar/Marketing-Agent-OS/blob/main/docs/AUDIT.md): Initial findings, corrected issues, and verified state.
 - [Maintenance workflow](https://github.com/iamwaqargulzar/Marketing-Agent-OS/blob/main/docs/MAINTENANCE.md): Safe upstream checking, review, application, reconciliation, and release validation.
 - [Source manifest](https://github.com/iamwaqargulzar/Marketing-Agent-OS/blob/main/SOURCE_MANIFEST.md): Exact source mapping and pinned commits.
-- [November 18 review](https://github.com/iamwaqargulzar/Marketing-Agent-OS/blob/main/docs/UPSTREAM_REVIEW-2026-11-18.md): Rebuild findings, source changes, and excluded components.
+- [December 6 review](https://github.com/iamwaqargulzar/Marketing-Agent-OS/blob/main/docs/UPSTREAM_REVIEW-2026-12-06.md): Rebuild findings, source changes, and excluded components.
 - [Security policy](https://github.com/iamwaqargulzar/Marketing-Agent-OS/blob/main/SECURITY.md): Vulnerability-reporting process and security boundaries.
 
 ## Installation

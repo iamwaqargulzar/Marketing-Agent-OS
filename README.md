@@ -24,9 +24,11 @@ Marketing Agent OS is an open-source collection of 243 portable AI agent skills 
 | Runtime dependency | None for instructions; optional bundled helpers use Python 3 or Node.js, and some need optional packages |
 | License | Apache-2.0 wrapper; each derived skill keeps its source license (MIT or Apache-2.0) in its folder |
 
-Package verification: **2026-11-18**, version **2.2.0**. Native-host checks and ecosystem projection tests are dated separately in the [compatibility matrix](docs/COMPATIBILITY.md). See the [latest upstream review](docs/UPSTREAM_REVIEW-2026-11-18.md) for changes and validation scope.
+Package verification: **2026-12-06**, version **2.3.0**. Native-host checks and ecosystem projection tests are dated separately in the [compatibility matrix](docs/COMPATIBILITY.md). See the [latest upstream review](docs/UPSTREAM_REVIEW-2026-12-06.md) for changes and validation scope.
 
-New in 2.2.0: Shopify SEO and PostHog analytics workflows, a PostHog specialist agent, and refreshed upstream marketing workflows.
+New in 2.3.0: site crawling, keyword discovery, and SEO audit data validation helpers, plus updated press release and Chinese social platform guidance.
+
+Added in 2.2.0: Shopify SEO and PostHog analytics workflows, a PostHog specialist agent, and refreshed upstream marketing workflows.
 
 Since 2.1.0, the installed router includes the [complete source library](skills/marketing-os/references/source-library.md) and all 25 specialist agent definitions.
 
@@ -196,7 +198,7 @@ python3 -m unittest discover -s tests -v
 npx --yes skills@1.5.22 add . --list --full-depth
 ```
 
-The current release passes 25 tests, validates all 243 skills with zero doctor errors or warnings, and records every release entry in [`SHA256SUMS.json`](SHA256SUMS.json). GitHub Actions repeats package validation, tests, and installer smoke checks on Linux, macOS, and Windows, plus ecosystem discovery and major-harness projections. These checks verify packaging and installation; native task execution depends on the host and optional tools.
+The current release passes 26 tests, validates all 243 skills with zero doctor errors or warnings, and records every release entry in [`SHA256SUMS.json`](SHA256SUMS.json). GitHub Actions repeats package validation, tests, and installer smoke checks on Linux, macOS, and Windows, plus ecosystem discovery and major-harness projections. These checks verify packaging and installation; native task execution depends on the host and optional tools.
 
 ## Frequently asked questions
 
@@ -231,7 +233,7 @@ Each source is pinned by repository URL, commit hash, file count, license, and n
 - [Compatibility matrix](docs/COMPATIBILITY.md)
 - [Audit report](docs/AUDIT.md)
 - [Upstream maintenance](docs/MAINTENANCE.md)
-- [Latest review](docs/UPSTREAM_REVIEW-2026-11-18.md)
+- [Latest review](docs/UPSTREAM_REVIEW-2026-12-06.md)
 - [Source manifest](SOURCE_MANIFEST.md)
 - [Contributing](CONTRIBUTING.md)
 - [Support](SUPPORT.md)

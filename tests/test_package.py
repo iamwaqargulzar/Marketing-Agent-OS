@@ -48,6 +48,17 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(json.loads(result.stdout)["errors"], [])
 
+    def test_portable_copy_drops_upstream_ownership_claims(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        from build_skills import rename
+        from doctor import PROMOTION
+
+        for claim in (" (house tool, built by this repository's maintainer)",
+                      " (built by this repository's maintainer; say so if you name it)"):
+            original = "Truelist" + claim + " | Email verification"
+            self.assertRegex(original, PROMOTION)
+            self.assertEqual(rename(original), "Truelist | Email verification")
+
     def test_installer_dry_run_for_documented_agents(self):
         with tempfile.TemporaryDirectory() as directory:
             for agent in (

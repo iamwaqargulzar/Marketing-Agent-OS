@@ -3,7 +3,7 @@ name: seo-flow
 description: "FLOW framework integration: evidence-led SEO using the Find → Leverage → Optimize → Win loop. Surfaces stage-specific AI prompts from the FLOW knowledge base (41 prompts, CC BY 4.0). Use when user says \"FLOW\", \"FLOW framework\", \"seo flow\", \"evidence-led SEO\", \"find leverage optimize win\", or wants stage-specific SEO prompts."
 license: MIT
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   domain: "seo-geo"
   provenance: "source-b"
 ---
@@ -15,7 +15,7 @@ FLOW is an evidence-led SEO operating model built for the AI-search era. Marketi
 integrates the FLOW prompt library (41 prompts across 5 stages) so every analysis can
 be driven by structured, evidence-backed AI prompts rather than improvised queries.
 
-> Framework and prompts © Daniel Agrici, CC BY 4.0: github.com/AgriciDaniel/flow
+> Framework and prompts © Alex Taylor, CC BY 4.0: github.com/AgriciDaniel/flow
 
 **Runtime context:** Load `references/flow-framework.md` on every `/seo flow` activation.
 Load prompt files on demand, only for the stage the user requests.
@@ -112,7 +112,7 @@ Load on-demand, do NOT load all at startup:
 Every `/seo flow` activation (any sub-command) outputs before analysis:
 
 ```
-Framework and prompts © Daniel Agrici, CC BY 4.0: github.com/AgriciDaniel/flow
+Framework and prompts © Alex Taylor, CC BY 4.0: github.com/AgriciDaniel/flow
 ```
 
 Do not omit or modify the attribution.

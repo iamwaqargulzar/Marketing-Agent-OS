@@ -3,7 +3,7 @@ name: sms
 description: "When the user wants SMS, MMS, or WhatsApp marketing, or asks whether texting is worth it or a message is allowed: abandoned cart, win-back, and promo texts, WhatsApp templates and windows, TCPA and A2P 10DLC compliance, SMS vs email. For email, see emails. For phone capture popups, see popups."
 license: MIT AND Apache-2.0
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   domain: "lifecycle"
   provenance: "source-d"
 ---
@@ -233,17 +233,17 @@ Optional Send 2 (24h later): Reminder + best-seller showcase
 
 ## Platform Selection
 
-| Platform | Best For | Native MCP | Cost Tier |
+| Platform | Fits | Native MCP | Cost Tier |
 |----------|----------|:---:|-----------|
 | **Klaviyo SMS** | DTC ecom already on Klaviyo email | ✓ | $$ |
 | **Postscript** | DTC Shopify ecom, deep integration | - | $$ |
-| **Attentive** | Mid-market+ ecom, full-service | - | $$$ |
-| **Twilio** | Custom builds, transactional, devs | - | $ (raw API) |
+| **Attentive** | Mid-market+ ecom, full-service | ✓ | $$$ |
+| **Twilio** | Custom builds, transactional, devs | ✓ | $ (raw API) |
 | **Brevo SMS** | EU-focused, email + SMS combo | ✓ | $ |
 | **SimpleTexting** | SMB, simple needs, ease of use | - | $ |
-| **Customer.io** | Behavior-based automation + SMS | - | $$ |
+| **Customer.io** | Behavior-based automation + SMS | ✓ | $$ |
 
-**Quick picks**:
+**By situation**:
 - Already on Klaviyo for email + DTC/ecom → **Klaviyo SMS** (no second platform to learn)
 - Shopify ecom, want deeper SMS-specific features → **Postscript**
 - Building custom SMS into a product → **Twilio**
@@ -331,16 +331,16 @@ Keep recommendations specific. Don't say "send an SMS at the right time" — say
 
 For implementation, see the [tools registry](references/shared/tools-REGISTRY.md). Key SMS tools:
 
-| Tool | Best For | MCP | Guide |
+| Tool | Fits | MCP | Guide |
 |------|----------|:---:|-------|
 | **Klaviyo** | E-commerce email + SMS combined | ✓ | [klaviyo.md](references/shared/tools-integrations-klaviyo.md) |
 | **Postscript** | Shopify DTC SMS, deepest Shopify integration | - | [postscript.md](references/shared/tools-integrations-postscript.md) |
-| **Attentive** | Mid-market+ DTC SMS, full-service | - | [attentive.md](references/shared/tools-integrations-attentive.md) |
-| **Twilio** | Raw API for custom builds, transactional, dev-first | - | [twilio.md](references/shared/tools-integrations-twilio.md) |
+| **Attentive** | Mid-market+ DTC SMS, full-service | ✓ | [attentive.md](references/shared/tools-integrations-attentive.md) |
+| **Twilio** | Raw API for custom builds, transactional, dev-first | ✓ | [twilio.md](references/shared/tools-integrations-twilio.md) |
 | **Plivo** | Twilio alternative, lower per-send cost | - | [plivo.md](references/shared/tools-integrations-plivo.md) |
 | **AudienceTap** | AI-forward DTC, on-pack QR opt-in | - | [audiencetap.md](references/shared/tools-integrations-audiencetap.md) |
 | **Brevo** | EU email + SMS, SMB-friendly | ✓ | [brevo.md](references/shared/tools-integrations-brevo.md) |
-| **Customer.io** | Behavior-based SMS automation | - | [customer-io.md](references/shared/tools-integrations-customer-io.md) |
+| **Customer.io** | Behavior-based SMS automation | ✓ | [customer-io.md](references/shared/tools-integrations-customer-io.md) |
 
 ---
 

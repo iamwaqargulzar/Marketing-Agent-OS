@@ -3,7 +3,7 @@
 const rawArgs = process.argv.slice(2)
 const TOKEN = process.env.GOOGLE_ADS_TOKEN
 const DEV_TOKEN = process.env.GOOGLE_ADS_DEVELOPER_TOKEN
-const CUSTOMER_ID = process.env.GOOGLE_ADS_CUSTOMER_ID
+const CUSTOMER_ID = process.env.GOOGLE_ADS_CUSTOMER_ID?.replace(/-/g, '')
 const LOGIN_CUSTOMER_ID = process.env.GOOGLE_ADS_LOGIN_CUSTOMER_ID?.replace(/-/g, '')
 const BASE_URL = 'https://googleads.googleapis.com/v24'
 
@@ -52,6 +52,13 @@ async function gaql(query) {
 }
 
 const BOOLEAN_FLAGS = ['dry-run']
+
+// Exact dollars -> micros conversion. parseFloat would read "1,500" as 1 and "$50" as NaN.
+function dollarsToMicros(raw) {
+  const match = typeof raw === 'string' && raw.trim().match(/^(\d*)(?:\.(\d{0,6}))?$/)
+  if (!match || !/\d/.test(match[1] + (match[2] || ''))) return null
+  return String(BigInt(match[1] || '0') * 1000000n + BigInt((match[2] || '').padEnd(6, '0')))
+}
 
 function parseArgs(args) {
   const result = { _: [] }
@@ -179,7 +186,8 @@ async function main() {
       switch (sub) {
         case 'update': {
           if (!args.id || !args.amount) { result = { error: '--id and --amount required' }; break }
-          const amountMicros = String(Math.round(parseFloat(args.amount) * 1000000))
+          const amountMicros = dollarsToMicros(args.amount)
+          if (amountMicros === null) { result = { error: '--amount must be a plain decimal dollar amount with at most 6 decimal places, e.g. 1500 or 12.50' }; break }
           result = await api('POST', `/customers/${CUSTOMER_ID}/campaignBudgets:mutate`, {
             operations: [{
               update: {
