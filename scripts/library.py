@@ -177,7 +177,9 @@ def main() -> int:
                 if record["source"] in {"source-b", "source-c"} and sys.version_info < (3, 11, 5):
                     raise ValueError("Use Python 3.11.5 or later for SEO and GEO runtimes")
                 with tempfile.TemporaryDirectory(prefix="maos-") as tmp:
-                    root = Path(tmp) / source
+                    # Node resolves import.meta.url through symlinks but keeps
+                    # argv[1] as supplied. macOS /var is a common example.
+                    root = Path(tmp).resolve() / source
                     materialize(archive, files, root)
                     if args.command == "setup":
                         setup(source, record, root)

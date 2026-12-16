@@ -393,7 +393,16 @@ class SkillBuilder:
                 return None
             self.node_helpers = True
             self.helpers[path] = destination
-            self.write(destination, rename(path.read_text(encoding="utf-8", errors="replace")))
+            text = rename(path.read_text(encoding="utf-8", errors="replace"))
+            # A skill manager can symlink standalone skills into the project.
+            # Match Node's resolved module URL even through those links.
+            guard = "import.meta.url === pathToFileURL(process.argv[1] || '').href"
+            if guard in text:
+                text = text.replace("import { pathToFileURL }",
+                                    "import { existsSync, realpathSync } from 'node:fs';\nimport { pathToFileURL }")
+                text = text.replace(guard, "process.argv[1] && existsSync(process.argv[1]) && "
+                                    "import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href")
+            self.write(destination, text)
             return destination
         parsed = python_siblings(path)
         if parsed is None or has_dangerous_call(path):

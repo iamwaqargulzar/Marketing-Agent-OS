@@ -4,6 +4,7 @@
 // Zero external dependencies; requires Node.js 18+.
 
 import { readFileSync } from 'node:fs';
+import { existsSync, realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 export const AI_BOTS = [
@@ -490,7 +491,7 @@ async function main() {
   }
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
+if (process.argv[1] && existsSync(process.argv[1]) && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   main().catch((err) => {
     console.error(`Error: ${err.message}`);
     process.exitCode = 1;

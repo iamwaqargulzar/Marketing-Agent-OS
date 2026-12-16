@@ -27,10 +27,12 @@ class InstalledLibraryTests(unittest.TestCase):
         cls.tool = cls.router / "scripts/library.py"
         cls.records = json.loads((cls.router / "references/runtime.json").read_text(encoding="utf-8"))
 
-    def invoke(self, *args, stdin=None, code=0):
+    def invoke(self, *args, stdin=None, code=0, tempdir=None):
         # Never forward actual provider variables to test CLIs.
         env = {k: os.environ[k] for k in ("PATH", "SYSTEMROOT", "WINDIR", "TEMP", "TMP") if k in os.environ}
         env.update(HOME=str(self.project), USERPROFILE=str(self.project), PYTHONUTF8="1")
+        if tempdir:
+            env["TMPDIR"] = str(tempdir)
         result = subprocess.run([sys.executable, str(self.tool), *args], cwd=self.project, env=env,
                                 input=stdin, capture_output=True, text=True, encoding="utf-8", timeout=60)
         self.assertEqual(result.returncode, code, result.stderr + result.stdout[:500])
@@ -143,6 +145,16 @@ class InstalledLibraryTests(unittest.TestCase):
                              "example.org", "--robots-file", "robots.txt", "--bots", "GPTBot", "--json")
         self.assertIn("GPTBot", result)
         self.assertIn("disallow", result.lower())
+        if os.name == "posix":
+            alias = Path(self.tmp.name) / "linked directory"
+            alias.symlink_to(self.project, target_is_directory=True)
+            args = ["example.org", "--robots-file", "robots.txt", "--bots", "GPTBot", "--json"]
+            linked = self.invoke("run", "--approved", "source-d", "skills/ai-seo/scripts/check-ai-crawlers.mjs",
+                                 *args, tempdir=alias)
+            self.assertEqual(json.loads(linked), json.loads(result))
+            script = alias / ".agents/skills/ai-seo/scripts/check-ai-crawlers.mjs"
+            direct = subprocess.check_output(["node", str(script), *args], cwd=self.project, text=True)
+            self.assertEqual(json.loads(direct), json.loads(result))
 
 
 if __name__ == "__main__":
