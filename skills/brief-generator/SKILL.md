@@ -3,7 +3,7 @@ name: brief-generator
 description: "Use when the user asks to \"create an influencer brief\" or \"write a campaign brief\"; produces a structured creator brief with deliverables, key messages, creative direction, timeline, disclosure rules, and compensation terms. Not for choosing how to split spend across creators — use budget-optimizer. 达人合作简报/创作者BF"
 license: Apache-2.0
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   domain: "influencer"
   provenance: "source-a"
 ---
@@ -103,7 +103,7 @@ Disclosure and usage rights must be stated explicitly — never leave them as pl
 
 ## Complete source workflow
 
-Original entrypoints: `source-a/influencer/target/brief-generator/SKILL.md`. For original commands, agents, references, and dependencies, use the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
+Original entrypoints: `source-a/influencer/target/brief-generator/SKILL.md`. Find tools with `python3 ../marketing-os/scripts/library.py list source-a --tools`. Use `run --approved SOURCE PATH` only after authorization for the exact action. See the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
 
 ## Marketing Agent OS operating rules
 

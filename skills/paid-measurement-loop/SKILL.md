@@ -3,7 +3,7 @@ name: paid-measurement-loop
 description: "Use when the user asks to \"read back\" a paid campaign change, \"did this ad change work\", or \"compare ROAS/CPA before and after\"; reads ROAS/CPA against a control over a fixed readback window and returns a Promote / Keep-testing / Rollback / Unproven readback decision with the math delegated to roi-calculator. Not for RQS scoring or veto adjudication — use ad-account-auditor; not for the ROI ratio math — use roi-calculator; not for cross-channel rollups — use performance-analyzer. 付费广告复盘/ROAS回看/投放效果归因"
 license: Apache-2.0
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   domain: "paid-measurement"
   provenance: "source-a"
 ---
@@ -90,7 +90,7 @@ Run bundled helpers from this skill's folder. They read data only unless their o
 
 ## Complete source workflow
 
-Original entrypoints: `source-a/ad/scale/paid-measurement-loop/SKILL.md`. For original commands, agents, references, and dependencies, use the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
+Original entrypoints: `source-a/ad/scale/paid-measurement-loop/SKILL.md`. Find tools with `python3 ../marketing-os/scripts/library.py list source-a --tools`. Use `run --approved SOURCE PATH` only after authorization for the exact action. See the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
 
 ## Marketing Agent OS operating rules
 

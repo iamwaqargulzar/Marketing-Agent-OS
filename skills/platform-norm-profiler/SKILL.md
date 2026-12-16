@@ -3,7 +3,7 @@ name: platform-norm-profiler
 description: "Use when the user asks to \"build the norm card for this platform\", \"what are the char limits and visible-fold cutoffs here\", \"is the LinkedIn link-in-first-comment thing documented or folklore\", or \"which of our platform cards are stale\"; maintains the dated, versioned per-platform norm cards in the references/platforms/ pack — char limits, visible-fold cutoffs, hashtag norms, format/aspect specs, link and first-comment placement, disclosure-label mechanics, algorithm emphases (e.g. 小红书 search+saves weighting) — every row labeled platform-documented (official doc, Measured) or Estimated-folklore (named source) with last-verified and review-by dates, and any card past its review date flagged stale rather than trusted. Extends the single pack in place; never forks a second one. Not for picking which channels to run — use channel-portfolio-planner. 平台规范卡/字符限制/折叠线/话题标签/算法侧重/过期标记"
 license: Apache-2.0
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   domain: "social-growth"
   provenance: "source-a"
 ---
@@ -86,7 +86,7 @@ Run bundled helpers from this skill's folder. They read data only unless their o
 
 ## Complete source workflow
 
-Original entrypoints: `source-a/social/explore/platform-norm-profiler/SKILL.md`. For original commands, agents, references, and dependencies, use the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
+Original entrypoints: `source-a/social/explore/platform-norm-profiler/SKILL.md`. Find tools with `python3 ../marketing-os/scripts/library.py list source-a --tools`. Use `run --approved SOURCE PATH` only after authorization for the exact action. See the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
 
 ## Marketing Agent OS operating rules
 

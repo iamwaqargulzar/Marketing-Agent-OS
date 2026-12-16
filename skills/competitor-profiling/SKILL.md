@@ -3,7 +3,7 @@ name: competitor-profiling
 description: "When the user wants to research competitors into dated profiles, or asks what a rival charges, claims, or is doing, or whether a conclusion about them is fair: positioning, pricing, features, reviews, SEO, observed facts kept apart from inference. For comparison pages, see competitors. For battle cards, see sales-enablement. For accounts you sell to, see prospecting. For how a competitor grew, see reverse-engineer-marketing."
 license: MIT AND Apache-2.0
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   domain: "strategy"
   provenance: "source-d"
 ---
@@ -462,7 +462,7 @@ For turning evidenced competitor referring pages/domains into a page-level earne
 
 ## Complete source workflow
 
-Original entrypoints: `source-d/skills/competitor-profiling/SKILL.md`. For original commands, agents, references, and dependencies, use the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
+Original entrypoints: `source-d/skills/competitor-profiling/SKILL.md`. Find tools with `python3 ../marketing-os/scripts/library.py list source-d --tools`. Use `run --approved SOURCE PATH` only after authorization for the exact action. See the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
 
 ## Marketing Agent OS operating rules
 

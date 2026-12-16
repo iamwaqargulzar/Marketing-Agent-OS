@@ -3,7 +3,7 @@ name: pricing
 description: "When the user wants to set pricing and packaging, or asks what to charge, whether to raise prices, or how to move existing customers: tiers, value metrics, per-seat vs usage, freemium and trials, willingness to pay, pricing pages. For in-app upgrade screens, see paywalls. For offers on services, courses, and high-ticket B2B, see offers."
 license: MIT AND Apache-2.0
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   domain: "gtm-sales"
   provenance: "source-d"
 ---
@@ -216,6 +216,8 @@ A price change is a rollout, not a switch you flip. Sequence it to de-risk:
 
 Expect — and accept — some churn. The customers most likely to leave over a justified increase are usually your least-profitable, highest-support, most price-sensitive accounts.
 
+For existing-customer communication, use the **emails** skill's [price-change sequence](references/shared/skills-emails-references-price-change-sequence.md): heads-up, reminder, and effective-date templates with permanent or temporary grandfathering variants. Honor the actual contract and account-level billing dates when choosing the branch.
+
 ---
 
 ## Pricing Page Best Practices
@@ -306,7 +308,7 @@ For Van Westendorp research, validate currency, billing period, offering, and th
 
 ## Complete source workflow
 
-Original entrypoints: `source-d/skills/pricing/SKILL.md`. For original commands, agents, references, and dependencies, use the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
+Original entrypoints: `source-d/skills/pricing/SKILL.md`. Find tools with `python3 ../marketing-os/scripts/library.py list source-d --tools`. Use `run --approved SOURCE PATH` only after authorization for the exact action. See the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
 
 ## Marketing Agent OS operating rules
 

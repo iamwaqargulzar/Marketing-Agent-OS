@@ -3,7 +3,7 @@ name: social-creative-builder
 description: "Use when the user asks to \"turn this idea into posts for every platform\", \"write the X thread / LinkedIn post / 小红书 note\", or \"spec the carousel slides\"; turns one idea into N platform-native ready-to-paste packages — post/thread, caption, Threads text, 小红书 note, link post with first-comment placement — each adapted per the dated platform norm card (never verbatim cross-posting), every product claim held to approved claims-ledger wording or flagged [needs source], every variant tagged {formula | hook family | CTA type | signal optimized}, plus a carousel slide-spec mode (intro/content/outro slide roles, per-element char budgets, 小红书 3:4 / IG 4:5 / LinkedIn document PDF artboards, text-safe-zone + alt-text checklist). Not for creator deliverable briefs — use brief-generator; not for repurposing existing assets with paid boost — use content-amplifier. 社媒文案/一稿多发改写/小红书笔记/轮播图脚本"
 license: Apache-2.0
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   domain: "social-growth"
   provenance: "source-a"
 ---
@@ -91,7 +91,7 @@ Run bundled helpers from this skill's folder. They read data only unless their o
 
 ## Complete source workflow
 
-Original entrypoints: `source-a/social/craft/social-creative-builder/SKILL.md`. For original commands, agents, references, and dependencies, use the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
+Original entrypoints: `source-a/social/craft/social-creative-builder/SKILL.md`. Find tools with `python3 ../marketing-os/scripts/library.py list source-a --tools`. Use `run --approved SOURCE PATH` only after authorization for the exact action. See the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
 
 ## Marketing Agent OS operating rules
 

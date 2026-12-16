@@ -3,7 +3,7 @@ name: seo-dataforseo
 description: "Live SEO data via DataForSEO MCP server: SERP analysis, keyword research (volume, difficulty, intent, trends), backlink profiles, on-page analysis, competitor and content analysis, business listings, AI visibility (LLM mention tracking), and domain analytics. Requires DataForSEO extension installed. Use when user says \"dataforseo\", \"live SERP\", \"keyword volume\", \"backlink data\", \"AI visibility check\", or \"real search data\"."
 license: MIT
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   domain: "seo-geo"
   provenance: "source-b"
 ---
@@ -414,7 +414,7 @@ Run bundled helpers from this skill's folder. They read data only unless their o
 
 ## Complete source workflow
 
-Original entrypoints: `source-b/skills/seo-dataforseo/SKILL.md`. For original commands, agents, references, and dependencies, use the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
+Original entrypoints: `source-b/skills/seo-dataforseo/SKILL.md`. Find tools with `python3 ../marketing-os/scripts/library.py list source-b --tools`. Use `run --approved SOURCE PATH` only after authorization for the exact action. See the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
 
 ## Marketing Agent OS operating rules
 

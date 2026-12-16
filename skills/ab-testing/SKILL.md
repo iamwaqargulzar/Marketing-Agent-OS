@@ -3,7 +3,7 @@ name: ab-testing
 description: "When the user wants to plan, run, or read A/B tests, or asks a judgement call on one: is the result real, can we stop, which version won, is this worth testing at all: sample size, duration, significance, hypotheses, and experiment backlogs. For tracking setup, see analytics. For page-level conversion fixes, see cro."
 license: MIT AND Apache-2.0
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   domain: "cro"
   provenance: "source-d"
 ---
@@ -141,6 +141,7 @@ When a change only reaches visitors who interact with it (a hero video, a calcul
 - Single, meaningful change
 - Bold enough to make a difference
 - True to the hypothesis
+- In a factorial design (two headlines × two images), cells that share a level are identical on it. Write the shared element once and reuse it word for word. A cell that also changes structure, staging, or adds a claim confounds the factor it was meant to isolate
 
 ---
 
@@ -188,6 +189,7 @@ When a change only reaches visitors who interact with it (a hero video, a calcul
 - Monitor for technical issues
 - Check segment quality
 - Document external factors
+- Log ad-platform setting changes as confounds, with their dates: a new default (such as Meta product browsing sending taps to an in-app page) can shift who reaches the page mid-test
 
 **Avoid:**
 - Peek at results and stop early
@@ -374,7 +376,7 @@ Report effect size and uncertainty with the planned analysis. A p-value is condi
 
 ## Complete source workflow
 
-Original entrypoints: `source-d/skills/ab-testing/SKILL.md`. For original commands, agents, references, and dependencies, use the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
+Original entrypoints: `source-d/skills/ab-testing/SKILL.md`. Find tools with `python3 ../marketing-os/scripts/library.py list source-d --tools`. Use `run --approved SOURCE PATH` only after authorization for the exact action. See the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
 
 ## Marketing Agent OS operating rules
 

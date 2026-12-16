@@ -3,7 +3,7 @@ name: serp-markup-builder
 description: "Use when the user asks to \"optimize meta tags\", \"write title tags / meta descriptions\", \"add Open Graph or Twitter cards\", or \"generate schema / JSON-LD\" for FAQ, HowTo, Article, Product, or LocalBusiness rich-result candidates. Produces title/description options, an OG+Twitter block, and validated JSON-LD for the document head. Not for body copy — use content-writer; not for crawl/index technical issues — use technical-seo-checker. 标题优化/元描述/Schema标记/结构化数据"
 license: Apache-2.0
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   domain: "seo-geo"
   provenance: "source-a"
 ---
@@ -129,7 +129,7 @@ Run bundled helpers from this skill's folder. They read data only unless their o
 
 ## Complete source workflow
 
-Original entrypoints: `source-a/seo-geo/implement/serp-markup-builder/SKILL.md`. For original commands, agents, references, and dependencies, use the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
+Original entrypoints: `source-a/seo-geo/implement/serp-markup-builder/SKILL.md`. Find tools with `python3 ../marketing-os/scripts/library.py list source-a --tools`. Use `run --approved SOURCE PATH` only after authorization for the exact action. See the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
 
 ## Marketing Agent OS operating rules
 

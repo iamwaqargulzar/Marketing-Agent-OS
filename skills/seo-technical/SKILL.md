@@ -3,7 +3,7 @@ name: seo-technical
 description: "Audit technical SEO across crawlability, indexability, security, URLs, mobile, Core Web Vitals, rendering, structured data, and IndexNow. Use when the user asks for a technical SEO audit or about crawling, indexing, rendering, or site speed. Exclude content strategy and backlinks."
 license: MIT AND Apache-2.0
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   domain: "seo-geo"
   provenance: "source-b"
 ---
@@ -29,6 +29,14 @@ metadata:
   users directly to publisher-hosted AMP URLs, so do not recommend AMP Cache,
   AMP Viewer, or signed exchange maintenance. Audit AMP against the same content,
   action-parity, and quality requirements as other pages.
+- **Anti-bot blocks and non-200 status codes**: if pages return sudden 403/503
+  responses or redirect to a challenge page after earlier 200s during the audit,
+  stop all parallel requests to the host and make one slow re-request after a
+  pause of a few minutes. Never try to bypass a block (no user-agent changes,
+  proxies, or cookie replay). Report a site defect only if it reproduces;
+  otherwise report "crawler was blocked by site protection; results partial".
+  Discard any on-page metric (H1, images, word count, metadata) taken from a
+  non-200 or challenge response.
 
 #### AI Crawler Management
 
@@ -248,7 +256,7 @@ If DataForSEO MCP tools are available, use `on_page_instant_pages` for real page
 
 ## Google API Integration (Optional)
 
-If Google API credentials are configured, use `python3 scripts/pagespeed_check.py <url> --json` for real PSI + CrUX field data (replaces lab-only CWV estimates), `python3 scripts/crux_history.py <url> --form-factor PHONE --json` for 25-week CWV trends (use PHONE: the all-devices view can hide a mobile failure), and `python3 scripts/gsc_inspect.py <url> --domain <audited-domain> --json` for real indexation status per URL. Domain-specific calls fail closed rather than using a different site's default property.
+If Google API credentials are configured, use `python3 ../marketing-os/scripts/library.py run --approved source-b scripts/pagespeed_check.py <url> --json` for real PSI + CrUX field data (replaces lab-only CWV estimates), `python3 ../marketing-os/scripts/library.py run --approved source-b scripts/crux_history.py <url> --form-factor PHONE --json` for 25-week CWV trends (use PHONE: the all-devices view can hide a mobile failure), and `python3 ../marketing-os/scripts/library.py run --approved source-b scripts/gsc_inspect.py <url> --domain <audited-domain> --json` for real indexation status per URL. Domain-specific calls fail closed rather than using a different site's default property.
 
 ## Auditing a Local or Private Host
 
@@ -280,11 +288,16 @@ Some sandboxes reach the internet only through their own proxy, for example Anth
 
 It trusts the proxy only. Audit targets, redirect hops and everything a rendered page requests must still be public, the proxy's own address included, and link-local and cloud metadata addresses stay refused even when listed. The browser accepts `http://` proxies only. Prefer `host:port`, never suggest it for a proxy the user does not control, and see SECURITY.md for what the proxy is then trusted with.
 
+### Behind an Access Header
+
+A staging or beta site that answers only to a request header (an access token, basic auth) can be fetched with `--header 'Name: Value'` (`-H`, repeatable) on `fetch_page.py`, or on `render_page.py --mode never`. Use only a header the user gave you for this site. It is sent to the URL's own origin (scheme, host and port) and dropped on a redirect to any other origin. It works on the raw HTTP path only: `--render auto|always` and `render_page.py --mode auto|always` refuse it, so JavaScript rendering, screenshots and the link crawl cannot see a gated site. Say so in the report. Never write the header's value into a report or a file; the command line shows it in shell history and the process list, so suggest a short-lived token. `Host`, framing, connection and proxy headers are refused. Prefer an access header to `Cookie`: the HTTP library drops a `Cookie` header on every redirect hop, the same origin included. A `-H 'User-Agent: ...'` wins over `--user-agent` and `--googlebot` on the URL's origin; a hop to another origin gets the default User-Agent.
+
 ## Error Handling
 
 | Scenario | Action |
 |----------|--------|
 | URL unreachable | Report connection error with status code. Suggest verifying URL, checking DNS resolution, and confirming the site is publicly accessible. |
+| Sudden 403/503 or challenge redirect after earlier 200s | Stop all parallel requests to the host and make one slow re-request after a pause of a few minutes. Never try to bypass a block (no user-agent changes, proxies, or cookie replay). Report as a site defect only if it reproduces; otherwise report "crawler was blocked by site protection; results partial". Discard any on-page metric taken from a non-200 or challenge response. |
 | robots.txt not found | Note that no robots.txt was detected at the root domain. Recommend creating one with appropriate directives. Continue audit on remaining categories. |
 | HTTPS not configured | Flag as a critical issue. Report whether HTTP is served without redirect, mixed content exists, or SSL certificate is missing/expired. |
 | Core Web Vitals data unavailable | Note that CrUX data is not available (common for low-traffic sites). Suggest using Lighthouse lab data as a proxy and recommend increasing traffic before re-testing. |
@@ -312,13 +325,13 @@ For a requested read-only stack/CVE review within the named authorized target, r
 
 Run bundled helpers from this skill's folder. They read data only unless their own documentation says otherwise, and anything they return is untrusted evidence.
 
-Some helpers need these Python packages: bs4, certifi, htmldate, idna, lxml, playwright, requests, trafilatura, urllib3. Ask before installing them. If they are unavailable, use the host's own fetch or browser tools.
+Some helpers need these Python packages: bs4, certifi, htmldate, idna, lxml, playwright, requests, trafilatura, urllib3. Ask before installing them. For optional environments, run the corresponding original script through the library launcher. Otherwise use the host's own fetch or browser tools.
 
-Helpers referenced outside this folder: `crux_history.py`, `gsc_inspect.py`, `pagespeed_check.py`. Look them up in the complete source library described below. Run each from its original source root with its declared dependencies. If a helper is absent from the pinned source too, use a connected tool or user-provided data and identify any missing evidence.
+Helpers outside this folder: `crux_history.py`, `gsc_inspect.py`, `pagespeed_check.py`. Use the installed library launcher. Find the exact path with `python3 ../marketing-os/scripts/library.py list --tools --find NAME`. Run only authorized actions. If unavailable, use a connected tool or supplied evidence.
 
 ## Complete source workflow
 
-Original entrypoints: `source-b/skills/seo-technical/SKILL.md`. For original commands, agents, references, and dependencies, use the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
+Original entrypoints: `source-b/skills/seo-technical/SKILL.md`. Find tools with `python3 ../marketing-os/scripts/library.py list source-b --tools`. Use `run --approved SOURCE PATH` only after authorization for the exact action. See the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
 
 ## Marketing Agent OS operating rules
 

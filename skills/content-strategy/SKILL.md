@@ -3,7 +3,7 @@ name: content-strategy
 description: "When the user wants to plan content, or asks which topic or piece to prioritize, what to write about, or why posts bring no customers: topic clusters, editorial calendars, roadmaps tied to customers and search. For writing pieces, see copywriting. For SEO audits, see seo-audit. For social content, see social."
 license: MIT AND Apache-2.0
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   domain: "content"
   provenance: "source-d"
 ---
@@ -459,7 +459,7 @@ Use `link-building` to qualify editorial opportunities for real research, tools,
 
 ## Complete source workflow
 
-Original entrypoints: `source-d/skills/content-strategy/SKILL.md`. For original commands, agents, references, and dependencies, use the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
+Original entrypoints: `source-d/skills/content-strategy/SKILL.md`. Find tools with `python3 ../marketing-os/scripts/library.py list source-d --tools`. Use `run --approved SOURCE PATH` only after authorization for the exact action. See the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
 
 ## Marketing Agent OS operating rules
 

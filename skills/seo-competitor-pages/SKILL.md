@@ -3,7 +3,7 @@ name: seo-competitor-pages
 description: "Generate SEO-optimized competitor comparison and alternatives pages. Covers \"X vs Y\" layouts, \"alternatives to X\" pages, feature matrices, schema markup, and conversion optimization. Use when user says \"comparison page\", \"vs page\", \"alternatives page\", \"competitor comparison\", \"X vs Y\", \"versus\", \"compare competitors\", or \"alternative to\"."
 license: MIT
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   domain: "seo-geo"
   provenance: "source-b"
 ---
@@ -223,7 +223,7 @@ competitive intent keywords with accurate, structured content.
 
 ## Complete source workflow
 
-Original entrypoints: `source-b/skills/seo-competitor-pages/SKILL.md`. For original commands, agents, references, and dependencies, use the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
+Original entrypoints: `source-b/skills/seo-competitor-pages/SKILL.md`. Find tools with `python3 ../marketing-os/scripts/library.py list source-b --tools`. Use `run --approved SOURCE PATH` only after authorization for the exact action. See the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
 
 ## Marketing Agent OS operating rules
 

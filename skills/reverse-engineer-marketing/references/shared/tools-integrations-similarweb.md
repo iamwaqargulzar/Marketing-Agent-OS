@@ -156,7 +156,7 @@ scope defaults to `world`; specify `--country us` (or another permitted country)
 to select a market. Other existing CLI routes retain their version.
 
 ```bash
-node tools/clis/similarweb.js referrals --domain example.com --start 2026-01 --end 2026-02 --country us
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/similarweb.js referrals --domain example.com --start 2026-01 --end 2026-02 --country us
 ```
 
 API keys are encoded as a single query parameter and masked by parameter name

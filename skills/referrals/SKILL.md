@@ -3,7 +3,7 @@ name: referrals
 description: "When the user wants referral and affiliate programs or word of mouth, or asks what to reward, how much to pay, or which loop to start with: refer-a-friend incentives, commissions and payouts, partner programs, 'made with' badges, review campaigns. For launch virality, see launch. For creator deals, see influencer-marketing."
 license: MIT AND Apache-2.0
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   domain: "social-growth"
   provenance: "source-d"
 ---
@@ -242,7 +242,7 @@ They get [their reward] too.
 
 ## Affiliate Programs
 
-**For detailed affiliate program design, commission structures, recruitment, and tools**: See [references/affiliate-programs.md](references/affiliate-programs.md)
+**For detailed affiliate program design, commission structures, recruitment, and tools, or for checking that an existing partner link still credits the partner**: See [references/affiliate-programs.md](references/affiliate-programs.md)
 
 **For affiliate power-law mechanics (buyout clauses ~12× monthly commission, the 20/80 super-promoter rule, launch-affiliate tactics)**: See [references/viral-mechanisms.md](references/viral-mechanisms.md)
 
@@ -298,7 +298,7 @@ Read [references/reviews-and-affiliates.md](references/reviews-and-affiliates.md
 
 ## Complete source workflow
 
-Original entrypoints: `source-d/skills/referrals/SKILL.md`. For original commands, agents, references, and dependencies, use the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
+Original entrypoints: `source-d/skills/referrals/SKILL.md`. Find tools with `python3 ../marketing-os/scripts/library.py list source-d --tools`. Use `run --approved SOURCE PATH` only after authorization for the exact action. See the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
 
 ## Marketing Agent OS operating rules
 

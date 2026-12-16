@@ -7,8 +7,8 @@ Email marketing automation platform with CRM, contacts, deals pipeline, tags, au
 Discover the account's existing contact field IDs before assigning values:
 
 ```bash
-node tools/clis/activecampaign.js fields list --search 'Plan' --limit 20 --offset 0
-node tools/clis/activecampaign.js contacts sync --email owned@example.com \
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/activecampaign.js fields list --search 'Plan' --limit 20 --offset 0
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/activecampaign.js contacts sync --email owned@example.com \
   --field-values '[{"field":"12","value":"Enterprise"}]' --dry-run
 ```
 

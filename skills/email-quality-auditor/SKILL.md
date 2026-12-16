@@ -3,7 +3,7 @@ name: email-quality-auditor
 description: "Use when the user asks to \"audit an email program\" or \"is this campaign safe to send\"; runs a typed 20-item SEND profile with authentication, consent, opt-out, and claim veto checks on own evidence. Not for building deliverability setup — use deliverability-qa; not for designing lifecycle flows — use email-sequence-designer. 邮件质量审计/EQS评分/发送前放行"
 license: Apache-2.0
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   domain: "lifecycle"
   provenance: "source-a"
 ---
@@ -141,11 +141,11 @@ Persist only after explicit authorization to `memory/audits/email/YYYY-MM-DD-<to
 
 ## Helper notes
 
-Helpers referenced outside this folder: `generate-auditor-runtime.py`. Look them up in the complete source library described below. Run each from its original source root with its declared dependencies. If a helper is absent from the pinned source too, use a connected tool or user-provided data and identify any missing evidence.
+Helpers outside this folder: `generate-auditor-runtime.py`. Use the installed library launcher. Find the exact path with `python3 ../marketing-os/scripts/library.py list --tools --find NAME`. Run only authorized actions. If unavailable, use a connected tool or supplied evidence.
 
 ## Complete source workflow
 
-Original entrypoints: `source-a/email/deliver/email-quality-auditor/SKILL.md`. For original commands, agents, references, and dependencies, use the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
+Original entrypoints: `source-a/email/deliver/email-quality-auditor/SKILL.md`. Find tools with `python3 ../marketing-os/scripts/library.py list source-a --tools`. Use `run --approved SOURCE PATH` only after authorization for the exact action. See the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
 
 ## Marketing Agent OS operating rules
 

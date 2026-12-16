@@ -3,7 +3,7 @@ name: seo-matomo
 description: "Matomo Reporting API extension. Self-hosted or Matomo Cloud analytics as a GA4 alternative or complement. Organic traffic, landing pages, device / country breakdowns, referrers, search keywords. Triggers on \"Matomo\", \"self-hosted analytics\", \"analytics ohne Google\", \"GA4 alternative\", \"Matomo Reporting\", \"Piwik\"."
 license: MIT AND Apache-2.0
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   domain: "analytics"
   provenance: "source-b"
 ---
@@ -27,13 +27,13 @@ against Matomo Cloud and self-hosted instances.
 
 | Command | Underlying script |
 |---|---|
-| `/seo matomo check` | `python3 scripts/matomo_auth.py --check` |
-| `/seo matomo organic [site-id]` | `python3 scripts/matomo_report.py organic --site-id <id>` |
-| `/seo matomo top-pages` | `python3 scripts/matomo_report.py top-pages` |
-| `/seo matomo device` | `python3 scripts/matomo_report.py device` |
-| `/seo matomo country` | `python3 scripts/matomo_report.py country` |
-| `/seo matomo referrers` | `python3 scripts/matomo_report.py referrers` |
-| `/seo matomo keywords` | `python3 scripts/matomo_report.py keywords` |
+| `/seo matomo check` | `python3 ../marketing-os/scripts/library.py run --approved source-b scripts/matomo_auth.py --check` |
+| `/seo matomo organic [site-id]` | `python3 ../marketing-os/scripts/library.py run --approved source-b scripts/matomo_report.py organic --site-id <id>` |
+| `/seo matomo top-pages` | `python3 ../marketing-os/scripts/library.py run --approved source-b scripts/matomo_report.py top-pages` |
+| `/seo matomo device` | `python3 ../marketing-os/scripts/library.py run --approved source-b scripts/matomo_report.py device` |
+| `/seo matomo country` | `python3 ../marketing-os/scripts/library.py run --approved source-b scripts/matomo_report.py country` |
+| `/seo matomo referrers` | `python3 ../marketing-os/scripts/library.py run --approved source-b scripts/matomo_report.py referrers` |
+| `/seo matomo keywords` | `python3 ../marketing-os/scripts/library.py run --approved source-b scripts/matomo_report.py keywords` |
 
 All commands accept `--days` (default 28), `--limit`, `--site-id`, and
 `--json`. The site ID falls back to `MATOMO_SITE_ID` from settings.
@@ -58,7 +58,7 @@ All commands accept `--days` (default 28), `--limit`, `--site-id`, and
 - For AI Overview / GEO citability work, route to `seo-geo`. Matomo
   offers no LLM-specific signals.
 - During `/seo audit`, the orchestrator spawns the `seo-matomo` agent
-  (analogous to `seo-google`) whenever `python3 scripts/matomo_auth.py
+  (analogous to `seo-google`) whenever `python3 ../marketing-os/scripts/library.py run --approved source-b scripts/matomo_auth.py
   --check` succeeds. Both agents can be active simultaneously when the
   user has both GA4 and Matomo configured.
 
@@ -93,7 +93,7 @@ the allowlist is the supported route. Details in
   Ask the user for the URL their instance actually serves the API from.
 - Missing credentials: report which env vars / config keys are unset and
   remind the user to run `extensions/matomo/install.sh` or
-  `python3 scripts/matomo_auth.py --setup`.
+  `python3 ../marketing-os/scripts/library.py run --approved source-b scripts/matomo_auth.py --setup`.
 - HTTP 401/403 from Matomo: the token lacks view access for the given
   site. Verify the token scope in Matomo Administration -> Personal ->
   Security -> API Tokens. The skill never logs the token.
@@ -186,11 +186,11 @@ Read-only analysis within the user's requested Matomo scope is allowed. Obtain e
 
 ## Helper notes
 
-Helpers referenced outside this folder: `matomo_auth.py`, `matomo_report.py`. Look them up in the complete source library described below. Run each from its original source root with its declared dependencies. If a helper is absent from the pinned source too, use a connected tool or user-provided data and identify any missing evidence.
+Helpers outside this folder: `matomo_auth.py`, `matomo_report.py`. Use the installed library launcher. Find the exact path with `python3 ../marketing-os/scripts/library.py list --tools --find NAME`. Run only authorized actions. If unavailable, use a connected tool or supplied evidence.
 
 ## Complete source workflow
 
-Original entrypoints: `source-b/extensions/matomo/skills/seo-matomo/SKILL.md`. For original commands, agents, references, and dependencies, use the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
+Original entrypoints: `source-b/extensions/matomo/skills/seo-matomo/SKILL.md`. Find tools with `python3 ../marketing-os/scripts/library.py list source-b --tools`. Use `run --approved SOURCE PATH` only after authorization for the exact action. See the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
 
 ## Marketing Agent OS operating rules
 

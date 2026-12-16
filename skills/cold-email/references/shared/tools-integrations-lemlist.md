@@ -23,73 +23,73 @@ Multichannel outreach platform: email sequences plus LinkedIn steps (invitations
 ### List campaigns
 
 ```bash
-node tools/clis/lemlist.js campaigns list --offset 0 --limit 20
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/lemlist.js campaigns list --offset 0 --limit 20
 ```
 
 ### Get campaign details and stats
 
 ```bash
 # Get campaign
-node tools/clis/lemlist.js campaigns get --id cam_abc123
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/lemlist.js campaigns get --id cam_abc123
 
 # Get campaign stats
-node tools/clis/lemlist.js campaigns stats --id cam_abc123 \
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/lemlist.js campaigns stats --id cam_abc123 \
   --start-date 2026-01-01T00:00:00.000Z --end-date 2026-01-31T23:59:59.999Z
 
 # Export campaign data
-node tools/clis/lemlist.js campaigns export --id cam_abc123
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/lemlist.js campaigns export --id cam_abc123
 ```
 
 ### Manage leads in a campaign
 
 ```bash
 # List leads
-node tools/clis/lemlist.js leads list --campaign-id cam_abc123
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/lemlist.js leads list --campaign-id cam_abc123
 
 # Add a lead
-node tools/clis/lemlist.js leads add --campaign-id cam_abc123 --email john@example.com --first-name John --last-name Doe --company "Example Inc"
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/lemlist.js leads add --campaign-id cam_abc123 --email john@example.com --first-name John --last-name Doe --company "Example Inc"
 
 # Get lead details
-node tools/clis/lemlist.js leads get --campaign-id cam_abc123 --email john@example.com
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/lemlist.js leads get --campaign-id cam_abc123 --email john@example.com
 
 # Remove a lead
-node tools/clis/lemlist.js leads delete --campaign-id cam_abc123 --email john@example.com
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/lemlist.js leads delete --campaign-id cam_abc123 --email john@example.com
 ```
 
 ### Manage unsubscribes
 
 ```bash
 # List unsubscribed emails
-node tools/clis/lemlist.js unsubscribes list
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/lemlist.js unsubscribes list
 
 # Add to unsubscribe list
-node tools/clis/lemlist.js unsubscribes add --email john@example.com
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/lemlist.js unsubscribes add --email john@example.com
 
 # Remove from unsubscribe list
-node tools/clis/lemlist.js unsubscribes delete --email john@example.com
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/lemlist.js unsubscribes delete --email john@example.com
 ```
 
 ### View activities
 
 ```bash
 # All activities
-node tools/clis/lemlist.js activities list
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/lemlist.js activities list
 
 # Filter by campaign and type
-node tools/clis/lemlist.js activities list --campaign-id cam_abc123 --type emailsOpened
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/lemlist.js activities list --campaign-id cam_abc123 --type emailsOpened
 ```
 
 ### Manage webhooks
 
 ```bash
 # List hooks
-node tools/clis/lemlist.js hooks list
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/lemlist.js hooks list
 
 # Create a webhook
-node tools/clis/lemlist.js hooks create --target-url https://example.com/webhook --event emailsOpened
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/lemlist.js hooks create --target-url https://example.com/webhook --event emailsOpened
 
 # Delete a webhook
-node tools/clis/lemlist.js hooks delete --id hook_123
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/lemlist.js hooks delete --id hook_123
 ```
 
 `--event` maps to the API's `type` filter. Sending a different field would omit
@@ -99,7 +99,7 @@ the filter and subscribe the destination to all events. See the
 ### Team info
 
 ```bash
-node tools/clis/lemlist.js team info
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/lemlist.js team info
 ```
 
 ## Rate Limits

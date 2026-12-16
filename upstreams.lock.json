@@ -1,9 +1,9 @@
 {
-  "audited_on": "2026-12-06",
+  "audited_on": "2026-12-16",
   "schema_version": 1,
   "sources": {
     "source-a": {
-      "commit": "de11d29eba00ee6190b5ca06d3390abbef7e2dae",
+      "commit": "befb382d3a8f4e7151b49a760dca942541d274c0",
       "file_count": 961,
       "file_modes": {
         ".githooks/pre-commit": "100755",
@@ -34,15 +34,13 @@
       "license": "Apache-2.0",
       "path": "upstreams/source-a",
       "repository": "aaron-he-zhu/aaron-marketing-skills",
-      "tree_sha256": "36043dd40da7bed1523295cc07f36cebb36cb30660c16b3699c94b18a70345c3",
+      "tree_sha256": "558c3d6b598e0a66adb2c9b6aa51403fb6214e9791bdde4ecfd2a8db3634a803",
       "url": "https://github.com/aaron-he-zhu/aaron-marketing-skills.git"
     },
     "source-b": {
-      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
-      "file_count": 633,
+      "commit": "f599db7b1f4dbc3208ae0991792fc4b52181290a",
+      "file_count": 646,
       "file_modes": {
-        "extensions/ahrefs/install.sh": "100755",
-        "extensions/ahrefs/uninstall.sh": "100755",
         "extensions/banana/install.sh": "100755",
         "extensions/banana/scripts/batch.py": "100755",
         "extensions/banana/scripts/cost_tracker.py": "100755",
@@ -62,10 +60,6 @@
         "extensions/matomo/uninstall.sh": "100755",
         "extensions/posthog/install.sh": "100755",
         "extensions/posthog/uninstall.sh": "100755",
-        "extensions/profound/install.sh": "100755",
-        "extensions/profound/uninstall.sh": "100755",
-        "extensions/seranking/install.sh": "100755",
-        "extensions/seranking/uninstall.sh": "100755",
         "extensions/shopify/install.sh": "100755",
         "extensions/shopify/uninstall.sh": "100755",
         "extensions/unlighthouse/install.sh": "100755",
@@ -81,7 +75,9 @@
         "scripts/gbp_deprecation_lint.py": "100755",
         "scripts/parasite_risk.py": "100755",
         "scripts/parse_html.py": "100755",
+        "scripts/product_matrix.py": "100755",
         "scripts/runtime.py": "100755",
+        "scripts/serp_overlap.py": "100755",
         "scripts/shopify_crawl.py": "100755",
         "scripts/shopify_env.py": "100755",
         "uninstall.sh": "100755"
@@ -89,7 +85,7 @@
       "license": "MIT",
       "path": "upstreams/source-b",
       "repository": "AgriciDaniel/claude-seo",
-      "tree_sha256": "4a67de871ae9f6e8de313326184cd2f644ce5eb415dc2b23e702334129fb8666",
+      "tree_sha256": "b6ba2440b4ecbf109699a2d4466d28e23a1a7139e7c2482a5533bdb645a51f90",
       "url": "https://github.com/AgriciDaniel/claude-seo.git"
     },
     "source-c": {
@@ -106,10 +102,9 @@
       "url": "https://github.com/zubair-trabzada/geo-seo-claude.git"
     },
     "source-d": {
-      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
-      "file_count": 906,
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "file_count": 955,
       "file_modes": {
-        "CLAUDE.md": "120000",
         "skills/conversion-tracking/scripts/check_recipes.py": "100755",
         "tests/run-official-validator-regression.sh": "100755",
         "tests/run-regression.sh": "100755",
@@ -166,6 +161,7 @@
         "tools/clis/resend.js": "100755",
         "tools/clis/rewardful.js": "100755",
         "tools/clis/savvycal.js": "100755",
+        "tools/clis/searchapi.js": "100755",
         "tools/clis/segment.js": "100755",
         "tools/clis/semrush.js": "100755",
         "tools/clis/sendgrid.js": "100755",
@@ -185,7 +181,7 @@
       "license": "MIT",
       "path": "upstreams/source-d",
       "repository": "coreyhaines31/marketingskills",
-      "tree_sha256": "2232a8144bc5e285a7fbc18b3ea816d4203ea1e143721a390cf97610b9b4b140",
+      "tree_sha256": "927d9b7aa6d3e40c41f1096287faba92684da8b5f1b26a04b828039f77d2b16a",
       "url": "https://github.com/coreyhaines31/marketingskills.git"
     }
   }

@@ -1,6 +1,27 @@
 # Marketing Agent OS installation
 
-The package is self-contained. Instructions need no runtime. Each skill carries the helpers it uses: many need only Python 3, and some list optional packages such as `requests` or `playwright` in the skill's helper notes. Skills ask before installing anything.
+## Single installation
+
+From the directory containing the release ZIP, run the command below with Python 3.12. Use a new project directory or a project with no conflicting skills.
+
+```sh
+python3 Marketing-Agent-OS-v2.4.0.zip --project /path/to/project --with-runtime-deps
+```
+
+On Windows, substitute `py -3.12` for `python3`. From a checkout, substitute `scripts/install.py` for the ZIP. The shell wrappers accept `--with-runtime-deps` or `-WithRuntimeDeps` on PowerShell. The ZIP runs directly without unpacking it yourself.
+
+This installs all 244 skills, 25 agent briefs, four current source archives and two compatibility archives. The optional dependency flag downloads Python packages into three isolated environments for current SEO, GEO and legacy SEO. The launcher picks the right environment. The default is under the user's home directory in `.local/share/marketing-agent-os`. To relocate it, set the same absolute `MAOS_ENV_HOME` for installation and execution. Omit the flag for an offline install.
+
+Use Node.js 22 or later for the full JavaScript tool set. Browser automation, platform-specific plugins, provider access and some report formats may need extra system software, logins or host registration. Installation does not enable hooks or contact any marketing accounts.
+
+From the destination project, verify the installation and look up commands.
+
+```sh
+python3 .agents/skills/marketing-os/scripts/library.py verify
+python3 .agents/skills/marketing-os/scripts/library.py list source-d --tools --find tools/clis/
+```
+
+The default installer skips existing skill directories. Before upgrading an older installation, review local edits and back them up. Use `--dry-run` to preview changes and `--force` only when replacing the selected directories is intended.
 
 ## Operating systems
 
@@ -38,9 +59,9 @@ Use repeated `--skill` flags, for example:
 
 `python3 scripts/install.py --agent codex --skill marketing-os --skill seo --skill ai-seo --skill cro`
 
-With 243 skills, a selective install improves discovery on hosts with limited context budgets. Skills mention related skills by name; if one is not installed, the agent says so instead of failing.
+With 244 skills, a selective install improves discovery on hosts with limited context budgets. Skills mention related skills by name; if one is not installed, the agent says so instead of failing.
 
-The Python installer includes the shared `marketing-os` library with specialist selections. When selecting specialists through a third-party skill manager, select `marketing-os` too. Each source runtime can be extracted offline, including its original dependency manifests, helpers, tests, and agent definitions. See the [source library guide](skills/marketing-os/references/source-library.md). Use `--force` to upgrade an existing package-owned skill after reviewing local changes.
+The Python installer includes the shared `marketing-os` library with specialist selections. When selecting specialists through a third-party skill manager, select `marketing-os` too. The launcher reads and runs original tools on demand. See the [source library guide](skills/marketing-os/references/source-library.md). Use `--force` to upgrade an existing package-owned skill after reviewing local changes.
 
 ## Additional hosts
 

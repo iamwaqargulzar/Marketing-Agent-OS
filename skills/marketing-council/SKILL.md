@@ -3,7 +3,7 @@ name: marketing-council
 description: "When the user wants several expert takes on a marketing decision, or asks what a famous marketer would say about it: a simulated board (Seth Godin, David Ogilvy, April Dunford, Byron Sharp, and more), each grounded in their documented frameworks, where they disagree, and a recommendation. To execute, hand off to the relevant skill."
 license: MIT
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   domain: "strategy"
   provenance: "source-d"
 ---
@@ -166,7 +166,7 @@ Users can extend the bench ("add my own advisor"). Create a dossier following th
 
 ## Complete source workflow
 
-Original entrypoints: `source-d/skills/marketing-council/SKILL.md`. For original commands, agents, references, and dependencies, use the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
+Original entrypoints: `source-d/skills/marketing-council/SKILL.md`. Find tools with `python3 ../marketing-os/scripts/library.py list source-d --tools`. Use `run --approved SOURCE PATH` only after authorization for the exact action. See the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
 
 ## Marketing Agent OS operating rules
 

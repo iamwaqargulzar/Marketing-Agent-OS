@@ -90,7 +90,7 @@ returns an empty response body. The CLI confirms submission only for a successfu
 HTTP response. `--dry-run` prints the redacted PUT request without claiming submission.
 
 ```bash
-node tools/clis/google-search-console.js sitemaps submit --site-url sc-domain:example.com \
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/google-search-console.js sitemaps submit --site-url sc-domain:example.com \
   --sitemap-url https://example.com/sitemap.xml --dry-run
 ```
 
@@ -164,12 +164,12 @@ omits `startRow` unless you specify it.
 
 ```bash
 # First page
-node tools/clis/google-search-console.js search query \
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/google-search-console.js search query \
   --site-url sc-domain:example.com \
   --start-date 2026-09-01 --end-date 2026-09-30 --limit 1000
 
 # Next page, after receiving 1,000 rows
-node tools/clis/google-search-console.js search query \
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/google-search-console.js search query \
   --site-url sc-domain:example.com \
   --start-date 2026-09-01 --end-date 2026-09-30 --limit 1000 --start-row 1000
 ```

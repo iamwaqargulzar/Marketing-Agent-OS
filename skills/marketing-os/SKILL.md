@@ -35,6 +35,8 @@ Several families cover similar ground from different angles. Choose by the job, 
 | Full GEO audit or a client report | `geo-audit`, then `geo-report` | `ai-seo` |
 | One GEO question | `geo-citability`, `geo-crawlers`, `geo-llmstxt`, `geo-schema`, `geo-brand-mentions`, or `geo-platform-optimizer` | `geo-audit` |
 | Write or refresh SEO content | `content-writer` | `copywriting` |
+| Prepare an existing article for a Git-backed site | `seo-publish` | `content-writer` |
+| Provider-specific SEO and AI visibility | `seo-ahrefs`, `seo-profound` or `seo-seranking` | `seo` |
 | Page copy that must convert | `copywriting` | `content-writer` |
 | Edit an existing draft | `copy-editing` | `copywriting` |
 | Is a draft ready to publish | `content-quality-auditor` | a writing skill |
@@ -74,3 +76,7 @@ When another skill should continue the work, provide:
 - `references/connectors.md` and `references/connector-catalog.md`: optional data and tool integrations
 
 The [complete source library](references/source-library.md) contains all four original workflows and their tooling. Use the source root specified by the specialist when a step needs its original runtime.
+
+## Installed tools
+
+From this folder, search all installed sources with `python3 scripts/library.py list --find NAME`. Read a command or integration guide with `python3 scripts/library.py read SOURCE PATH`. Use the [library guide](references/source-library.md) for launch syntax and approval requirements. Use `source-a` for registries and dashboards, `source-b` for SEO, `source-c` for GEO and CRM, and `source-d` for provider CLIs. The retained `seo-v2` runtime supplies Ahrefs, Profound, SE Ranking, Moz and Keywords Everywhere. Keep legacy and current scoring methods separate.

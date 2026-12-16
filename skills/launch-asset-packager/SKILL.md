@@ -3,7 +3,7 @@ name: launch-asset-packager
 description: "Use when the user asks to \"package the launch assets\", \"build a press kit\", or \"prep the store listing and go-live checklist\"; produces a tier-scoped launch asset manifest with production status — a press kit spec (factsheet, description, history, features, videos, images, logo and icon, awards, contact), demo script and screenshot specs, a launch FAQ, dual-store listing metadata drafts against the official character budgets (per App Store Connect / Play Console documentation), and a technical go-live checklist manifest (robots flip, sitemap, OG tags, analytics verification — execution stays with technical-seo-checker and serp-markup-builder). Not for the message copy itself — use message-house-builder or content-writer; not for landing page UX — use landing-optimizer; not for keyword research beyond the store surfaces — use keyword-research. 发布资产打包/press kit/商店listing规格/上线检查清单"
 license: Apache-2.0
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   domain: "gtm-sales"
   provenance: "source-a"
 ---
@@ -89,11 +89,11 @@ After delivering, ask before saving to `memory/launch/launch-asset-packager/YYYY
 
 ## Helper notes
 
-Helpers referenced outside this folder: `indexpush.py`. Look them up in the complete source library described below. Run each from its original source root with its declared dependencies. If a helper is absent from the pinned source too, use a connected tool or user-provided data and identify any missing evidence.
+Helpers outside this folder: `indexpush.py`. Use the installed library launcher. Find the exact path with `python3 ../marketing-os/scripts/library.py list --tools --find NAME`. Run only authorized actions. If unavailable, use a connected tool or supplied evidence.
 
 ## Complete source workflow
 
-Original entrypoints: `source-a/launch/assemble/launch-asset-packager/SKILL.md`. For original commands, agents, references, and dependencies, use the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
+Original entrypoints: `source-a/launch/assemble/launch-asset-packager/SKILL.md`. Find tools with `python3 ../marketing-os/scripts/library.py list source-a --tools`. Use `run --approved SOURCE PATH` only after authorization for the exact action. See the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
 
 ## Marketing Agent OS operating rules
 

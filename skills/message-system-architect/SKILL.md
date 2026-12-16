@@ -3,7 +3,7 @@ name: message-system-architect
 description: "Use when the user asks to \"author our durable brand message hierarchy\", \"build the brand message house that seeds the canon\", or \"define the main narrative, three pillars, and tagline for the whole brand\"; produces the DURABLE brand message system — main narrative, three value pillars, per-persona proof points (each labeled Measured / User-provided / '[needs source]'), and the tagline/one-liner — that seeds the narrative-registry canon and from which every per-launch house derives. Not for a single launch's message house or PR-FAQ — use message-house-builder; not for claim adjudication — use offer-claims-registry; not for the change-narrative arc itself — use strategic-narrative-designer. 品牌消息屋/主叙事/三支柱/标语/持久叙事 canon"
 license: Apache-2.0
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   domain: "strategy"
   provenance: "source-a"
 ---
@@ -88,7 +88,7 @@ After delivering the house, ask: "Save these results for future sessions?" On co
 
 ## Complete source workflow
 
-Original entrypoints: `source-a/narrative/architect/message-system-architect/SKILL.md`. For original commands, agents, references, and dependencies, use the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
+Original entrypoints: `source-a/narrative/architect/message-system-architect/SKILL.md`. Find tools with `python3 ../marketing-os/scripts/library.py list source-a --tools`. Use `run --approved SOURCE PATH` only after authorization for the exact action. See the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
 
 ## Marketing Agent OS operating rules
 

@@ -3,7 +3,7 @@ name: geo-compare
 description: "Monthly delta tracking and progress reporting for GEO clients. Compares two GEO audits (baseline vs. current), calculates score improvements across all categories, tracks action item completion, and generates a \"here's your progress\" client report. Use when user says \"compare\", \"delta\", \"monthly report\", \"progress\", \"confronta\", \"progressi\", \"report mensile\", or when running a monthly client check-in."
 license: MIT
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   domain: "seo-geo"
   provenance: "source-c"
 ---
@@ -306,7 +306,7 @@ fresh audit that weren't visible before. Frame declines as "newly discovered opp
 
 ## Complete source workflow
 
-Original entrypoints: `source-c/skills/geo-compare/SKILL.md`. For original commands, agents, references, and dependencies, use the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
+Original entrypoints: `source-c/skills/geo-compare/SKILL.md`. Find tools with `python3 ../marketing-os/scripts/library.py list source-c --tools`. Use `run --approved SOURCE PATH` only after authorization for the exact action. See the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
 
 ## Marketing Agent OS operating rules
 

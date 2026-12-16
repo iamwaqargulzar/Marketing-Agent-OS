@@ -235,7 +235,7 @@ For product arrays and typed event fields, use a JSON object instead of the
 flat `--property key:value,key:value` shorthand:
 
 ```bash
-node tools/clis/klaviyo.js events create --metric "Placed Order" --email buyer@example.com \
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/klaviyo.js events create --metric "Placed Order" --email buyer@example.com \
   --properties '{"items":[{"SKU":"sku-1","quantity":2}],"VIP":true}' --value 42.50 --dry-run
 ```
 

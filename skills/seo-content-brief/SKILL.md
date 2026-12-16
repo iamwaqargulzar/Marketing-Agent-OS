@@ -3,7 +3,7 @@ name: seo-content-brief
 description: "Generate competitive SEO content briefs with per-section word counts, competitor scoring, keyword placement guidance, and page-type templates. Supports both new page briefs and improve-existing-page briefs. Use when user says \"content brief\", \"write a brief\", \"content outline\", \"blog brief\", \"service page brief\", \"brief for\", \"writing brief\", \"content plan\", or \"outline for\"."
 license: MIT
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   domain: "seo-geo"
   provenance: "source-b"
 ---
@@ -225,10 +225,6 @@ When the user asks for "just an outline" or "content outline" instead of a full 
 
 If DataForSEO MCP tools are available, use `serp_organic_live_advanced` for real SERP data and competitor analysis, `kw_data_google_ads_search_volume` for keyword volume, `dataforseo_labs_bulk_keyword_difficulty` for difficulty scores, `dataforseo_labs_search_intent` for intent classification, and `on_page_content_parsing` for competitor content extraction.
 
-## Ahrefs Integration (Optional)
-
-If Ahrefs MCP tools are available, use `keywords-explorer-overview` for keyword volume and difficulty, `serp-overview` for SERP analysis, `site-explorer-organic-keywords` for existing keyword rankings, and `site-explorer-top-pages` for competitor page performance.
-
 ## Error Handling
 
 | Scenario | Action |
@@ -249,7 +245,7 @@ If Ahrefs MCP tools are available, use `keywords-explorer-overview` for keyword 
 
 ## Complete source workflow
 
-Original entrypoints: `source-b/skills/seo-content-brief/SKILL.md`. For original commands, agents, references, and dependencies, use the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
+Original entrypoints: `source-b/skills/seo-content-brief/SKILL.md`. Find tools with `python3 ../marketing-os/scripts/library.py list source-b --tools`. Use `run --approved SOURCE PATH` only after authorization for the exact action. See the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
 
 ## Marketing Agent OS operating rules
 

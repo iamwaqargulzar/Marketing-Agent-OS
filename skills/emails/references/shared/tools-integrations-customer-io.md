@@ -196,7 +196,7 @@ authentication and request bodies.
 
 ```bash
 export CUSTOMERIO_REGION=eu
-node tools/clis/customer-io.js customers get --id owned-customer-id --dry-run
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/customer-io.js customers get --id owned-customer-id --dry-run
 ```
 
 The default is `us`; `CUSTOMERIO_REGION=us` explicitly retains the existing
@@ -219,8 +219,8 @@ identifier from being re-added. This is different from the existing
 `customers delete` operation. Preview the request first:
 
 ```bash
-node tools/clis/customer-io.js customers suppress --id customer-123 --dry-run
-node tools/clis/customer-io.js customers unsuppress --id customer-123 --dry-run
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/customer-io.js customers suppress --id customer-123 --dry-run
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/customer-io.js customers unsuppress --id customer-123 --dry-run
 ```
 
 Both commands require the Track API Site ID and API key. Unsuppressing only

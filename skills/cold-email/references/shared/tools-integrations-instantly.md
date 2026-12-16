@@ -25,13 +25,13 @@ API facts below were checked against [developer.instantly.ai](https://developer.
 ### Campaigns
 
 ```bash
-node tools/clis/instantly.js campaigns list --limit 20
-node tools/clis/instantly.js campaigns get --id <campaign-id>
-node tools/clis/instantly.js campaigns activate --id <campaign-id>
-node tools/clis/instantly.js campaigns pause --id <campaign-id>
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/instantly.js campaigns list --limit 20
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/instantly.js campaigns get --id <campaign-id>
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/instantly.js campaigns activate --id <campaign-id>
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/instantly.js campaigns pause --id <campaign-id>
 
 # Why is a campaign not sending (or sending slowly)?
-node tools/clis/instantly.js campaigns sending-status --id <campaign-id>
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/instantly.js campaigns sending-status --id <campaign-id>
 ```
 
 ### Leads
@@ -40,17 +40,17 @@ Verify every list before it goes in (see the `prospecting` skill and the Truelis
 
 ```bash
 # Add one lead to a campaign
-node tools/clis/instantly.js leads add --campaign-id <id> --email jane@acme.com \
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/instantly.js leads add --campaign-id <id> --email jane@acme.com \
   --first-name Jane --company "Acme" --job-title "VP Marketing" --skip-if-in-workspace
 
 # Add up to 1,000 leads from a JSON file
-node tools/clis/instantly.js leads bulk-add --campaign-id <id> --file leads.json --skip-if-in-workspace
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/instantly.js leads bulk-add --campaign-id <id> --file leads.json --skip-if-in-workspace
 
 # List leads in a campaign (cursor pagination)
-node tools/clis/instantly.js leads list --campaign-id <id> --limit 100
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/instantly.js leads list --campaign-id <id> --limit 100
 
 # Record a reply outcome
-node tools/clis/instantly.js leads interest --email jane@acme.com --status meeting-booked
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/instantly.js leads interest --email jane@acme.com --status meeting-booked
 ```
 
 Interest statuses: `interested`, `meeting-booked`, `meeting-completed`, `won`, `out-of-office`, `not-interested`, `wrong-person`, `lost`, `no-show`.
@@ -59,8 +59,8 @@ Interest statuses: `interested`, `meeting-booked`, `meeting-completed`, `won`, `
 
 ```bash
 # Received emails, newest first (filter to a campaign, or unread only)
-node tools/clis/instantly.js emails replies --campaign-id <id> --unread
-node tools/clis/instantly.js emails unread-count
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/instantly.js emails replies --campaign-id <id> --unread
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/instantly.js emails unread-count
 ```
 
 For near-real-time reply handling, use Instantly's [webhooks](https://developer.instantly.ai/guides/webhook-events) (reply, interest-change, and bounce events) instead of polling.
@@ -68,17 +68,17 @@ For near-real-time reply handling, use Instantly's [webhooks](https://developer.
 ### Sending accounts and warmup
 
 ```bash
-node tools/clis/instantly.js accounts list --limit 50
-node tools/clis/instantly.js accounts get --email sender@yourdomain.com
-node tools/clis/instantly.js accounts warmup-analytics --emails sender1@yourdomain.com,sender2@yourdomain.com
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/instantly.js accounts list --limit 50
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/instantly.js accounts get --email sender@yourdomain.com
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/instantly.js accounts warmup-analytics --emails sender1@yourdomain.com,sender2@yourdomain.com
 ```
 
 ### Analytics
 
 ```bash
-node tools/clis/instantly.js analytics campaign --campaign-id <id> --start-date 2026-09-01 --end-date 2026-09-30
-node tools/clis/instantly.js analytics overview
-node tools/clis/instantly.js analytics steps --campaign-id <id>
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/instantly.js analytics campaign --campaign-id <id> --start-date 2026-09-01 --end-date 2026-09-30
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/instantly.js analytics overview
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/instantly.js analytics steps --campaign-id <id>
 ```
 
 Judge campaigns on replies, positive replies, and meetings. Open rates are unreliable since Apple Mail Privacy Protection, and many teams turn open tracking off for cold email.
@@ -86,8 +86,8 @@ Judge campaigns on replies, positive replies, and meetings. Open rates are unrel
 ### Blocklist (suppression)
 
 ```bash
-node tools/clis/instantly.js blocklist list --search acme.com
-node tools/clis/instantly.js blocklist add --entries "customer.com,unsubscribed@example.com"
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/instantly.js blocklist list --search acme.com
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/instantly.js blocklist add --entries "customer.com,unsubscribed@example.com"
 ```
 
 Keep customers, open deals, competitors, and everyone who opted out on any channel in the blocklist.

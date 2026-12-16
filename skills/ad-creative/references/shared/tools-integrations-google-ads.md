@@ -26,7 +26,7 @@ The repository's Google Ads CLI uses `GOOGLE_ADS_TOKEN` (OAuth access token) and
 Use a read-only first call after selecting the intended account:
 
 ```bash
-node tools/clis/google-ads.js account info
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/google-ads.js account info
 ```
 
 A successful response verifies this read's access; it does not establish permission for campaign edits or budget changes.
@@ -273,7 +273,7 @@ The built-in report commands cover common summaries. Use `query run` for the
 actions without writing another client:
 
 ```bash
-node tools/clis/google-ads.js query run --query \
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/google-ads.js query run --query \
   "SELECT campaign.id, segments.date, metrics.clicks FROM campaign WHERE segments.date BETWEEN '2026-01-01' AND '2026-01-03' ORDER BY segments.date LIMIT 100"
 ```
 

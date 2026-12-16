@@ -3,7 +3,7 @@ name: geo-audit
 description: "Full website GEO+SEO audit with parallel subagent delegation. Orchestrates a comprehensive Generative Engine Optimization audit across AI citability, platform analysis, technical infrastructure, content quality, and schema markup. Produces a composite GEO Score (0-100) with prioritized action plan."
 license: MIT AND Apache-2.0
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   domain: "seo-geo"
   provenance: "source-c"
 ---
@@ -341,7 +341,7 @@ For Phase 2 on a host without named agents, perform the five analyses sequential
 
 ## Complete source workflow
 
-Original entrypoints: `source-c/skills/geo-audit/SKILL.md`. For original commands, agents, references, and dependencies, use the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
+Original entrypoints: `source-c/skills/geo-audit/SKILL.md`. Find tools with `python3 ../marketing-os/scripts/library.py list source-c --tools`. Use `run --approved SOURCE PATH` only after authorization for the exact action. See the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
 
 ## Marketing Agent OS operating rules
 

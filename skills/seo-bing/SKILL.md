@@ -3,7 +3,7 @@ name: seo-bing
 description: "Bing Webmaster Tools + IndexNow extension. Microsoft Copilot citations are fed by the Bing index; this skill makes Bing visibility, link data, and IndexNow URL submission first-class."
 license: MIT AND Apache-2.0
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   domain: "seo-geo"
   provenance: "source-b"
 ---
@@ -33,11 +33,11 @@ specifically for **Amazon/Bing/Naver/Seznam.cz/Yandex/Yep indexing** and
 
 | Command | Underlying script |
 |---|---|
-| `/seo bing links <url>` | `python3 scripts/bing_webmaster.py links <url>` |
-| `/seo bing compare <urlA> <urlB>` | `python3 scripts/bing_webmaster.py compare <urlA> <urlB>`; both properties must be registered to the API account |
-| `/seo bing submit <url>` (single URL) | `python3 scripts/indexnow_submit.py --host ... --urls <url>` |
-| `/seo bing submit-batch <file>` | `python3 scripts/indexnow_submit.py --host ... --urls-file <file>` |
-| `/seo bing verify-indexnow` | `python3 scripts/indexnow_submit.py --host ... --verify-only` |
+| `/seo bing links <url>` | `python3 ../marketing-os/scripts/library.py run --approved source-b scripts/bing_webmaster.py links <url>` |
+| `/seo bing compare <urlA> <urlB>` | `python3 ../marketing-os/scripts/library.py run --approved source-b scripts/bing_webmaster.py compare <urlA> <urlB>`; both properties must be registered to the API account |
+| `/seo bing submit <url>` (single URL) | `python3 ../marketing-os/scripts/library.py run --approved source-b scripts/indexnow_submit.py --host ... --urls <url>` |
+| `/seo bing submit-batch <file>` | `python3 ../marketing-os/scripts/library.py run --approved source-b scripts/indexnow_submit.py --host ... --urls-file <file>` |
+| `/seo bing verify-indexnow` | `python3 ../marketing-os/scripts/library.py run --approved source-b scripts/indexnow_submit.py --host ... --verify-only` |
 
 ## When this skill applies
 
@@ -46,14 +46,14 @@ specifically for **Amazon/Bing/Naver/Seznam.cz/Yandex/Yep indexing** and
 - The user wants to nudge Amazon/Bing/Naver/Seznam.cz/Yandex/Yep indexing for fresh
   URLs.
 - The user manages both properties and wants to compare their Bing link data.
-  For an arbitrary competitor, route to DataForSEO, Moz, or Common Crawl.
+  For an arbitrary competitor, route to DataForSEO (without it, the comparison is Not assessed).
 
 ## Cross-skill delegation
 
 - For Google indexing (very different model, sitemap-driven, no
   IndexNow), use `seo-google indexing`.
 - For multi-source backlink confidence weighting, fall back to
-  `seo-backlinks` which already integrates Bing + Moz + CC.
+  `seo-backlinks` which already integrates Bing + CC + DataForSEO.
 
 ## Security
 
@@ -76,11 +76,11 @@ specifically for **Amazon/Bing/Naver/Seznam.cz/Yandex/Yep indexing** and
 
 ## Helper notes
 
-Helpers referenced outside this folder: `bing_webmaster.py`, `indexnow_submit.py`. Look them up in the complete source library described below. Run each from its original source root with its declared dependencies. If a helper is absent from the pinned source too, use a connected tool or user-provided data and identify any missing evidence.
+Helpers outside this folder: `bing_webmaster.py`, `indexnow_submit.py`. Use the installed library launcher. Find the exact path with `python3 ../marketing-os/scripts/library.py list --tools --find NAME`. Run only authorized actions. If unavailable, use a connected tool or supplied evidence.
 
 ## Complete source workflow
 
-Original entrypoints: `source-b/skills/seo-bing/SKILL.md`. For original commands, agents, references, and dependencies, use the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
+Original entrypoints: `source-b/skills/seo-bing/SKILL.md`. Find tools with `python3 ../marketing-os/scripts/library.py list source-b --tools`. Use `run --approved SOURCE PATH` only after authorization for the exact action. See the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
 
 ## Marketing Agent OS operating rules
 

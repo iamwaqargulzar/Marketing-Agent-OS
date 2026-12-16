@@ -9,12 +9,12 @@ MAOS_SKILLS_ROOT="."
 if [ ! -f .claude-plugin/plugin.json" ] || \
    [ ! -f references/system-catalog.json" ] || \
    [ ! -f references/capability-profiles.json" ] || \
-   [ ! -f scripts/profile-resolver.py" ]; then
+   [ ! -f scripts/profile-resolver.py ]; then
   echo "Marketing Agent OS profile runtime unavailable." >&2
   exit 1
 fi
 
-python3 scripts/profile-resolver.py" \
+python3 ../marketing-os/scripts/library.py run --approved source-a scripts/profile-resolver.py \
   --root "$PROJECT_ROOT" \
   --bundle-root "$MAOS_SKILLS_ROOT" \
   diagnose --json
@@ -111,13 +111,13 @@ Standalone degradation is fail-closed:
 Repository/plugin calls use the resolved absolute path, for example:
 
 ```bash
-python3 scripts/rubric-score.py" score run.json
-python3 scripts/validate-audit-artifact.py" artifact.md --relative-path memory/audits/content/artifact.md
-python3 scripts/validate-control-artifact.py" control.json --project-root "$PROJECT_ROOT"
-python3 scripts/context-resolver.py" resolve --request context-request.json --project-root "$PROJECT_ROOT" --output "$CONTEXT_MANIFEST"
-python3 scripts/runtime-controller.py" --root "$PROJECT_ROOT" --bundle-root "$MAOS_SKILLS_ROOT" --profile governed start controller-start.json
-python3 scripts/registry-events.py" verify consent
-python3 scripts/run-events.py" --root "$PROJECT_ROOT" verify "$RUN_ID"
+python3 ../marketing-os/scripts/library.py run --approved source-a scripts/rubric-score.py score run.json
+python3 ../marketing-os/scripts/library.py run --approved source-a scripts/validate-audit-artifact.py artifact.md --relative-path memory/audits/content/artifact.md
+python3 ../marketing-os/scripts/library.py run --approved source-a scripts/validate-control-artifact.py control.json --project-root "$PROJECT_ROOT"
+python3 ../marketing-os/scripts/library.py run --approved source-a scripts/context-resolver.py resolve --request context-request.json --project-root "$PROJECT_ROOT" --output "$CONTEXT_MANIFEST"
+python3 ../marketing-os/scripts/library.py run --approved source-a scripts/runtime-controller.py --root "$PROJECT_ROOT" --bundle-root "$MAOS_SKILLS_ROOT" --profile governed start controller-start.json
+python3 ../marketing-os/scripts/library.py run --approved source-a scripts/registry-events.py verify consent
+python3 ../marketing-os/scripts/library.py run --approved source-a scripts/run-events.py --root "$PROJECT_ROOT" verify "$RUN_ID"
 ```
 
 For a complete new Governed run, prefer the controller path documented in

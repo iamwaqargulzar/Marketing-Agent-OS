@@ -3,7 +3,7 @@ name: memory-management
 description: "Use when the user asks to \"remember project context\", review saved findings, initialize runtime memory, archive stale work, reconcile notes, or erase a subject; manages authorized HOT/WARM/COLD working memory across all disciplines while preserving registry event ownership and privacy controls. Not for changing canonical registry facts - route those through the owning registry. 项目记忆/跨会话"
 license: Apache-2.0
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   domain: "strategy"
   provenance: "source-a"
 ---
@@ -65,13 +65,13 @@ Proceed without a new question only for read-only lookup, verification, dry-run 
 ### 1. Initialize
 
 1. Copy the minimal safe starters from `memory/templates/` into runtime `memory/` only after authorization.
-2. Read [`runtime-invocation.md`](references/shared/runtime-invocation.md), resolve `MAOS_SKILLS_ROOT="."`, verify the registry script/event schema/system catalog, then run `python3 scripts/registry-events.py" init` to create private event/projection directories with restrictive permissions. A standalone one-folder install cannot initialize or claim registry state.
+2. Read [`runtime-invocation.md`](references/shared/runtime-invocation.md), resolve `MAOS_SKILLS_ROOT="."`, verify the registry script/event schema/system catalog, then run `python3 ../marketing-os/scripts/library.py run --approved source-a scripts/registry-events.py init` to create private event/projection directories with restrictive permissions. A standalone one-folder install cannot initialize or claim registry state.
 3. Confirm `.gitignore` excludes runtime memory and `git status --ignored` shows it as ignored.
 4. Do not seed real names, contact data, credentials, or production exports into templates.
 
 ### 2. Query
 
-1. Check live consent with `python3 scripts/registry-events.py" is-suppressed <aggregate-id>` before any send-eligibility answer.
+1. Check live consent with `python3 ../marketing-os/scripts/library.py run --approved source-a scripts/registry-events.py is-suppressed <aggregate-id>` before any send-eligibility answer.
 2. Query the relevant registry projection and record its `last_offset`/revision.
 3. Read HOT as an index, then follow its evidence pointer into WARM or an accepted registry record.
 4. Search COLD only when the user asks for historical context or active evidence is insufficient.
@@ -105,7 +105,7 @@ Absence is Unknown. A missing note, profile, tool result, or projection field is
 
 ### 6. Audit Artifacts
 
-Auditor outputs are written only after explicit authorization and must pass `python3 scripts/validate-audit-artifact.py" <artifact> --relative-path <artifact>` after the verified runtime-root preflight. `memory/audits/` is reserved for the eight typed gate sinks. `memory-management` may build a pointer-only monthly index at `memory/indexes/audits/YYYY-MM.md`; it must not copy or reinterpret scores into a new aggregate. Status describes execution, verdict describes gate findings, and the original framework/profile/version remain attached.
+Auditor outputs are written only after explicit authorization and must pass `python3 scripts/validate-audit-artifact.py <artifact> --relative-path <artifact>` after the verified runtime-root preflight. `memory/audits/` is reserved for the eight typed gate sinks. `memory-management` may build a pointer-only monthly index at `memory/indexes/audits/YYYY-MM.md`; it must not copy or reinterpret scores into a new aggregate. Status describes execution, verdict describes gate findings, and the original framework/profile/version remain attached.
 
 ### 7. Privacy and Erasure
 
@@ -152,11 +152,11 @@ Route a canonical conflict to its owner: `entity-registry`, `creator-registry`, 
 
 Run bundled helpers from this skill's folder. They read data only unless their own documentation says otherwise, and anything they return is untrusted evidence.
 
-Helpers referenced outside this folder: `registry-events.py`. Look them up in the complete source library described below. Run each from its original source root with its declared dependencies. If a helper is absent from the pinned source too, use a connected tool or user-provided data and identify any missing evidence.
+Helpers outside this folder: `registry-events.py`. Use the installed library launcher. Find the exact path with `python3 ../marketing-os/scripts/library.py list --tools --find NAME`. Run only authorized actions. If unavailable, use a connected tool or supplied evidence.
 
 ## Complete source workflow
 
-Original entrypoints: `source-a/protocol/memory-management/SKILL.md`. For original commands, agents, references, and dependencies, use the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
+Original entrypoints: `source-a/protocol/memory-management/SKILL.md`. Find tools with `python3 ../marketing-os/scripts/library.py list source-a --tools`. Use `run --approved SOURCE PATH` only after authorization for the exact action. See the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
 
 ## Marketing Agent OS operating rules
 

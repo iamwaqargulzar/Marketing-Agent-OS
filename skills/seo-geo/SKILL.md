@@ -3,7 +3,7 @@ name: seo-geo
 description: "Audit and improve content for AI Overviews and answer engines, including citability, entity clarity, crawler access, brand signals, and passage structure. Use when the user asks about AI Overviews, AI Mode, ChatGPT, Perplexity or Gemini citations, GEO, or AI search visibility."
 license: MIT
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   domain: "seo-geo"
   provenance: "source-b"
 ---
@@ -97,7 +97,8 @@ Third-party studies report that **most AI Overview citations come from top-10 ra
 - Clean H1->H2->H3 heading hierarchy
 - Question-based headings (matches query patterns)
 - Short paragraphs (2-4 sentences)
-- Tables for comparative data
+- Tables for comparative data (for product comparisons, build them from real
+  specs with `/seo ecommerce matrix`, see `seo-ecommerce`)
 - Ordered/unordered lists for step-by-step or multi-item content
 - FAQ sections with clear Q&A format
 
@@ -340,7 +341,7 @@ core-update entries first:
 Generate `GEO-ANALYSIS.md` with:
 
 1. **GEO Readiness Score: XX/100** (a heuristic checklist score; see the note under GEO Analysis Criteria)
-2. **Platform breakdown** (Google AIO, ChatGPT, Perplexity): give a score only for platforms measured with a tool (for example DataForSEO or SE Ranking); otherwise report qualitative readiness and say it was not measured
+2. **Platform breakdown** (Google AIO, ChatGPT, Perplexity): give a score only for platforms measured with a tool (for example DataForSEO AI Optimization); otherwise report qualitative readiness and say it was not measured
 3. **Search & Entity Grounding Check (WebSearch Proxy) / Live Assistant Visibility Snapshot** (per `references/live-visibility-and-entity.md`): 5-6 real queries (1-2 brand, 2 category/commercial, 2 use-case) logging Appeared?, Domain Cited?, Sources Cited, and Factual Errors verbatim, with a point-in-time disclaimer and a **30-day recheck date** (label WebSearch-only checks as Search & Entity Grounding Check (WebSearch Proxy); reserve Live Assistant Visibility Snapshot for live/paid assistant scrapers)
 4. **AI Crawler Access Status** -- report each crawler separately with the
    capability it governs. Training access (`GPTBot`, `Google-Extended`, `CCBot`,
@@ -422,7 +423,7 @@ Run bundled helpers from this skill's folder. They read data only unless their o
 
 ## Complete source workflow
 
-Original entrypoints: `source-b/skills/seo-geo/SKILL.md`. For original commands, agents, references, and dependencies, use the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
+Original entrypoints: `source-b/skills/seo-geo/SKILL.md`. Find tools with `python3 ../marketing-os/scripts/library.py list source-b --tools`. Use `run --approved SOURCE PATH` only after authorization for the exact action. See the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
 
 ## Marketing Agent OS operating rules
 

@@ -7,7 +7,6 @@ with free sources.
 
 | Source | Auth | Any Domain? | Data Quality | Coverage vs Commercial | Rate Limit |
 |--------|------|-------------|-------------|----------------------|------------|
-| **Moz API** | API key (free signup) | Yes | ★★★★☆ | ~70% for DA/PA | 1 req/10s, 2,500 rows/mo |
 | **Bing Webmaster** | API key (free) | Verified sites only | ★★★☆☆ | ~15% (Bing index) | Generous |
 | **Common Crawl** | None (public) | Yes | ★★★☆☆ | ~25-40% domains | N/A |
 | **Verification Crawler** | None | Yes | ★★★★★ (binary) | N/A (checks known links) | 1 req/s per domain |
@@ -21,7 +20,6 @@ When merging data from multiple sources, apply confidence weights to each metric
 |--------|--------|-----------|
 | DataForSEO | 1.00 | Commercial-grade, real-time, comprehensive |
 | Verification Crawler | 0.95 | Direct observation (binary: link exists or not) |
-| Moz API | 0.85 | Large index (45.5T links), established metrics, 3-day update lag |
 | Bing Webmaster | 0.70 | Smaller index (~15% of web), but authoritative for Bing-indexed pages |
 | Common Crawl | 0.50 | Domain-level only, each release covers three crawl months, no anchor text |
 
@@ -47,18 +45,7 @@ a report (`status: FAIL`) that carries a number in either case. See the
 
 ## Source Details
 
-### Moz API (Tier 1)
-- **Endpoint:** `https://api.moz.com/jsonrpc` (JSON-RPC 2.0)
-- **Free tier:** 2,500 rows/month, 1 request per 10 seconds (verify current limits at https://moz.com/products/api: free tier limits may change)
-- **Signup:** https://moz.com/products/api (credit card required, not charged)
-- **Data:** Domain Authority (0-100), Page Authority, Spam Score (1-17%), link counts,
-  referring domains, anchor text distribution
-- **Command:** `python3 scripts/moz_api.py`
-- **Commands:** `metrics`, `domains`, `anchors`, `pages`
-- **Blind spots:** No link velocity, no toxic link patterns beyond Spam Score,
-  3-day update lag, smaller index than Ahrefs/Semrush
-
-### Bing Webmaster Tools (Tier 2)
+### Bing Webmaster Tools (Tier 1)
 - **Endpoint:** `https://ssl.bing.com/webmaster/api.svc/json/`
 - **Free tier:** Unlimited for verified sites
 - **Signup:** https://www.bing.com/webmasters (Microsoft account)
@@ -66,7 +53,7 @@ a report (`status: FAIL`) that carries a number in either case. See the
   are accessible to the same API account
 - **Data:** Inbound-link source URL, target URL, anchor text, sampled link
   counts, and referring-domain comparison totals
-- **Command:** `python3 scripts/bing_webmaster.py`
+- **Command:** `python3 ../marketing-os/scripts/library.py run --approved source-b scripts/bing_webmaster.py`
 - **Commands:** `links`, `counts`, `compare` (comparison requires both
   properties to be registered to the same API account)
 - **Blind spots:** Only Bing-indexed pages (~15% of web), verified sites only,
@@ -77,7 +64,7 @@ a report (`status: FAIL`) that carries a number in either case. See the
 - **Releases:** Each id names the three crawl months it covers (e.g., cc-main-2026-jul-aug-sep). The script reads Common Crawl's `graphinfo.json` and uses the newest release listed, falling back to a built-in list if that cannot be read
 - **No auth needed:** Public data, free to download
 - **Data:** Domain-level in-degree, PageRank, harmonic centrality, referring domains
-- **Command:** `python3 scripts/commoncrawl_graph.py`
+- **Command:** `python3 ../marketing-os/scripts/library.py run --approved source-b scripts/commoncrawl_graph.py`
 - **Cache:** `~/.cache/marketing-agent-os/commoncrawl/` (90-day TTL)
 - **Blind spots:** No anchor text, no page-level data, freshness limited to the release's crawl months,
   domain-level only (e.g., "nytimes.com links to example.com" but not which page)
@@ -85,7 +72,7 @@ a report (`status: FAIL`) that carries a number in either case. See the
 ### Verification Crawler (Always Available)
 - **No auth needed:** Uses existing fetch_page.py + parse_html.py
 - **Data:** Binary verification (link exists/lost/moved), anchor text, rel attributes
-- **Command:** `python3 scripts/verify_backlinks.py`
+- **Command:** `python3 ../marketing-os/scripts/library.py run --approved source-b scripts/verify_backlinks.py`
 - **Input:** JSON file with `[{"source_url": "..."}]` entries
 - **Polite crawling:** 1-second delay between requests to same domain
 - **Best for:** Checking if known backlinks still exist, monitoring link health
@@ -93,7 +80,7 @@ a report (`status: FAIL`) that carries a number in either case. See the
 ## When to Recommend DataForSEO Upgrade
 
 Suggest the paid DataForSEO extension when:
-- User needs **toxic link detection** beyond Moz's basic Spam Score
+- User needs **toxic link detection** with spam scoring (free sources have none)
 - User needs **competitor gap analysis** at scale or against an unregistered
   domain (Bing comparison is limited to properties accessible to the account)
 - User needs **link velocity trends** (new/lost links over time)
@@ -114,6 +101,6 @@ Suggest the paid DataForSEO extension when:
 
 1. **Popularity bias:** Free tools crawl popular sites more, underrepresenting niche sites
 2. **Truncation bias:** All free tools cap at 100-1,000 links, hiding the long tail
-3. **Own-site restriction:** GSC and Ahrefs Webmaster Tools only work for verified properties
+3. **Own-site restriction:** GSC and Bing Webmaster Tools only work for verified properties
 4. **Missing quality metrics:** Raw CC data lacks authority/toxicity scores
 5. **Freshness lag:** Free sources update monthly at best vs. minutes for commercial

@@ -3,7 +3,7 @@ name: list-segment-builder
 description: "Use when the user asks to \"build email segments from my list\", \"make engaged / lapsed / RFM segments\", \"set up cart-abandoner or lifecycle-stage audiences\", or \"build a suppression list of unsubscribes and bounces\"; turns the user's OWN list/CRM/GA4/ecommerce export into behavioral, attribute, and lifecycle-stage segments plus a suppression list, with per-segment sizes labeled Measured/Estimated, informing the SEND E (Engagement/targeting) dimension. Not for scoring EQS or running vetoes — use email-quality-auditor; not for authentication or spam-content checks — use deliverability-qa. 邮件列表分群/生命周期分群/抑制名单/流失召回"
 license: Apache-2.0
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   domain: "lifecycle"
   provenance: "source-a"
 ---
@@ -45,7 +45,7 @@ Map my list to RFM tiers and lifecycle stages so I can reuse the same audiences 
 
 Use `~~email platform` only as an **own-data manual export** (the ESP campaign/subscriber CSV you exported — opens, clicks, opt-in status, bounce/complaint flags), and lean on `~~web analytics` (GA4 engagement/traffic export) and `~~ecommerce` (own order history: recency, frequency, order value) for the behavioral and RFM buckets; otherwise ask the user to paste the columns. Consent and suppression facts come from the [consent-registry](../consent-registry/SKILL.md) SSOT — this skill **reads** `memory/consent/`, never writes it. Keyed ESP APIs (Klaviyo, Mailchimp, HubSpot, Customer.io) are an optional Tier-2/3 MCP convenience for *syncing* finished segments back, never required to build them. See [CONNECTORS.md](../marketing-os/references/connector-catalog.md).
 
-**Zero-dependency ESP sync (when Resend is the ESP)**: `python3 "scripts/connectors/resend.py" contacts` / `segments` reads the live roster and segment list, and — after the suppression is recorded in the consent-registry — `resend.py suppress <id-or-email> --live` pushes it to the platform (`unsubscribed: true`). The registry stays the SSOT; Resend is a downstream mirror. Mutating subcommands are dry-run by default (`--live` to execute). See scripts/connectors/README.md.
+**Zero-dependency ESP sync (when Resend is the ESP)**: `python3 ../marketing-os/scripts/library.py run --approved source-a scripts/connectors/resend.py contacts` / `segments` reads the live roster and segment list, and — after the suppression is recorded in the consent-registry — `resend.py suppress <id-or-email> --live` pushes it to the platform (`unsubscribed: true`). The registry stays the SSOT; Resend is a downstream mirror. Mutating subcommands are dry-run by default (`--live` to execute). See scripts/connectors/README.md.
 
 ## Instructions
 
@@ -86,11 +86,11 @@ On user confirmation, save to `memory/email/list-segment-builder/YYYY-MM-DD-<lis
 
 ## Helper notes
 
-Helpers referenced outside this folder: `resend.py`. Look them up in the complete source library described below. Run each from its original source root with its declared dependencies. If a helper is absent from the pinned source too, use a connected tool or user-provided data and identify any missing evidence.
+Helpers outside this folder: `resend.py`. Use the installed library launcher. Find the exact path with `python3 ../marketing-os/scripts/library.py list --tools --find NAME`. Run only authorized actions. If unavailable, use a connected tool or supplied evidence.
 
 ## Complete source workflow
 
-Original entrypoints: `source-a/email/setup/list-segment-builder/SKILL.md`. For original commands, agents, references, and dependencies, use the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
+Original entrypoints: `source-a/email/setup/list-segment-builder/SKILL.md`. Find tools with `python3 ../marketing-os/scripts/library.py list source-a --tools`. Use `run --approved SOURCE PATH` only after authorization for the exact action. See the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
 
 ## Marketing Agent OS operating rules
 

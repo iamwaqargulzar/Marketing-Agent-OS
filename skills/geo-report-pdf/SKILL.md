@@ -3,7 +3,7 @@ name: geo-report-pdf
 description: "Generate a professional PDF report from a GEO audit using pandoc + Chrome headless. Converts GEO-AUDIT-REPORT.md into a styled, client-ready PDF with a cover page, color-coded score tables, severity-tagged findings, and a 90-day roadmap."
 license: MIT
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   domain: "seo-geo"
   provenance: "source-c"
 ---
@@ -123,7 +123,7 @@ Tell the user:
 
 ## Complete source workflow
 
-Original entrypoints: `source-c/skills/geo-report-pdf/SKILL.md`. For original commands, agents, references, and dependencies, use the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
+Original entrypoints: `source-c/skills/geo-report-pdf/SKILL.md`. Find tools with `python3 ../marketing-os/scripts/library.py list source-c --tools`. Use `run --approved SOURCE PATH` only after authorization for the exact action. See the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
 
 ## Marketing Agent OS operating rules
 

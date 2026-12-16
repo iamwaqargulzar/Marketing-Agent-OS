@@ -3,7 +3,7 @@ name: ad-creative
 description: "When the user wants to write or judge ad creative, or asks which ad, hook, or angle to run or kill: headlines, primary text, and variations for Google, Meta, LinkedIn, and TikTok, fresh angles when creative fatigues. Test hypotheses name the metric, comparison, and expected direction. No AI tells like 'it's not X, it's Y'. For campaign strategy, see ads. For landing pages, see copywriting."
 license: MIT AND Apache-2.0
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   domain: "paid-measurement"
   provenance: "source-d"
 ---
@@ -100,6 +100,7 @@ outputs/         Dated batch folders (outputs/YYYY-MM-DD/)
 **Grounding rules:**
 - Every concept cites its source (which review, winning ad, or comment it traces to)
 - No invented claims, stats, or testimonials — ever
+- The visual direction and audience insight are claims too. A physical attribute, an included item, a dimension, or an audience preference ("the most common objection is price") comes from the product facts, reviews, or comments, or it is written as a hypothesis to test. Stage the product with what the sources say it has
 - If `inputs/winning-ads/` or `inputs/reviews/` is empty, stop and ask the user to populate it before generating. Do not generate ungrounded concepts as a fallback.
 - Inputs decay: refresh `inputs/winning-ads/` as new ads scale; refresh `inputs/reviews/` and `inputs/comments/` monthly
 
@@ -289,6 +290,9 @@ Track what was learned and what's being tested:
 - Shortened or nicknamed product names — use the exact product name the
   brief gives, in every field of every concept, unless a short form is
   explicitly approved
+- A reworded approved CTA — when the brief or brand supplies one, every
+  concept uses it character for character. Vary the message, visual, and
+  audience; vary the CTA only when the request asks for CTA variants
 
 ### Test Hypotheses That Can Lose
 
@@ -450,7 +454,7 @@ For pulling performance data and managing campaigns, see the [tools registry](re
 
 ```bash
 # 1. Pull recent ad performance
-node tools/clis/google-ads.js reports get --type ad_performance --date-range last_30_days
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/google-ads.js reports get --type ad_performance --date-range last_30_days
 
 # 2. Analyze output (identify top/bottom performers)
 # 3. Feed winning patterns into this skill
@@ -473,7 +477,7 @@ Read [the additions for this skill](references/additions.md) before finishing.
 
 ## Complete source workflow
 
-Original entrypoints: `source-d/skills/ad-creative/SKILL.md`. For original commands, agents, references, and dependencies, use the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
+Original entrypoints: `source-d/skills/ad-creative/SKILL.md`. Find tools with `python3 ../marketing-os/scripts/library.py list source-d --tools`. Use `run --approved SOURCE PATH` only after authorization for the exact action. See the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
 
 ## Marketing Agent OS operating rules
 

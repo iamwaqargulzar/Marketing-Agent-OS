@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 2.4.0 — 2026-12-16
+
+- Refresh A, B and D and confirm C at its existing pin. The four trees contain 2,633 tracked entries. Keep all 243 previous names and add `seo-publish`.
+- Run source scripts and provider CLIs from one installed library. Include the previous SEO and marketing trees for compatibility. Preserve Ahrefs, Profound, SE Ranking, Moz and Keywords Everywhere.
+- Bundle the new screen and crawler checks, product matrix, duplicate image and SERP overlap helpers. Refresh marketing planning, email, advertising, analytics, search and sales workflows.
+- Add a standalone installer ZIP and optional per-source Python environments. Verify archive integrity, generated command paths, registry and dashboard behavior, and offline SEO and marketing examples.
+
 ## 2.3.0 — 2026-12-06
 
 - Refresh the marketing operations, SEO, and marketing workflow sources. All four original source archives ship in the combined install, with 2,571 tracked entries, 243 portable skills, and 25 agent briefs.

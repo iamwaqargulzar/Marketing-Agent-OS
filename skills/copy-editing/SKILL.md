@@ -3,7 +3,7 @@ name: copy-editing
 description: "When the user wants to edit, tighten, proofread, or refresh existing copy, or asks whether to keep, cut, or change a line in it, without rewriting from scratch. Every edit removes AI tells: 'it's not X, it's Y' reveals, 'no X, no Y, no Z' lists, and sentences that trail into extra comma clauses. A request to fix one line gets a point edit to that line only. For new copy, see copywriting."
 license: MIT AND Apache-2.0
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   domain: "content"
   provenance: "source-d"
 ---
@@ -102,7 +102,7 @@ For every statement, ask "Okay, so what?" If the copy doesn't answer that questi
 
 ❌ "Our platform uses AI-powered analytics"
 *So what?*
-✅ "Our AI-powered analytics surface insights you'd miss manually, so you can make better decisions in half the time"
+✅ "Our AI-powered analytics surface insights you'd miss manually, so you can make better decisions in `[NEED: verified time savings from customer data]`"
 
 **Common So What failures:**
 - Feature lists without benefit connections
@@ -165,15 +165,15 @@ For every statement, ask "Okay, so what?" If the copy doesn't answer that questi
 - Round numbers that feel made up
 - Missing details that would make it real
 
-**Specificity upgrades:**
+**Specificity upgrades (replace only with verified numbers — never invent a metric; see the [FTC Policy Statement Regarding Advertising Substantiation](https://www.ftc.gov/legal-library/browse/ftc-policy-statement-regarding-advertising-substantiation)):**
 
-| Vague | Specific |
-|-------|----------|
-| Save time | Save 4 hours every week |
-| Many customers | 2,847 teams |
-| Fast results | Results in 14 days |
-| Improve your workflow | Cut your reporting time in half |
-| Great support | Response within 2 hours |
+| Vague | Specific (with required source) |
+|-------|---------------------------------|
+| Save time | Save `[NEED: verified hours/week from customer study or telemetry]` |
+| Many customers | `[NEED: verified active customer count from CRM/billing]` teams |
+| Fast results | Results in `[NEED: verified median time-to-value from onboarding data]` |
+| Improve your workflow | Cut reporting time by `[NEED: verified % from benchmark or case study]` |
+| Great support | Response within `[NEED: verified SLA or median first-response time]` |
 
 **Common specificity issues:**
 - Adjectives doing the work nouns should do
@@ -184,8 +184,8 @@ For every statement, ask "Okay, so what?" If the copy doesn't answer that questi
 **Process:**
 1. Highlight vague words and phrases
 2. Ask "Can this be more specific?"
-3. Add numbers, timeframes, or examples
-4. Remove content that can't be made specific (it's probably filler)
+3. Replace with verified numbers, timeframes, or examples — if the fact isn't available, mark `[NEED: ...]` instead of inventing one
+4. Remove content that can't be backed or made concrete (it's probably filler)
 
 **After this sweep:** Return to Prove It, So What, Voice and Tone, then Clarity.
 
@@ -477,7 +477,7 @@ Read [the additions for this skill](references/additions.md) before finishing.
 
 ## Complete source workflow
 
-Original entrypoints: `source-d/skills/copy-editing/SKILL.md`. For original commands, agents, references, and dependencies, use the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
+Original entrypoints: `source-d/skills/copy-editing/SKILL.md`. Find tools with `python3 ../marketing-os/scripts/library.py list source-d --tools`. Use `run --approved SOURCE PATH` only after authorization for the exact action. See the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
 
 ## Marketing Agent OS operating rules
 

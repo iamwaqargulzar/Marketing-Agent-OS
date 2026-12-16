@@ -3,7 +3,7 @@ name: paywalls
 description: "When the user wants to create or improve in-app paywalls and upgrade moments, or asks when or how hard to ask free users to pay (after they've seen value): upgrade screens, upsell modals, feature gates, limit-reached and trial-expired screens, mobile subscription paywalls. For public pricing pages, see cro. For pricing decisions, see pricing."
 license: MIT
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   domain: "cro"
   provenance: "source-d"
 ---
@@ -235,7 +235,7 @@ What you've accomplished:
 
 ## Complete source workflow
 
-Original entrypoints: `source-d/skills/paywalls/SKILL.md`. For original commands, agents, references, and dependencies, use the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
+Original entrypoints: `source-d/skills/paywalls/SKILL.md`. Find tools with `python3 ../marketing-os/scripts/library.py list source-d --tools`. Use `run --approved SOURCE PATH` only after authorization for the exact action. See the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
 
 ## Marketing Agent OS operating rules
 

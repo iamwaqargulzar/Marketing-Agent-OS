@@ -102,7 +102,7 @@ python3 scripts/agent_ux_check.py <URL> --json
 python3 scripts/render_page.py <URL> --mode auto --a11y-tree --json
 
 # Google's own pass/fail view (the X/N fraction)
-python3 scripts/lighthouse_agentic.py <URL> --json
+python3 ../marketing-os/scripts/library.py run --approved source-b scripts/lighthouse_agentic.py <URL> --json
 ```
 
 The Agent-UX score is a local heuristic. Never present it as the Lighthouse

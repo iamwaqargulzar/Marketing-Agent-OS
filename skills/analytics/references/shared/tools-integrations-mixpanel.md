@@ -27,7 +27,7 @@ Product analytics platform for tracking user behavior and retention.
   [Project Secret](https://docs.mixpanel.com/reference/project-secret).
 
 ```bash
-node tools/clis/mixpanel.js export events --project-id 123 \
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/mixpanel.js export events --project-id 123 \
   --from-date 2024-01-01 --to-date 2024-01-31 --dry-run
 ```
 
@@ -163,7 +163,7 @@ API families consistently:
 | `in` | `api-in.mixpanel.com` | `in.mixpanel.com` | `data-in.mixpanel.com` |
 
 ```bash
-MIXPANEL_REGION=eu node tools/clis/mixpanel.js track event \
+MIXPANEL_REGION=eu python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/mixpanel.js track event \
   --distinct-id owned-test-user --event 'Owned test event' --dry-run
 ```
 

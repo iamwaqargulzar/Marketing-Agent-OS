@@ -146,7 +146,7 @@ without rounding offsets through JavaScript's floating-point Number type.
 is omitted, and returns at most 250,000 rows per request even if you ask for more.
 
 ```bash
-node tools/clis/ga4.js reports run --property 123 \
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/ga4.js reports run --property 123 \
   --start-date 2026-09-01 --end-date 2026-09-30 \
   --dimensions date,country --metrics activeUsers --limit 1000 --offset 0 \
   --order-bys '[{"dimension":{"dimensionName":"date"}},{"dimension":{"dimensionName":"country"}}]'

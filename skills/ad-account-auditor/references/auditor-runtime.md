@@ -1,4 +1,4 @@
-<!-- GENERATED FILE: run `python3 scripts/generate-auditor-runtime.py --write`; do not edit. -->
+<!-- GENERATED FILE: run `python3 ../marketing-os/scripts/library.py run --approved source-a scripts/generate-auditor-runtime.py --write`; do not edit. -->
 
 # Standalone Auditor Runtime
 

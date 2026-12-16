@@ -3,7 +3,7 @@ name: marketing-plan
 description: "When the user wants a full marketing or go-to-market plan for a client, an advised company, or their own product, or asks how to sequence or prioritize several initiatives with a fixed team and budget: channels, budget, team, goals across AARRR, market sizing. For positioning first, see product-marketing. For ideas only, see marketing-ideas."
 license: MIT AND Apache-2.0
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   domain: "strategy"
   provenance: "source-d"
 ---
@@ -48,7 +48,7 @@ The full workflow lives in `references/methodology.md`. Quick summary:
 
 ### Phase 1 — INIT (research + intake)
 
-Read all available materials about the client. Pull data from any wired tools (Ahrefs, GA4 MCP, Stripe MCP, etc.). Conduct structured intake covering: client overview, ICP, current funnel state, funding state, team composition, marketing budget, channels currently active, what's already been done, what's in-flight, what's stuck, tooling stack. Save to `research.md`.
+Read all available materials about the client. Pull SEO, analytics, and billing data through whatever tools are connected, such as an Ahrefs, GA4, or Stripe MCP server, or an export the client provides. Check which are available; don't assume any is connected. Conduct structured intake covering: client overview, ICP, current funnel state, funding state, team composition, marketing budget, channels currently active, what's already been done, what's in-flight, what's stuck, tooling stack. Save to `research.md`.
 
 Use the embedded 17-section current-state rubric (`references/current-state-rubric.md`) as your scoring lens for Section 3 — score each section 0–5 against available materials.
 
@@ -104,6 +104,20 @@ When the plan defines stage metrics, every rate divides matching closed
 windows: an activation rate counts only cohorts whose observation window has
 ended (a trial still inside its window is pending, not failed — keep it out of
 the denominator and label it pending).
+
+When the request fixes the shape of an allocation (exactly three channels, a
+stated total), the allocation is exactly those lines summing to exactly that
+total. Carve the experimental layer inside a channel's line and name it in
+the rationale ("$800 of the $5,000 paid-social line is held for creative
+tests"). A separate reserve row makes the channels sum to less than the total.
+This takes precedence over adding an experimental budget "on top" (below),
+which applies when the total is yours to set.
+
+When the request supplies a positioning line, quote it once in full and reuse
+its own words in each channel's message. A paraphrase that drops its terms
+reads as a different positioning; an angle that departs from it on purpose is
+labeled as the challenger. Every roadmap phase, the last included, names what
+ships and what it depends on.
 
 ## Marketing as investing — the north-star framing
 
@@ -248,6 +262,27 @@ What separates a good plan from a generic one:
 - Padding the plan with skills/ideas the client doesn't actually need
 - Not acknowledging work the team has already done
 
+**Check and fix before delivering.** After the Phase 3 verification pass, check the compiled draft against every signal and failure mode above, one by one. Copy this into your reply and mark each line:
+
+```
+Quality bar
+- [ ] Every move names its AARRR stage (fix in §4–8)
+- [ ] Recommendations use the client's real budget, team, and channels (fix in §3 and the section that drifted)
+- [ ] 90-day roadmap has an owner on every action (fix in §9)
+- [ ] Funding-stage changes are explained (fix in §10–11)
+- [ ] Ops stack names skills and tools per move (fix in §11)
+- [ ] Idea bank includes skipped ideas with rationale (fix in §12)
+- [ ] Exec summary stands alone (fix in §1)
+- [ ] Open decisions are explicit, including CAC and churn if unknown (fix in §13)
+- [ ] Moves are sequenced, sized to the current team, and specific (fix in §4–9)
+- [ ] No paid budget before the round closes (fix in §8–10)
+- [ ] Brand voice holds in every section (fix against §2)
+- [ ] No padding: every skill and idea serves this client (fix in §11–12)
+- [ ] Past work is acknowledged (fix in §3)
+```
+
+When an item fails, go back to the section named in parentheses, revise it, update `final_plan.md`, and check that item again, plus any section that cites the one you changed. Deliver only when every item passes, or list the ones that can't pass yet (missing client data, for example) as open decisions in §13.
+
 ## Output format
 
 The final deliverable is a single markdown file: `~/marketing-plans/{client-slug}/final_plan.md`.
@@ -329,7 +364,7 @@ Use matching closed windows for stage rates; label immature trials/signups pendi
 
 ## Complete source workflow
 
-Original entrypoints: `source-d/skills/marketing-plan/SKILL.md`. For original commands, agents, references, and dependencies, use the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
+Original entrypoints: `source-d/skills/marketing-plan/SKILL.md`. Find tools with `python3 ../marketing-os/scripts/library.py list source-d --tools`. Use `run --approved SOURCE PATH` only after authorization for the exact action. See the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
 
 ## Marketing Agent OS operating rules
 

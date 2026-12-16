@@ -3,7 +3,7 @@ name: onboarding
 description: "When the user wants better onboarding and activation, or asks why new users don't stick or what the first session should do: first-run experience, aha moments, checklists, empty states, time to value. For the signup flow itself, see signup. For onboarding emails, see emails."
 license: MIT AND Apache-2.0
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   domain: "cro"
   provenance: "source-d"
 ---
@@ -37,6 +37,8 @@ Focus first session on one successful outcome. Save advanced features for later.
 ### 3. Do, Don't Show
 Interactive > Tutorial. Doing the thing > Learning about the thing.
 
+**Default to no product tour.** Use an actionable empty state, one dismissible in-context prompt for the next useful action, and a short checklist tied to the activation event. Add a tour only when user evidence shows a specific obstacle and a test shows the tour helps people reach value.
+
 ### 4. Progress Creates Motivation
 Show advancement. Celebrate completions. Make the path visible. (See onboarding psychology below for the mechanisms.)
 
@@ -46,7 +48,7 @@ Show advancement. Celebrate completions. Make the path visible. (See onboarding 
 
 The principles that make progress mechanics, checklists, and prompts actually work:
 
-- **Endowed Progress Effect** — people finish faster when progress is already started for them. A checklist that opens at "20% done" (a step pre-completed on their behalf) drives roughly **+40% completion** vs. starting at 0%. Give users a head start, don't make them start from nothing.
+- **Endowed Progress Effect** — people persist more when progress already appears started, with the same remaining work. In Nunes & Drèze's car-wash study, cards with 2 of 10 stamps pre-filled were redeemed 34% of the time vs. 19% for blank 8-stamp cards (same 8 purchases needed). Treat a head start in your checklist as a hypothesis to test; the study doesn't measure a SaaS uplift.
 - **Peak-End Rule** — users remember an experience by its most intense moment (the *peak*) and its *end*, not the average. Engineer a clear high point (a win, a wow, a celebration) and end each session on a positive note.
 - **Goldilocks Rule** — motivation peaks when a task is neither too easy nor too hard, but *just right* on the edge of ability. Tune early steps so they're achievable but not trivial.
 - **BJ Fogg Behavior Model** — a behavior happens only when **Motivation × Ability × Prompt** converge at the same moment. If a step isn't happening, one of the three is missing: raise motivation, make it easier (Ability), or add a better-timed Prompt.
@@ -122,12 +124,13 @@ Find early value actions associated with later retention, using a defined cohort
 
 **When to use:**
 - Multiple setup steps required
-- Product has several features to discover
+- Several actions are needed to reach the activation event
 - Self-serve B2B products
 
 **Best practices:**
 - 3-7 items (not overwhelming)
 - Order by value (most impactful first)
+- Mark progress from completed product actions; do not count reading tour slides as activation
 - Start with quick wins
 - Progress bar/completion %
 - Celebration on completion
@@ -145,11 +148,14 @@ Empty states are onboarding opportunities, not dead ends.
 
 ### Tooltips and Guided Tours
 
-**When to use:** Complex UI, features that aren't self-evident, power features users might miss
+**Default:** skip an automatic modal tour. Complexity alone is not evidence that a tour is needed. Start with the empty state and one in-context prompt at the point of action; reveal the next prompt after that action, rather than stacking overlays.
+
+**When to break the default:** usability sessions, support patterns, or funnel data identify a concrete step that users cannot complete with contextual help. Test a short, optional tour against the simpler flow. Keep it only if it improves activation or time to value without harming later retention; tour completion alone is not a win. With small samples, label the evidence uncertain and continue observing.
 
 **Best practices:**
 - Max 3-5 steps per tour
 - Dismissable at any time
+- User-invoked or shown at the relevant obstacle; do not block the first useful action
 - Don't repeat for returning users
 
 ---
@@ -220,6 +226,8 @@ For each issue: Finding → Impact → Recommendation → Priority
 - Email sequence triggers
 - Metrics plan
 
+**Check before delivering:** name the activation event with its cohort and observation windows. If activation is undefined, or rests on a correlation from immature cohorts, return to Defining Activation and Find Your Aha Moment before recommending flow changes. Then confirm every checklist item, empty state, and prompt leads toward that event (if not, return to Onboarding Flow Design), and that the metrics plan reports activation rate and time to activation by cohort (if not, return to Measurement).
+
 ---
 
 ## Common Patterns by Product Type
@@ -278,7 +286,7 @@ Define signup time zero, an early activation window, and a distinct later retent
 
 ## Complete source workflow
 
-Original entrypoints: `source-d/skills/onboarding/SKILL.md`. For original commands, agents, references, and dependencies, use the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
+Original entrypoints: `source-d/skills/onboarding/SKILL.md`. Find tools with `python3 ../marketing-os/scripts/library.py list source-d --tools`. Use `run --approved SOURCE PATH` only after authorization for the exact action. See the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
 
 ## Marketing Agent OS operating rules
 

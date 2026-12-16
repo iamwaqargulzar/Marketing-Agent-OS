@@ -3,10 +3,12 @@ name: seo-profound
 description: "Profound LLM citation tracker (extension). Time-series brand citation rates across ChatGPT, Perplexity, and other LLMs. Pairs with seo-seranking for triangulated AI visibility coverage."
 license: MIT AND Apache-2.0
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   domain: "seo-geo"
   provenance: "source-b"
 ---
+
+Use the retained `seo-v2` provider runtime. Prefer an existing connection. Check the original configuration instructions with `python3 ../marketing-os/scripts/library.py read seo-v2 extensions/profound/skills/seo-profound/SKILL.md`. Get explicit approval before running any provider setup or metered request.
 
 
 # seo-profound
@@ -18,9 +20,9 @@ are first-class.
 
 ## Prerequisites
 
-- Run `extensions/profound/install.sh` or `install.ps1`.
-- Profound API key (stored in `~/.config/marketing-agent-os/profound.json` or `PROFOUND_API_KEY` env var).
-- Before any tool call, verify configuration with `python3 scripts/--extension profound profound_auth.py --status`. Never read the host's settings or `~/.config/marketing-agent-os/profound.json` directly into context.
+- Prefer a configured connector or the provider environment variable. Original host installers are optional and can change settings.
+- Profound API key (stored in `$CLAUDE_SEO_PROFILE_DIR/profound.json` or `PROFOUND_API_KEY` env var).
+- Before any tool call, verify configuration with `python3 ../marketing-os/scripts/library.py run --approved seo-v2 extensions/profound/scripts/profound_auth.py --status`. Never read the host's settings or `$CLAUDE_SEO_PROFILE_DIR/profound.json` directly into context.
 
 ## Routing
 
@@ -40,13 +42,13 @@ other hosts, and prints the JSON response. Never pass the key as an argument
 and never read or print the credential file.
 
 ```bash
-python3 scripts/--extension profound profound_api.py GET /v1/org/categories
-python3 scripts/--extension profound profound_api.py POST /v2/reports/citations --data '{"category_id": "<uuid>", "start_date": "2026-06-09", "end_date": "2026-06-15"}'
+python3 ../marketing-os/scripts/library.py run --approved seo-v2 extensions/profound/scripts/profound_api.py GET /v1/org/categories
+python3 ../marketing-os/scripts/library.py run --approved seo-v2 extensions/profound/scripts/profound_api.py POST /v2/reports/citations --data '{"category_id": "<uuid>", "start_date": "2026-06-09", "end_date": "2026-06-15"}'
 ```
 
 - `GET` works on any `/v1` or `/v2` path; add query parameters with repeated `--param key=value`.
 - `POST` works only on report and answer queries (`/v1/reports/`, `/v2/reports/`, `/v1/prompts/answers`, `/v2/prompts/answers`); `--data` takes one JSON object in single quotes. Write a single quote inside a value as `'\''`.
-- Exit code 2 with "no Profound API key is configured" means the installer has not been run: tell the user to run it, and stop.
+- Exit code 2 with "no Profound API key is configured" means the provider is unconfigured. Stop before any live call.
 - Report endpoints return `{info, data}`. v2 dates are `YYYY-MM-DD`, Eastern Time, inclusive on both ends; `limit` is 1 to 50 and `info.next_cursor` goes back as `cursor` for the next page.
 - Endpoint reference: https://docs.tryprofound.com/cookbook/setup/endpoints-at-a-glance and https://docs.tryprofound.com/rest-api/reports/reports-v2-overview.
 
@@ -102,7 +104,7 @@ If a request returns HTTP 422, read the message, correct the body against the en
 
 ## Complete source workflow
 
-Original entrypoints: `source-b/extensions/profound/skills/seo-profound/SKILL.md`. For original commands, agents, references, and dependencies, use the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
+Original entrypoints: `seo-v2/extensions/profound/skills/seo-profound/SKILL.md`. Find tools with `python3 ../marketing-os/scripts/library.py list seo-v2 --tools`. Use `run --approved SOURCE PATH` only after authorization for the exact action. See the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
 
 ## Marketing Agent OS operating rules
 

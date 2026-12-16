@@ -270,6 +270,7 @@
     "seo-page": "seo-geo",
     "seo-plan": "seo-geo",
     "seo-profound": "seo-geo",
+    "seo-publish": "seo-geo",
     "seo-programmatic": "seo-geo",
     "seo-schema": "seo-geo",
     "seo-seranking": "seo-geo",
@@ -423,5 +424,26 @@
     "technical-seo-checker": "tune",
     "trend-spotter": "scout",
     "voice-dossier-builder": "explore"
-  }
+  },
+  "previous_aliases": [
+    "ab-test-setup",
+    "analytics-tracking",
+    "aso-audit",
+    "competitor-alternatives",
+    "email-sequence",
+    "form-cro",
+    "free-tool-strategy",
+    "launch-strategy",
+    "onboarding-cro",
+    "page-cro",
+    "paid-ads",
+    "paywall-upgrade-cro",
+    "popup-cro",
+    "pricing-strategy",
+    "product-marketing-context",
+    "referral-program",
+    "schema-markup",
+    "signup-flow-cro",
+    "social-content"
+  ]
 }

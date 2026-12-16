@@ -276,9 +276,9 @@ rejected before transport. These options change contact channel suppression;
 they do not send messages, delete the contact, or change list membership.
 
 ```bash
-node tools/clis/brevo.js contacts get --email owned@example.com
-node tools/clis/brevo.js contacts update --email owned@example.com --email-blacklisted true --dry-run
-node tools/clis/brevo.js contacts create --email owned@example.com --email-blacklisted true --sms-blacklisted true --dry-run
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/brevo.js contacts get --email owned@example.com
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/brevo.js contacts update --email owned@example.com --email-blacklisted true --dry-run
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/brevo.js contacts create --email owned@example.com --email-blacklisted true --sms-blacklisted true --dry-run
 ```
 
 Read the current contact and the user's requested channel preference before

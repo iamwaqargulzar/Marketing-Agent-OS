@@ -149,7 +149,7 @@ For Zoom and some other conferencing providers, meeting details may be missing f
 The CLI maps `--name` to `display_name`:
 
 ```bash
-node tools/clis/savvycal.js events create --link-id link_123 \
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/savvycal.js events create --link-id link_123 \
   --start-at 2026-11-03T15:00:00Z --end-at 2026-11-03T15:30:00Z \
   --time-zone America/New_York --name "John Doe" --email john@example.com
 ```

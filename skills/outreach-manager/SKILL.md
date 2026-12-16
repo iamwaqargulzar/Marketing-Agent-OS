@@ -3,7 +3,7 @@ name: outreach-manager
 description: "Use when the user asks to \"write influencer outreach\", \"follow up with a creator\", \"pitch a journalist, hunter, or launch partner\", or \"negotiate partnership terms\"; produces personalized pitches, multi-touch follow-up sequences, negotiation scripts with objection handling, and a status pipeline tracker — the shared outreach mechanics engine for creator, media/analyst, launch-partner, and social-selling / advocate-recruitment targets. Not for finalizing signed agreements — use contract-helper; not for media-list tiering, embargo terms, or press-release structure — use press-media-relations. 达人邀约建联/合作谈判话术"
 license: Apache-2.0
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   domain: "influencer"
   provenance: "source-a"
 ---
@@ -89,14 +89,14 @@ if [ -z "$MAOS_SKILLS_ROOT" ] || [ -z "$PROJECT_ROOT" ] || [ -z "$SUBJECT_ID" ] 
    [ ! -f references/system-catalog.json" ] || \
    [ ! -f references/capability-profiles.json" ] || \
    [ ! -f references/registry-event.schema.json" ] || \
-   [ ! -f scripts/profile-resolver.py" ] || \
-   [ ! -f scripts/registry-events.py" ]; then
+   [ ! -f scripts/profile-resolver.py ] || \
+   [ ! -f scripts/registry-events.py ]; then
   echo "Verified Marketing Agent OS consent runtime unavailable; stop dispatch." >&2
   exit 1
 fi
-python3 scripts/profile-resolver.py" \
+python3 ../marketing-os/scripts/library.py run --approved source-a scripts/profile-resolver.py \
   --root "$PROJECT_ROOT" --bundle-root "$MAOS_SKILLS_ROOT" diagnose --json >/dev/null || exit 1
-SUPPRESSION_JSON="$(python3 scripts/registry-events.py" \
+SUPPRESSION_JSON="$(python3 ../marketing-os/scripts/library.py run --approved source-a scripts/registry-events.py \
   --root "$PROJECT_ROOT" is-suppressed "$SUBJECT_ID")" || exit 1
 printf '%s\n' "$SUPPRESSION_JSON" | python3 -c \
   'import json, sys; value = json.load(sys.stdin); raise SystemExit(0 if value.get("aggregate_id") == sys.argv[1] and value.get("suppressed") is False else 1)' \
@@ -164,11 +164,11 @@ Termination note: keep a visited-set. If a skill in this chain was already invok
 
 ## Helper notes
 
-Helpers referenced outside this folder: `profile-resolver.py`, `registry-events.py`. Look them up in the complete source library described below. Run each from its original source root with its declared dependencies. If a helper is absent from the pinned source too, use a connected tool or user-provided data and identify any missing evidence.
+Helpers outside this folder: `profile-resolver.py`, `registry-events.py`. Use the installed library launcher. Find the exact path with `python3 ../marketing-os/scripts/library.py list --tools --find NAME`. Run only authorized actions. If unavailable, use a connected tool or supplied evidence.
 
 ## Complete source workflow
 
-Original entrypoints: `source-a/influencer/activate/outreach-manager/SKILL.md`. For original commands, agents, references, and dependencies, use the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
+Original entrypoints: `source-a/influencer/activate/outreach-manager/SKILL.md`. Find tools with `python3 ../marketing-os/scripts/library.py list source-a --tools`. Use `run --approved SOURCE PATH` only after authorization for the exact action. See the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
 
 ## Marketing Agent OS operating rules
 

@@ -3,7 +3,7 @@ name: launch
 description: "When the user wants to plan a product or feature launch, or asks whether it's ready, when to announce, or how to get noticed: Product Hunt, beta and early access, waitlists, release go-to-market, launch checklists, release notes. For marketing after launch, see marketing-ideas. For the offer, see offers."
 license: MIT AND Apache-2.0
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   domain: "gtm-sales"
   provenance: "source-d"
 ---
@@ -131,6 +131,8 @@ The middle path is **SLC — Simple, Lovable, Complete** (Jason Cohen), the anti
 - [ ] Are you still adding new things to the scope? → Stop. You're in "Just One More Feature." Cut back to SLC.
 
 Pass the gate, then run the phases below.
+
+For a multi-day announcement, load the [launch-week format](references/launch-week.md#launch-week-format). Before each public drop, run the [launch-day checklist](references/launch-week.md#launch-day-checklist), including status, support, recovery, and the approved social-proof queue.
 
 ---
 
@@ -400,7 +402,7 @@ For announcements derived from a repository or website go-live, read [references
 
 ## Complete source workflow
 
-Original entrypoints: `source-d/skills/launch/SKILL.md`. For original commands, agents, references, and dependencies, use the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
+Original entrypoints: `source-d/skills/launch/SKILL.md`. Find tools with `python3 ../marketing-os/scripts/library.py list source-d --tools`. Use `run --approved SOURCE PATH` only after authorization for the exact action. See the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
 
 ## Marketing Agent OS operating rules
 

@@ -3,7 +3,7 @@ name: geo-platform-optimizer
 description: "Platform-specific AI search optimization — audit and optimize for Google AI Overviews, ChatGPT, Perplexity, Gemini, and Bing Copilot individually"
 license: MIT
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   domain: "seo-geo"
   provenance: "source-c"
 ---
@@ -278,7 +278,7 @@ Status thresholds: Strong = 70+, Moderate = 40-69, Weak = 0-39
 
 ## Complete source workflow
 
-Original entrypoints: `source-c/skills/geo-platform-optimizer/SKILL.md`. For original commands, agents, references, and dependencies, use the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
+Original entrypoints: `source-c/skills/geo-platform-optimizer/SKILL.md`. Find tools with `python3 ../marketing-os/scripts/library.py list source-c --tools`. Use `run --approved SOURCE PATH` only after authorization for the exact action. See the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
 
 ## Marketing Agent OS operating rules
 

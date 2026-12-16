@@ -30,8 +30,8 @@ claude mcp add --transport http truelist https://api.truelist.io/mcp
 ### Verify one or a few addresses (synchronous)
 
 ```bash
-node tools/clis/truelist.js verify --email jane@acme.com
-node tools/clis/truelist.js verify --email "jane@acme.com,bo@beta.io" --strategy enhanced
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/truelist.js verify --email jane@acme.com
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/truelist.js verify --email "jane@acme.com,bo@beta.io" --strategy enhanced
 ```
 
 Underlying call: `POST /api/v1/verify_inline?email=<space-separated addresses>&validation_strategy=<strategy>`. Inline verification accepts up to 3 addresses per request; use `batch create` for more.
@@ -49,16 +49,16 @@ The inline endpoint also takes a `checks` parameter (`syntax`, `mx`, `disposable
 
 ```bash
 # CSV/text with the email in the first column, or a JSON array of emails (2+ addresses)
-node tools/clis/truelist.js batch create --file prospects.csv --name "Q4 SaaS list" --webhook-url https://example.com/truelist-done
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/truelist.js batch create --file prospects.csv --name "Q4 SaaS list" --webhook-url https://example.com/truelist-done
 
 # Poll status (batch_state: pending → processing → completed)
-node tools/clis/truelist.js batch get --id <batch-uuid>
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/truelist.js batch get --id <batch-uuid>
 
 # Pull results by state once completed (paginated, max 100 per page)
-node tools/clis/truelist.js results --batch-id <batch-uuid> --state ok --per-page 100
-node tools/clis/truelist.js results --batch-id <batch-uuid> --state invalid
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/truelist.js results --batch-id <batch-uuid> --state ok --per-page 100
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/truelist.js results --batch-id <batch-uuid> --state invalid
 
-node tools/clis/truelist.js batch list
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/truelist.js batch list
 ```
 
 A completed batch includes four CSV download URLs: `safest_bet_csv_url` (only addresses safe to send), `highest_reach_csv_url` (adds accept-all/catch-all addresses), `only_invalid_csv_url`, and `annotated_csv_url` (your original rows plus result columns). Counts aren't updated until the batch completes. Supply `--webhook-url` to get a POST with the batch ID on completion instead of polling.
@@ -66,7 +66,7 @@ A completed batch includes four CSV download URLs: `safest_bet_csv_url` (only ad
 ### Account
 
 ```bash
-node tools/clis/truelist.js account
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/truelist.js account
 ```
 
 ## Result States

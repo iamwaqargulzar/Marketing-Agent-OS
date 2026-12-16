@@ -83,13 +83,13 @@ Prepare a JSON run conforming to `references/audit-run.schema.json`, then execut
 ```bash
 MAOS_SKILLS_ROOT="."
 if [ -z "$MAOS_SKILLS_ROOT" ] \
-  || [ ! -f scripts/rubric-score.py" ] \
+  || [ ! -f scripts/rubric-score.py ] \
   || [ ! -f references/framework-catalog.json" ]; then
   printf '%s\n' 'Marketing Agent OS scoring runtime unavailable; return NOT_SCORED without a verdict or persistent artifact.' >&2
   exit 1
 fi
-python3 scripts/rubric-score.py" check-catalog
-python3 scripts/rubric-score.py" score path/to/audit-run.json
+python3 ../marketing-os/scripts/library.py run --approved source-a scripts/rubric-score.py check-catalog
+python3 ../marketing-os/scripts/library.py run --approved source-a scripts/rubric-score.py score path/to/audit-run.json
 ```
 
 For STAR, score each creator partnership separately — the creator, their deliverable, and the attributed outcome — under its own goal, `assessment_time`, `observed_at`, and catalog version. A budget-weighted mean of the per-partnership SQS may summarize a multi-creator campaign but never replaces the per-partnership diagnosis. Forecast and actual reads never mix.

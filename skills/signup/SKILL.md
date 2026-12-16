@@ -3,7 +3,7 @@ name: signup
 description: "When the user wants better signup, registration, and trial start flows, or asks which fields or steps to cut or whether to require a card: SSO and drop-off before an account exists. For what happens after signup, see onboarding. For lead forms that don't create an account, see cro."
 license: MIT AND Apache-2.0
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   domain: "cro"
   provenance: "source-d"
 ---
@@ -240,6 +240,8 @@ Organized by:
 - Copy for labels, placeholders, buttons, errors
 - Visual layout suggestions
 
+**Check before delivering:** every field you keep required must trace to data the business genuinely needs at signup (Initial Assessment, Business Constraints); if one doesn't, return to Field-by-Field Optimization and cut or defer it. If a finding claims a drop-off without the current completion rate or field-level data, return to Initial Assessment and ask, or mark it a hypothesis and add the tracking from Measurement. Confirm the mobile flow and the post-submit step were reviewed; if not, return to Mobile Signup Optimization and Post-Submit Experience.
+
 ---
 
 ## Common Signup Flow Patterns
@@ -374,7 +376,7 @@ Keep valid account creation and product access independent of enrichment availab
 
 ## Complete source workflow
 
-Original entrypoints: `source-d/skills/signup/SKILL.md`. For original commands, agents, references, and dependencies, use the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
+Original entrypoints: `source-d/skills/signup/SKILL.md`. Find tools with `python3 ../marketing-os/scripts/library.py list source-d --tools`. Use `run --approved SOURCE PATH` only after authorization for the exact action. See the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
 
 ## Marketing Agent OS operating rules
 

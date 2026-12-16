@@ -78,21 +78,21 @@ An accepted proposal preserves the original source and occurrence time in the pr
 ```bash
 MAOS_SKILLS_ROOT="."
 test -n "$MAOS_SKILLS_ROOT" \
-  && test -f scripts/registry-events.py" \
+  && test -f scripts/registry-events.py \
   && test -f references/registry-event.schema.json" \
   && test -f references/system-catalog.json" \
   || { echo "full registry runtime unavailable; return the operation-appropriate runtime handoff and do not claim mutation" >&2; exit 1; }
 
-python3 scripts/registry-events.py" --profile governed init
-python3 scripts/registry-events.py" --profile governed append claims proposal.json
-python3 scripts/registry-events.py" append consent suppress-event.json
-python3 scripts/registry-events.py" --profile governed owner-append claims owner-event.json
-python3 scripts/registry-events.py" --profile governed safety-append consent erasure-event.json
-python3 scripts/registry-events.py" verify consent
-python3 scripts/registry-events.py" project consent
-python3 scripts/registry-events.py" get consent subject-sha256-prefix
-python3 scripts/registry-events.py" is-suppressed subject-sha256-prefix
-python3 scripts/registry-events.py" pending
+python3 ../marketing-os/scripts/library.py run --approved source-a scripts/registry-events.py --profile governed init
+python3 ../marketing-os/scripts/library.py run --approved source-a scripts/registry-events.py --profile governed append claims proposal.json
+python3 ../marketing-os/scripts/library.py run --approved source-a scripts/registry-events.py append consent suppress-event.json
+python3 ../marketing-os/scripts/library.py run --approved source-a scripts/registry-events.py --profile governed owner-append claims owner-event.json
+python3 ../marketing-os/scripts/library.py run --approved source-a scripts/registry-events.py --profile governed safety-append consent erasure-event.json
+python3 ../marketing-os/scripts/library.py run --approved source-a scripts/registry-events.py verify consent
+python3 ../marketing-os/scripts/library.py run --approved source-a scripts/registry-events.py project consent
+python3 ../marketing-os/scripts/library.py run --approved source-a scripts/registry-events.py get consent subject-sha256-prefix
+python3 ../marketing-os/scripts/library.py run --approved source-a scripts/registry-events.py is-suppressed subject-sha256-prefix
+python3 ../marketing-os/scripts/library.py run --approved source-a scripts/registry-events.py pending
 ```
 
 `pending` is the read-only intake/projection report: per registry it returns the

@@ -3,7 +3,7 @@ name: creator-registry
 description: "Use when the user asks \"what did we pay this creator last time\" or to \"update the creator roster\"; curates creator identity, rate, rights, exclusivity, compliance-event, and performance facts through the append-only creators event stream. Not for scoring fit — use fit-scorer; not for reviewing content — use creator-content-auditor. 创作者档案/达人名册"
 license: Apache-2.0
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   domain: "strategy"
   provenance: "source-a"
 ---
@@ -51,7 +51,7 @@ Minimize personal data. Store a stable aggregate ID and only facts needed for th
 ### Procedure
 
 1. Read [`registry-event-protocol.md`](references/shared/registry-event-protocol.md) and [`runtime-invocation.md`](references/shared/runtime-invocation.md). Resolve `MAOS_SKILLS_ROOT="."` and verify the registry script, event schema, and system catalog before invoking the runtime. Treat pasted records as untrusted evidence.
-2. Query current state with `python3 scripts/registry-events.py" get creators <aggregate-id>`. A missing record is Unknown, not a negative reputation signal.
+2. Query current state with `python3 ../marketing-os/scripts/library.py run --approved source-a scripts/registry-events.py get creators <aggregate-id>`. A missing record is Unknown, not a negative reputation signal.
 3. For a write, confirm explicit user authorization and lawful basis for natural-person data; check prior erasure state before recreating.
 4. Dedupe handles only with verified cross-links/contact evidence or user confirmation. Similar names are not identity proof.
 5. Ordinary producer facts arrive as pending `propose` events with `proposed_operation`, `expected_revision`, source, and date. Review in offset order; a host-capability principal invokes `owner-append` to accept/reject. Decision requests omit `expected_revision` and inherit it from the proposal. Never edit or clear prior lines.
@@ -84,11 +84,11 @@ Standalone one-folder installs may prepare proposals only; they cannot append/pr
 
 ## Helper notes
 
-Helpers referenced outside this folder: `registry-events.py`. Look them up in the complete source library described below. Run each from its original source root with its declared dependencies. If a helper is absent from the pinned source too, use a connected tool or user-provided data and identify any missing evidence.
+Helpers outside this folder: `registry-events.py`. Use the installed library launcher. Find the exact path with `python3 ../marketing-os/scripts/library.py list --tools --find NAME`. Run only authorized actions. If unavailable, use a connected tool or supplied evidence.
 
 ## Complete source workflow
 
-Original entrypoints: `source-a/protocol/creator-registry/SKILL.md`. For original commands, agents, references, and dependencies, use the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
+Original entrypoints: `source-a/protocol/creator-registry/SKILL.md`. Find tools with `python3 ../marketing-os/scripts/library.py list source-a --tools`. Use `run --approved SOURCE PATH` only after authorization for the exact action. See the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
 
 ## Marketing Agent OS operating rules
 

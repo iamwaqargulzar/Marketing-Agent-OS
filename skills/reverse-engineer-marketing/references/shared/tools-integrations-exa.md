@@ -49,7 +49,7 @@ POST https://api.exa.ai/search
 [Exa Search](https://exa.ai/docs/reference/search) can synthesize a structured answer alongside search results and field-level grounding. Pass a JSON schema with root type `object` or `text`; the response's `output.content`, `output.grounding`, request ID and cost estimate are returned unchanged.
 
 ```bash
-node tools/clis/exa.js search --query "newsletter platforms for small publishers" --type deep --output-schema '{"type":"object","properties":{"vendors":{"type":"array","items":{"type":"string"}}},"required":["vendors"]}' --objective "Compare vendors for a small publisher" --system-prompt "Use primary sources and identify missing evidence" --additional-queries '["newsletter pricing","newsletter deliverability"]' --highlights
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/exa.js search --query "newsletter platforms for small publishers" --type deep --output-schema '{"type":"object","properties":{"vendors":{"type":"array","items":{"type":"string"}}},"required":["vendors"]}' --objective "Compare vendors for a small publisher" --system-prompt "Use primary sources and identify missing evidence" --additional-queries '["newsletter pricing","newsletter deliverability"]' --highlights
 ```
 
 `--additional-queries` takes a JSON array of one to ten nonempty query strings and requires `deep-lite`, `deep` or `deep-reasoning`. `--objective` describes the research goal (at most 4096 characters); `--system-prompt` supplies synthesis instructions. Ordinary search filters and content options still apply. Omit these flags to retain the existing request.
@@ -118,7 +118,6 @@ POST https://api.exa.ai/contents
 - `includeDomains` / `excludeDomains` - Restrict to or exclude specific domains (up to 1200)
 - `includeText` / `excludeText` - Require or forbid phrases in result pages
 - `startPublishedDate` / `endPublishedDate` - ISO 8601 publication date range
-- `startCrawlDate` / `endCrawlDate` - ISO 8601 crawl date range
 - `userLocation` - Two-letter country code (e.g., `US`)
 
 ### Contents (Mix and Match)
@@ -161,8 +160,8 @@ All three can be requested in the same call:
 Use `answer` when you need a provider-generated answer alongside the web sources it used. The CLI returns the complete JSON response, preserving `citations`, `requestId` and provider cost metadata instead of flattening the answer into unsourced text. The output remains model-generated; check cited pages before using its claims.
 
 ```bash
-node tools/clis/exa.js answer --query "What changed in our market this quarter?" --model exa-pro
-node tools/clis/exa.js answer "Research the category" --output-schema '{"type":"object","properties":{"summary":{"type":"string"}}}' --dry-run
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/exa.js answer --query "What changed in our market this quarter?" --model exa-pro
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/exa.js answer "Research the category" --output-schema '{"type":"object","properties":{"summary":{"type":"string"}}}' --dry-run
 ```
 
 `--system-prompt` supplies additional generation instructions. `--text` (or `--text true`) requests full source text; `--text false` explicitly disables it. `--output-schema` accepts a JSON object, forwarded as `outputSchema`; schema validity beyond this shape is provider-validated. Answers use one non-streaming POST to `/answer`, may consume credits and are never automatically retried. Omitted options retain provider defaults. Model availability depends on the account/API.

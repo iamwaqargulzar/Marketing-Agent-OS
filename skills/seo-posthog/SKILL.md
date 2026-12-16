@@ -3,7 +3,7 @@ name: seo-posthog
 description: "PostHog MCP extension. PostHog analytics as a GA4 alternative or complement. Organic traffic, landing pages, device / country breakdowns, referrers, via the PostHog MCP server. Triggers on \"PostHog\", \"posthog analytics\", \"GA4 alternative\", \"product analytics SEO\"."
 license: MIT
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   domain: "analytics"
   provenance: "source-b"
 ---
@@ -50,8 +50,9 @@ through the MCP `exec` tool (`call execute-sql`). Options: days (default 28) and
 During `/seo audit`, the orchestrator spawns the `seo-posthog` agent when
 the PostHog MCP `exec` tool is available: `mcp__posthog__exec` when the server
 is registered in lowercase, as this extension's installer does, or
-`mcp__PostHog__exec` otherwise. Either spelling counts. It can run alongside
-`seo-google` and `seo-matomo`.
+`mcp__PostHog__exec` otherwise, or `posthog-exec` under GitHub Copilot CLI.
+Any of these spellings counts. It can run alongside `seo-google` and
+`seo-matomo`.
 
 ## Error Handling
 
@@ -87,7 +88,7 @@ is registered in lowercase, as this extension's installer does, or
 
 ## Complete source workflow
 
-Original entrypoints: `source-b/skills/seo-posthog/SKILL.md`. For original commands, agents, references, and dependencies, use the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
+Original entrypoints: `source-b/skills/seo-posthog/SKILL.md`. Find tools with `python3 ../marketing-os/scripts/library.py list source-b --tools`. Use `run --approved SOURCE PATH` only after authorization for the exact action. See the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
 
 ## Marketing Agent OS operating rules
 

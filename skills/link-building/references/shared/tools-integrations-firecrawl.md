@@ -142,17 +142,17 @@ A zero-dependency Node CLI ships in `tools/clis/firecrawl.js`. Set `FIRECRAWL_AP
 
 ```bash
 # Scrape a single business site to markdown
-node tools/clis/firecrawl.js scrape --url https://joescoffeeshop.com
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/firecrawl.js scrape --url https://joescoffeeshop.com
 
 # Find a business's official site
-node tools/clis/firecrawl.js search "\"Joe's Coffee Shop\" Boulder Colorado" --limit 5
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/firecrawl.js search "\"Joe's Coffee Shop\" Boulder Colorado" --limit 5
 
 # Discover a site's key pages before scraping
-node tools/clis/firecrawl.js map --url https://example.com --search pricing
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/firecrawl.js map --url https://example.com --search pricing
 
 # Crawl a section, then poll the async job
-node tools/clis/firecrawl.js crawl --url https://example.com --limit 20 --include-paths /pricing,/about
-node tools/clis/firecrawl.js crawl-status --id <crawlId>
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/firecrawl.js crawl --url https://example.com --limit 20 --include-paths /pricing,/about
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/firecrawl.js crawl-status --id <crawlId>
 ```
 
 ## When to Use
@@ -199,10 +199,10 @@ node tools/clis/firecrawl.js crawl-status --id <crawlId>
 page; it does not wait for completion or fetch every page automatically:
 
 ```bash
-node tools/clis/firecrawl.js crawl-status --id <crawlId>
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/firecrawl.js crawl-status --id <crawlId>
 # If the returned next URL ends in ?skip=26, request that next result page:
-node tools/clis/firecrawl.js crawl-status --id <crawlId> --skip 26
-node tools/clis/firecrawl.js crawl-errors --id <crawlId>
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/firecrawl.js crawl-status --id <crawlId> --skip 26
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/firecrawl.js crawl-errors --id <crawlId>
 ```
 
 Read the returned `next` URL and use its `skip` value unchanged for the same job.

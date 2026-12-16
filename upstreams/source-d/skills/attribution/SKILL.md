@@ -2,7 +2,7 @@
 name: attribution
 description: "When the user wants to work out which marketing drives revenue, or asks whether a channel is really working, which numbers to trust, or how to credit podcasts and dark social: attribution models, platforms that over-claim, MMM, incrementality and holdout tests, self-reported attribution. For tracking and UTMs, see analytics. For pixels and CAPI, see conversion-tracking. For CRM revenue, see revops. For AI search blind spots, see ai-seo."
 metadata:
-  version: 1.1.10
+  version: 1.2.1
 ---
 
 # Attribution
@@ -84,9 +84,11 @@ The most underused signal, and often the most honest for long cycles and dark so
 
 - **When it beats tracking:** long consideration cycles, high word-of-mouth, brand/community-led, or heavy dark-social (see §5). If a big slice of your journeys are "direct," you have a self-reported-shaped hole.
 - **Ask at the moment of conversion** (signup, first purchase, demo request) — highest recall, before memory fades.
-- **Wording:** open-ended ("How did you first hear about us?") captures dark social; a short pick-list is easier to quantify but pre-biases the answer. Best practice: pick-list of your known channels **plus a free-text "other/tell us more."**
+- **Wording:** start with open text ("How did you first hear about us?") for B2B demos so buyers can name a person, podcast, or community. A short pick-list is easier to quantify but pre-biases answers; when needed for reporting, retain free text and an "other" option.
 - **Treat it as a triangulation input, not gospel** — recall is fuzzy and people credit the *memorable* touch, not the first. **Discount survey share when turning it into credit** (e.g. 22% recall of YouTube is evidence of awareness, not a claim that YouTube deserves 22% of conversions). Pair with incrementality / platform deltas before writing an allocation rule.
 - On the build side, this is a form field written to your CRM/analytics as a person property — see Pillar B and `references/first-party-tracking.md`.
+
+**B2B demo forms:** use the [demo attribution playbook](references/demo-attribution.md) for the required-versus-optional trade-off, a rep's first-call "why now?" follow-up, and comparison of named answers with tracked sources.
 
 ### 5. Reconciling conflicting sources
 
@@ -101,6 +103,12 @@ The request behind most attribution work: **"Google says 50, Meta says 40, GA sa
 | **CRM** | Whatever the rep typed / the form captured | Human entry, lead-source overwrites, offline deals with no digital trail |
 | **Self-reported survey** | The *memorable* touch | Recall bias; under-counts boring-but-real touches like retargeting |
 
+**Normalize before comparing.** Many gaps are definitional, not tracking loss. Align these first:
+1. **Currency:** convert to one currency at one documented rate, and compare gross to gross (before or after refunds, tax, and fees, but the same on both sides).
+2. **Time zone and day boundaries:** a Stripe day in UTC and an ad account day in Pacific time put late-evening orders on different dates.
+3. **Entity IDs:** match on a shared key (email, customer ID, order ID). One customer under several IDs inflates "new customers" in one tool.
+4. **Status vocabulary:** "won," "paid," "active," and "converted" mean different things per tool. Map each to one definition before counting.
+
 **How to triangulate:**
 1. **Pick one source of truth for the conversion count** — usually your CRM or backend (the system where money is real). Everything else explains *where those came from*, they don't get to redefine *how many*.
 2. **Never sum across platforms.** If Google and Meta both claim a conversion, you have one conversion with two claimants, not two conversions. De-dupe against the source-of-truth total.
@@ -109,7 +117,7 @@ The request behind most attribution work: **"Google says 50, Meta says 40, GA sa
 5. **Expect and budget for the gap.** Report "platforms claim N; we can verify M; the delta is over-claiming + view-through + untracked — here's our best allocation."
 6. **Operationalize triangulation as rules when you can** — once you have a holdout or a trusted survey band for a channel, apply a documented **channel-level override** on reporting (shift credit from Direct/branded into the under-credited channel for the test window) rather than pretending raw MTA is truth. Details in `references/measurement-paradigms.md`.
 
-The output is an honest allocation with confidence levels, not a false reconciliation to the decimal.
+The output is an honest allocation with confidence levels, not a false reconciliation to the decimal. **Every number you report carries its source and date range** (e.g. "412 purchases, Shopify, Nov 1–30 UTC"), so a reader can trace any figure back. When one source answers the question on its own, use it and skip the join.
 
 ### 6. The blind spots
 
@@ -187,9 +195,10 @@ Deliver an **attribution readout**, not a data dump:
 [Which system defines the conversion count, and why]
 
 ## What each source says
-| Channel | Platform-reported | GA | CRM | Self-reported | Our read |
-|---------|------------------|----|----|--------------|----------|
-[De-duped against source of truth; not summed]
+| Channel / metric | Platform-reported | GA | CRM | Self-reported | Delta vs. source of truth | Tolerance | Our read |
+|---------|------------------|----|----|--------------|------|------|----------|
+| Revenue, Nov 1–30 UTC (finance check) | Stripe: $48,200 | - | QuickBooks (truth): $46,900 | - | Stripe +2.8% | ±3% (refunds, fees, payout timing) | Within tolerance; no action |
+[De-duped against source of truth; not summed. Investigate any delta outside its tolerance. Label every figure with source and date range.]
 
 ## Model comparison (for long cycles)
 [First-touch vs last-touch side by side; the gap is the insight]

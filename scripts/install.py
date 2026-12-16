@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import json
 import shutil
+import subprocess
 import sys
 import uuid
 from pathlib import Path
@@ -92,6 +93,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--skill", action="append", default=[])
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--with-runtime-deps", action="store_true",
+                        help="Install optional Python dependencies in separate user environments for SEO, GEO and legacy SEO.")
     parser.add_argument("--list", action="store_true", help="list available skills and exit")
     return parser.parse_args()
 
@@ -123,6 +126,18 @@ def main() -> int:
             continue
         seen.add(target_root)
         destinations.append((agent, target_root))
+
+    if args.with_runtime_deps:
+        if sys.version_info < (3, 11, 5):
+            print("The optional runtime environments need Python 3.11.5 or newer.", file=sys.stderr)
+            return 2
+        for source in ("source-b", "source-c", "seo-v2"):
+            print(f"Prepare optional environment for {source}", flush=True)
+            if not args.dry_run:
+                result = subprocess.run([sys.executable, str(SKILLS / "marketing-os/scripts/library.py"),
+                                         "setup", "--approved", source])
+                if result.returncode:
+                    return result.returncode
 
     for agent, target_root in destinations:
         print(f"[{agent}] -> {target_root}")

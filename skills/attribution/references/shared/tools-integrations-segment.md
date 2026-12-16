@@ -171,11 +171,11 @@ The `track event`, `page view`, and `identify user` commands accept either
 for pre-signup activity rather than inventing a known customer ID:
 
 ```bash
-node tools/clis/segment.js track event --anonymous-id anon-owned \
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/segment.js track event --anonymous-id anon-owned \
   --event 'Pricing Viewed' --properties '{"plan":"pro"}' --dry-run
 
 # When this same visitor becomes a known user
-node tools/clis/segment.js identify user --user-id user-owned \
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/segment.js identify user --user-id user-owned \
   --anonymous-id anon-owned --traits '{"plan":"paid"}' --dry-run
 ```
 
@@ -202,7 +202,7 @@ Single `track event`, `identify user`, and `page view` calls accept
 when a historical event occurred, and reuse the source event's ID when retrying:
 
 ```bash
-node tools/clis/segment.js track event --user-id customer-1 --event "Order Completed" \
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/segment.js track event --user-id customer-1 --event "Order Completed" \
   --timestamp 2024-04-12T10:15:30Z --message-id order-123 --dry-run
 ```
 

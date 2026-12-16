@@ -3,7 +3,7 @@ name: geo-prospect
 description: "CRM-lite for managing GEO agency prospects and clients. Track leads through the full sales pipeline: Lead → Qualified → Proposal Sent → Won → Lost. Store audit history, notes, deal values, and generate pipeline summaries. Use when user says \"prospect\", \"lead\", \"client\", \"pipeline\", \"crm\", \"nuovo prospect\", \"aggiungi cliente\", or when managing the business side of GEO services."
 license: MIT
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   domain: "seo-geo"
   provenance: "source-c"
 ---
@@ -192,7 +192,7 @@ Create directory if it does not exist: `mkdir -p ~/.geo-prospects/audits ~/.geo-
 
 ## Complete source workflow
 
-Original entrypoints: `source-c/skills/geo-prospect/SKILL.md`. For original commands, agents, references, and dependencies, use the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
+Original entrypoints: `source-c/skills/geo-prospect/SKILL.md`. Find tools with `python3 ../marketing-os/scripts/library.py list source-c --tools`. Use `run --approved SOURCE PATH` only after authorization for the exact action. See the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
 
 ## Marketing Agent OS operating rules
 

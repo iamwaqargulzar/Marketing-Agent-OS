@@ -26,9 +26,9 @@ and `referrals` as an alias for `customers`.
 ### List partners, customers, or commissions
 
 ```bash
-node tools/clis/tolt.js partners list --program-id prg_example
-node tools/clis/tolt.js customers list --program-id prg_example --partner-id part_example
-node tools/clis/tolt.js commissions list --program-id prg_example --partner-id part_example
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/tolt.js partners list --program-id prg_example
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/tolt.js customers list --program-id prg_example --partner-id part_example
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/tolt.js commissions list --program-id prg_example --partner-id part_example
 ```
 
 These list operations require `program_id`. `--affiliate-id` remains an alias
@@ -38,8 +38,8 @@ for the `--partner-id` filter. Use `--limit`, `--starting-after`, or
 ### Create or update a partner
 
 ```bash
-node tools/clis/tolt.js partners create --program-id prg_example --email jane@example.com --first-name Jane --last-name Doe
-node tools/clis/tolt.js partners update --id part_example --payout-method paypal --paypal-email jane@example.com
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/tolt.js partners create --program-id prg_example --email jane@example.com --first-name Jane --last-name Doe
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/tolt.js partners update --id part_example --payout-method paypal --paypal-email jane@example.com
 ```
 
 Creation requires email, first name, last name, and program ID. Update uses
@@ -49,8 +49,8 @@ Use explicit first/last names instead of the old ambiguous `--name` input.
 ### Retrieve a record
 
 ```bash
-node tools/clis/tolt.js partners get part_example
-node tools/clis/tolt.js customers get --id cust_example
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/tolt.js partners get part_example
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/tolt.js customers get --id cust_example
 ```
 
 Customer retrieval uses the Tolt customer record ID, not an external billing

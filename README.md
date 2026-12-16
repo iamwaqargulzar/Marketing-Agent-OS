@@ -4,10 +4,10 @@
 
 [![Release](https://img.shields.io/github/v/release/iamwaqargulzar/Marketing-Agent-OS?display_name=tag)](https://github.com/iamwaqargulzar/Marketing-Agent-OS/releases/latest)
 [![License](https://img.shields.io/github/license/iamwaqargulzar/Marketing-Agent-OS)](LICENSE)
-[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-243-6f42c1)](catalog.json)
+[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-244-6f42c1)](catalog.json)
 [![Platforms](https://img.shields.io/badge/platforms-Linux%20%7C%20macOS%20%7C%20Windows-167d3e)](docs/COMPATIBILITY.md)
 
-Marketing Agent OS is an open-source collection of 243 portable AI agent skills for marketing, SEO, generative engine optimization (GEO), answer engine optimization (AEO), content, CRO, paid media, lifecycle, social, analytics, and growth. It works across major AI coding agents while preserving reproducible upstream provenance and safety controls.
+Marketing Agent OS is an open-source collection of 244 portable AI agent skills for marketing, SEO, generative engine optimization (GEO), answer engine optimization (AEO), content, CRO, paid media, lifecycle, social, analytics, and growth. It works across major AI coding agents while preserving reproducible upstream provenance and safety controls.
 
 > Use one governed marketing skill library across Codex, Claude Code, OpenCode, Pi, Amp, Cursor, Gemini CLI, GitHub Copilot, and dozens of other Agent Skills-compatible harnesses.
 
@@ -15,7 +15,7 @@ Marketing Agent OS is an open-source collection of 243 portable AI agent skills 
 
 | Capability | Verified project fact |
 |---|---|
-| Installable skills | 243 uniquely named Agent Skills, 222 with complete upstream instructions |
+| Installable skills | 244 uniquely named Agent Skills, 223 derived from upstream workflows |
 | Marketing coverage | SEO, GEO/AEO, content, CRO, paid, lifecycle, social, research, analytics, sales, and RevOps |
 | Operating systems | Linux, macOS, and Windows |
 | Built-in installer targets | 14 direct harness targets |
@@ -24,9 +24,9 @@ Marketing Agent OS is an open-source collection of 243 portable AI agent skills 
 | Runtime dependency | None for instructions; optional bundled helpers use Python 3 or Node.js, and some need optional packages |
 | License | Apache-2.0 wrapper; each derived skill keeps its source license (MIT or Apache-2.0) in its folder |
 
-Package verification: **2026-12-06**, version **2.3.0**. Native-host checks and ecosystem projection tests are dated separately in the [compatibility matrix](docs/COMPATIBILITY.md). See the [latest upstream review](docs/UPSTREAM_REVIEW-2026-12-06.md) for changes and validation scope.
+Package verification: **2026-12-16**, version **2.4.0**. Native-host checks and ecosystem projection tests are dated separately in the [compatibility matrix](docs/COMPATIBILITY.md). See the [latest upstream review](docs/UPSTREAM_REVIEW-2026-12-16.md) for changes and validation scope.
 
-New in 2.3.0: site crawling, keyword discovery, and SEO audit data validation helpers, plus updated press release and Chinese social platform guidance.
+Version 2.4.0 adds a single installer, a launcher for all four source libraries, article publishing checks, product comparisons, image duplicate detection, SERP overlap, and new marketing workflows. It preserves the prior SEO extensions and provider clients.
 
 Added in 2.2.0: Shopify SEO and PostHog analytics workflows, a PostHog specialist agent, and refreshed upstream marketing workflows.
 
@@ -64,6 +64,16 @@ Browse the complete machine-readable inventory in [`catalog.json`](catalog.json)
 
 ## Quick start
 
+### Install all 244 skills
+
+From the source checkout, use Python 3.12 and a new project directory.
+
+```bash
+python3 scripts/install.py --project /path/to/project --with-runtime-deps
+```
+
+With the standalone ZIP, run `python3 Marketing-Agent-OS-v2.4.0.zip --project /path/to/project --with-runtime-deps` directly. Omit the dependency flag for offline installation. See [installation details](INSTALL.md) for prerequisites and the [source library guide](skills/marketing-os/references/source-library.md) for tools, commands and compatibility runtimes.
+
 ### Install with Agent Skills CLI
 
 The easiest cross-harness installation route is:
@@ -80,7 +90,7 @@ npx skills add iamwaqargulzar/Marketing-Agent-OS \
   --agent codex claude-code opencode pi amp
 ```
 
-Installing all 243 skills into every harness creates many copies and may crowd skill discovery. Start focused, then add specialists as needed.
+Installing all 244 skills into every harness creates many copies and may crowd skill discovery. Select only the hosts you use.
 
 ### Clone and use the cross-platform installer
 
@@ -146,7 +156,7 @@ flowchart LR
     A["Four pinned upstream repositories"] --> B["Review"]
     B --> C["Build: rename, filter, add rules"]
     H["Local additions"] --> C
-    C --> I["243 Marketing Agent OS skills"]
+    C --> I["244 Marketing Agent OS skills"]
     I --> D["Universal .agents/skills"]
     I --> E["Host-native skill directories"]
     I --> F["Claude Code plugin"]
@@ -198,13 +208,13 @@ python3 -m unittest discover -s tests -v
 npx --yes skills@1.5.22 add . --list --full-depth
 ```
 
-The current release passes 26 tests, validates all 243 skills with zero doctor errors or warnings, and records every release entry in [`SHA256SUMS.json`](SHA256SUMS.json). GitHub Actions repeats package validation, tests, and installer smoke checks on Linux, macOS, and Windows, plus ecosystem discovery and major-harness projections. These checks verify packaging and installation; native task execution depends on the host and optional tools.
+The package suite checks installation, command paths and offline workflows. The build records its release files in [`SHA256SUMS.json`](SHA256SUMS.json). GitHub Actions repeats package validation, tests, and installer smoke checks on Linux, macOS, and Windows, plus ecosystem discovery and major-harness projections. These checks verify packaging and installation; native task execution depends on the host and optional tools.
 
 ## Frequently asked questions
 
 ### What is Marketing Agent OS?
 
-Marketing Agent OS is a portable open-source library of 243 AI agent skills for marketing work. It combines marketing strategy, SEO, GEO, AEO, content, CRO, paid acquisition, lifecycle, social, analytics, sales, and RevOps workflows in one governed package that can be installed across major AI coding agents.
+Marketing Agent OS is a portable open-source library of 244 AI agent skills for marketing work. It combines marketing strategy, SEO, GEO, AEO, content, CRO, paid acquisition, lifecycle, social, analytics, sales, and RevOps workflows in one governed package that can be installed across major AI coding agents.
 
 ### Does Marketing Agent OS work with Codex, Claude Code, OpenCode, Pi, and Amp?
 
@@ -218,9 +228,9 @@ No. SEO and AI-search optimization are deep parts of the project, but the librar
 
 SEO improves visibility in conventional search results. GEO improves the likelihood that generative AI systems can retrieve, understand, and cite content. AEO structures useful answers for answer engines and direct-response search experiences. Marketing Agent OS includes connected workflows for all three disciplines.
 
-### Are all 243 skills loaded at once?
+### Are all 244 skills loaded at once?
 
-Not necessarily. The repository contains 243 skills, but selective installation is recommended. Install a small router and the specialists you use most, then expand the set when a task requires more coverage.
+Host discovery and loading vary. A full installation exposes all 244 skills. A selective installation is available for hosts with limited discovery capacity.
 
 ### How are upstream changes handled?
 
@@ -233,7 +243,7 @@ Each source is pinned by repository URL, commit hash, file count, license, and n
 - [Compatibility matrix](docs/COMPATIBILITY.md)
 - [Audit report](docs/AUDIT.md)
 - [Upstream maintenance](docs/MAINTENANCE.md)
-- [Latest review](docs/UPSTREAM_REVIEW-2026-12-06.md)
+- [Latest review](docs/UPSTREAM_REVIEW-2026-12-16.md)
 - [Source manifest](SOURCE_MANIFEST.md)
 - [Contributing](CONTRIBUTING.md)
 - [Support](SUPPORT.md)

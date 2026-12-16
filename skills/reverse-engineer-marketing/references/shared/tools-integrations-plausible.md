@@ -181,7 +181,7 @@ GET https://plausible.io/api/v1/sites
 Pass custom boundaries as a JSON array of two strings. For example:
 
 ```bash
-node tools/clis/plausible.js stats aggregate --site-id example.com \
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/plausible.js stats aggregate --site-id example.com \
   --date-range '["2026-09-01","2026-09-30"]'
 ```
 
@@ -209,14 +209,14 @@ page. Use the pagination scheme of the endpoint you selected:
   flags do not paginate aggregate, timeseries or realtime operations.
 
 ```bash
-node tools/clis/plausible.js sites list --limit 20
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/plausible.js sites list --limit 20
 # Copy meta.after from the response, without decoding or altering it:
-node tools/clis/plausible.js sites list --limit 20 --after '<returned cursor>'
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/plausible.js sites list --limit 20 --after '<returned cursor>'
 
-node tools/clis/plausible.js goals list --site-id example.com --limit 20 \
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/plausible.js goals list --site-id example.com --limit 20 \
   --before '<returned cursor>'
 
-node tools/clis/plausible.js stats pages --site-id example.com --limit 20 --offset 20
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/plausible.js stats pages --site-id example.com --limit 20 --offset 20
 ```
 
 `--dry-run` previews the same encoded query or stats pagination body without

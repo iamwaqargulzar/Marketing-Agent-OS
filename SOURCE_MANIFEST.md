@@ -13,10 +13,10 @@ The package was checked against these upstream revisions. The snapshot date refl
 
 | Repository | Commit |
 |---|---|
-| `aaron-marketing-skills` | `de11d29eba00ee6190b5ca06d3390abbef7e2dae` |
-| `claude-seo` | `b209a0976b2bf5b1363c537c2505a53c2680316f` |
+| `aaron-marketing-skills` | `befb382d3a8f4e7151b49a760dca942541d274c0` |
+| `claude-seo` | `f599db7b1f4dbc3208ae0991792fc4b52181290a` |
 | `geo-seo-claude` | `989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c` |
-| `marketingskills` | `7f27586ad939437a79600c5643278073cdbc089d` |
+| `marketingskills` | `913b9028f33948979784d5fe012f604d42eb9b7c` |
 
 ## Scope and structure
 
@@ -34,4 +34,6 @@ This repository ships both a clean normalized compatibility layer and complete s
 | `source-c` | `geo-seo-claude` |
 | `source-d` | `marketingskills` |
 
-See `docs/MAINTENANCE.md` for the update workflow, `docs/UPSTREAM_REVIEW-2026-12-06.md` for the latest review decisions, and `UPSTREAM_STATUS.json` for the inventory reconciliation.
+See `docs/MAINTENANCE.md` for the update workflow, `docs/UPSTREAM_REVIEW-2026-12-16.md` for the latest review decisions, and `UPSTREAM_STATUS.json` for the inventory reconciliation.
+
+The compatibility sources `seo-v2` and `marketing-v2` preserve the complete previous B and D trees. See [their immutable pins](overlays/_compat/pins.json) and the corresponding original notices in each archive.

@@ -27,58 +27,58 @@ API requests. See [Hunter's authentication reference](https://hunter.io/api-docu
 ### Find emails for a domain
 
 ```bash
-node tools/clis/hunter.js domain search --domain example.com --limit 10
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/hunter.js domain search --domain example.com --limit 10
 ```
 
 ### Find a specific person's email
 
 ```bash
-node tools/clis/hunter.js email find --domain example.com --first-name John --last-name Doe
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/hunter.js email find --domain example.com --first-name John --last-name Doe
 ```
 
 ### Verify an email address
 
 ```bash
-node tools/clis/hunter.js email verify --email john@example.com
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/hunter.js email verify --email john@example.com
 ```
 
 ### Count emails available for a domain
 
 ```bash
-node tools/clis/hunter.js domain count --domain example.com
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/hunter.js domain count --domain example.com
 ```
 
 ### Manage leads
 
 ```bash
 # List leads
-node tools/clis/hunter.js leads list --limit 20
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/hunter.js leads list --limit 20
 
 # Create a lead
-node tools/clis/hunter.js leads create --email john@example.com --first-name John --last-name Doe --company "Example Inc"
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/hunter.js leads create --email john@example.com --first-name John --last-name Doe --company "Example Inc"
 
 # Delete a lead
-node tools/clis/hunter.js leads delete --id 12345
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/hunter.js leads delete --id 12345
 ```
 
 ### Manage campaigns
 
 ```bash
 # List campaigns
-node tools/clis/hunter.js campaigns list
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/hunter.js campaigns list
 
 # Get campaign details
-node tools/clis/hunter.js campaigns get --id 12345
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/hunter.js campaigns get --id 12345
 
 # Start/pause a campaign
-node tools/clis/hunter.js campaigns start --id 12345
-node tools/clis/hunter.js campaigns pause --id 12345
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/hunter.js campaigns start --id 12345
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/hunter.js campaigns pause --id 12345
 ```
 
 ### Check account usage
 
 ```bash
-node tools/clis/hunter.js account info
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/hunter.js account info
 ```
 
 ## Rate Limits
@@ -102,8 +102,8 @@ Hunter's confidence score is a guide, not a guarantee. Verify every address befo
 The CLI accepts `--offset` and `--limit` on `domain search` and `leads-lists get`. Fetch each page explicitly, advancing the offset by the returned page size until the provider returns no further records. Existing omitted pagination retains the provider default; these commands do not automatically spend credits on subsequent pages.
 
 ```bash
-node tools/clis/hunter.js domain search --domain example.com --limit 100 --offset 100
-node tools/clis/hunter.js leads-lists get --id 123 --limit 100 --offset 100
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/hunter.js domain search --domain example.com --limit 100 --offset 100
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/hunter.js leads-lists get --id 123 --limit 100 --offset 100
 ```
 
 The flags require nonnegative whole-number offsets and limits from 1 to 100. Provider entitlement and total-result limits still apply. See [Hunter’s V2 API reference](https://hunter.io/api-documentation).

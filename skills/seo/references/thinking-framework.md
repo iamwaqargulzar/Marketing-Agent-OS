@@ -30,7 +30,7 @@ Collect signals without interpreting them. For a website audit this means:
 - SERP visibility for the site's published topics (via `seo-dataforseo` /
   Google APIs when available)
 - Backlink + brand-mention landscape (via `seo-backlinks`)
-- Core Web Vitals field data from CrUX (via `python3 scripts/pagespeed_check.py`)
+- Core Web Vitals field data from CrUX (via `python3 ../marketing-os/scripts/library.py run --approved source-b scripts/pagespeed_check.py`)
 - AI-search citation patterns (via `seo-geo`)
 - Competitor pages on the target's primary keywords
 

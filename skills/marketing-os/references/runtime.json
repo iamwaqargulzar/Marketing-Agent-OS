@@ -1,0 +1,40 @@
+{
+  "source-a": {
+    "source": "source-a",
+    "commit": "befb382d3a8f4e7151b49a760dca942541d274c0",
+    "file_count": 961,
+    "sha256": "3f159cb9c729fa5ac145dace294a0d71239031e55488e1204f6f1809415a72b0"
+  },
+  "source-b": {
+    "source": "source-b",
+    "commit": "f599db7b1f4dbc3208ae0991792fc4b52181290a",
+    "file_count": 646,
+    "sha256": "d8e54a9968870009b2caae50832d9a911e858218d68730ef9319f3348375a8eb"
+  },
+  "source-c": {
+    "source": "source-c",
+    "commit": "989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c",
+    "file_count": 71,
+    "sha256": "70bc879737a63a4587dd19e7632a17641d019b0091d1527e3c9b532facf33878"
+  },
+  "source-d": {
+    "source": "source-d",
+    "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+    "file_count": 955,
+    "sha256": "834381434a967a97e1ac0e8bf8c20f6c326cc07c754fc306285a76a136bb2de7"
+  },
+  "seo-v2": {
+    "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+    "tree_sha256": "4a67de871ae9f6e8de313326184cd2f644ce5eb415dc2b23e702334129fb8666",
+    "file_count": 633,
+    "source": "source-b",
+    "sha256": "c9d1c636757b4f26453583f555be33619b897580be1ba90c482855a120902e30"
+  },
+  "marketing-v2": {
+    "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+    "tree_sha256": "2232a8144bc5e285a7fbc18b3ea816d4203ea1e143721a390cf97610b9b4b140",
+    "file_count": 906,
+    "source": "source-d",
+    "sha256": "a17cf45220494d476953c5d863f003d72bc2a2444cb18eee2fc135bf01912f20"
+  }
+}

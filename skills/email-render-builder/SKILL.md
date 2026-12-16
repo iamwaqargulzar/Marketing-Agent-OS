@@ -3,7 +3,7 @@ name: email-render-builder
 description: "Use when the user asks to \"build the email HTML\", \"make this email responsive\", \"fix dark-mode rendering\", or \"QA the email across clients\"; produces the coded HTML build — a responsive table layout, dark-mode + accessibility pass, a client-render matrix, image-block fallbacks, and a plain-text parity check. Not for writing the copy — use email-creative-builder; not for scoring the email or computing EQS — use email-quality-auditor. 邮件HTML/响应式邮件/暗色模式渲染"
 license: Apache-2.0
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   domain: "lifecycle"
   provenance: "source-a"
 ---
@@ -47,7 +47,7 @@ This renders broken in Outlook and images-off — fix the layout and add fallbac
 
 This skill is build-and-QA, not analytics — its primary inputs are the approved creative and any raw HTML, both supplied by the user. Use `~~email platform` (own-data manual export — the native ESP template/HTML export, plus a seed-list or inbox-preview render if the user has one) when available to confirm how the account's real template renders; a seed/render test is the only Measured render source. Reuse `~~web analytics` (GA4) only to confirm the destination URL for message-match, not for render facts. Keyed ESP APIs and paid render-preview services (Litmus, Email on Acid) are an optional Tier-2/3 convenience, never a Tier-1 precondition — without them, render calls are Estimated from the client-support matrix in [references/client-render-matrix.md](references/client-render-matrix.md). See [CONNECTORS.md](../marketing-os/references/connector-catalog.md).
 
-**Zero-dependency render-test send (when Resend is the ESP)**: preview `python3 "scripts/connectors/resend.py" send --from <verified sender> --to <your own test inboxes> --subject "[render test] …" --html build.html`; then obtain separate authorization for the exact test recipients, sender, subject, `html_hash`, and operation before adding `--live`. Record the provider result as a send receipt under [Email Send Control](references/shared/email-nurture-email-sequence-designer-references-send-control.md). Own test inboxes only — this is a render test, not a campaign. A dry run is never a receipt. See scripts/connectors/README.md.
+**Zero-dependency render-test send (when Resend is the ESP)**: preview `python3 ../marketing-os/scripts/library.py run --approved source-a scripts/connectors/resend.py send --from <verified sender> --to <your own test inboxes> --subject "[render test] …" --html build.html`; then obtain separate authorization for the exact test recipients, sender, subject, `html_hash`, and operation before adding `--live`. Record the provider result as a send receipt under [Email Send Control](references/shared/email-nurture-email-sequence-designer-references-send-control.md). Own test inboxes only — this is a render test, not a campaign. A dry run is never a receipt. See scripts/connectors/README.md.
 
 ## Instructions
 
@@ -96,11 +96,11 @@ On user confirmation, save to `memory/email/email-render-builder/YYYY-MM-DD-<sub
 
 ## Helper notes
 
-Helpers referenced outside this folder: `resend.py`. Look them up in the complete source library described below. Run each from its original source root with its declared dependencies. If a helper is absent from the pinned source too, use a connected tool or user-provided data and identify any missing evidence.
+Helpers outside this folder: `resend.py`. Use the installed library launcher. Find the exact path with `python3 ../marketing-os/scripts/library.py list --tools --find NAME`. Run only authorized actions. If unavailable, use a connected tool or supplied evidence.
 
 ## Complete source workflow
 
-Original entrypoints: `source-a/email/engage/email-render-builder/SKILL.md`. For original commands, agents, references, and dependencies, use the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
+Original entrypoints: `source-a/email/engage/email-render-builder/SKILL.md`. Find tools with `python3 ../marketing-os/scripts/library.py list source-a --tools`. Use `run --approved SOURCE PATH` only after authorization for the exact action. See the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
 
 ## Marketing Agent OS operating rules
 

@@ -3,7 +3,7 @@ name: content-writer
 description: "Use when the user asks to \"write SEO content\", \"draft a blog post / landing page\", \"update outdated content\", or \"fix traffic/ranking decay\"; two modes — new drafts pages with keywords, headers, snippets, and evidence boundaries; refresh scores decay, prioritizes update work, and produces a republish plan with GEO guidance. Not for AI-citation/GEO readiness scoring — use geo-content-optimizer; not for publish-gate scoring — use content-quality-auditor. SEO文章写作/内容更新/排名恢复"
 license: Apache-2.0
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   domain: "seo-geo"
   provenance: "source-a"
 ---
@@ -56,7 +56,7 @@ Update this content to outrank [competitor URL]: [your URL]
 
 Keyless Tier-1 first: ask for the brief, keywords, intent, and competitors (new); ask for traffic data, ranking history, publish dates, candidate URLs, and competitor examples (refresh). Use `~~SEO tool`, `~~search console`, and `~~analytics` when connected — keyed APIs are opt-in Tier-2/3 only, never required. See [CONNECTORS.md](../marketing-os/references/connector-catalog.md).
 
-**Publish-time index push (write channel, gated)**: after a new or refreshed page is actually live, `python3 "scripts/connectors/indexpush.py" indexnow <url> --key $INDEXNOW_KEY --live` (Bing/DuckDuckGo/Yandex/…) and `indexpush.py baidu <url> --site <site> --token $BAIDU_PUSH_TOKEN --live` (百度) tell engines to fetch it now instead of waiting for a recrawl. Dry-run by default; push only URLs that are live and final. Bind the intent to URL, engine, method, and exact `content_sha256`; emit an index receipt only from the returned provider/HTTP response. A dry-run, request body, or no-error local build is not a receipt and must not be described as submitted.
+**Publish-time index push (write channel, gated)**: after a new or refreshed page is actually live, `python3 ../marketing-os/scripts/library.py run --approved source-a scripts/connectors/indexpush.py indexnow <url> --key $INDEXNOW_KEY --live` (Bing/DuckDuckGo/Yandex/…) and `indexpush.py baidu <url> --site <site> --token $BAIDU_PUSH_TOKEN --live` (百度) tell engines to fetch it now instead of waiting for a recrawl. Dry-run by default; push only URLs that are live and final. Bind the intent to URL, engine, method, and exact `content_sha256`; emit an index receipt only from the returned provider/HTTP response. A dry-run, request body, or no-error local build is not a receipt and must not be described as submitted.
 
 Label every metric **Measured**, **User-provided**, **Calculated**, **Estimated**, or **Proxy**; never present an estimate as measured. If an applicable metric is unavailable, mark it Unknown, not N/A. Never invent figures, studies, dates, or attributions; cite the source or flag `[needs source]`.
 
@@ -134,11 +134,11 @@ Ask "Save these results for future sessions?" On yes, write a dated summary to `
 
 ## Helper notes
 
-Helpers referenced outside this folder: `indexpush.py`. Look them up in the complete source library described below. Run each from its original source root with its declared dependencies. If a helper is absent from the pinned source too, use a connected tool or user-provided data and identify any missing evidence.
+Helpers outside this folder: `indexpush.py`. Use the installed library launcher. Find the exact path with `python3 ../marketing-os/scripts/library.py list --tools --find NAME`. Run only authorized actions. If unavailable, use a connected tool or supplied evidence.
 
 ## Complete source workflow
 
-Original entrypoints: `source-a/seo-geo/implement/content-writer/SKILL.md`. For original commands, agents, references, and dependencies, use the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
+Original entrypoints: `source-a/seo-geo/implement/content-writer/SKILL.md`. Find tools with `python3 ../marketing-os/scripts/library.py list source-a --tools`. Use `run --approved SOURCE PATH` only after authorization for the exact action. See the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
 
 ## Marketing Agent OS operating rules
 

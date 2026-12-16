@@ -3,7 +3,7 @@ name: competitors
 description: "When the user wants to create or audit comparison and alternative pages ('X vs Y', 'X alternative', 'best X alternatives'), or asks what a public page may say about a competitor: page formats, fair claims, and outdated pages. For researching competitors, see competitor-profiling. For internal battle cards, see sales-enablement."
 license: MIT AND Apache-2.0
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   domain: "strategy"
   provenance: "source-d"
 ---
@@ -253,7 +253,7 @@ Apply the Evidence Discipline rules above to every claim, including those in int
 - Create hub page linking to all competitor content
 
 ### Schema Markup
-Consider FAQ schema for common questions like "What is the best alternative to [Competitor]?"
+Check the **schema** skill's Google feature-support guidance before adding structured data. Google stopped showing FAQ rich results on May 7, 2026 (see Google's [documentation updates](https://developers.google.com/search/updates)) and states that ["Structured data isn't required for generative AI search"](https://developers.google.com/search/docs/appearance/ai-features). Keep visible Q&A sections for readers, and focus structured data on supported types that match visible page content (such as `Product`, `SoftwareApplication`, `BreadcrumbList`, or `Organization`).
 
 ---
 
@@ -287,7 +287,7 @@ Claims checked per asset, status counts (current / changed / unverifiable / over
 - **programmatic-seo**: For building competitor pages at scale
 - **copywriting**: For writing compelling comparison copy
 - **seo-audit**: For optimizing competitor pages
-- **schema**: For FAQ and comparison schema
+- **schema**: For supported structured data and Google feature-support guidance
 - **sales-enablement**: For battle cards and internal sales collateral, decks, and objection docs
 
 ## Marketing Agent OS additions
@@ -299,7 +299,7 @@ Claims checked per asset, status counts (current / changed / unverifiable / over
 
 ## Complete source workflow
 
-Original entrypoints: `source-d/skills/competitors/SKILL.md`. For original commands, agents, references, and dependencies, use the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
+Original entrypoints: `source-d/skills/competitors/SKILL.md`. Find tools with `python3 ../marketing-os/scripts/library.py list source-d --tools`. Use `run --approved SOURCE PATH` only after authorization for the exact action. See the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
 
 ## Marketing Agent OS operating rules
 

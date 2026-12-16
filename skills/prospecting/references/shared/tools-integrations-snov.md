@@ -25,7 +25,7 @@ The CLI handles token acquisition automatically.
 ### Search emails by domain
 
 ```bash
-node tools/clis/snov.js domain search --domain example.com --type all --limit 10
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/snov.js domain search --domain example.com --type all --limit 10
 ```
 
 ### Start and retrieve a v2 domain search
@@ -33,11 +33,11 @@ node tools/clis/snov.js domain search --domain example.com --type all --limit 10
 The [current Domain Search API](https://snov.io/api) returns asynchronous tasks. Start one explicitly, then retrieve its result using the returned `meta.task_hash` and the same kind:
 
 ```bash
-node tools/clis/snov.js domain start --kind company --domain example.com
-node tools/clis/snov.js domain result --kind company --task-hash <task_hash>
-node tools/clis/snov.js domain start --kind emails --domain example.com
-node tools/clis/snov.js domain start --kind generic --domain example.com
-node tools/clis/snov.js domain start --kind prospects --domain example.com --page 2 --positions "VP Sales,Marketing Lead"
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/snov.js domain start --kind company --domain example.com
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/snov.js domain result --kind company --task-hash <task_hash>
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/snov.js domain start --kind emails --domain example.com
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/snov.js domain start --kind generic --domain example.com
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/snov.js domain start --kind prospects --domain example.com --page 2 --positions "VP Sales,Marketing Lead"
 ```
 
 `company` retrieves company information; `emails` finds domain emails; `generic` finds generic contacts; `prospects` finds prospect profiles. Results include the provider's task state and pagination metadata unchanged. An `in progress` result is not completed data: call `domain result` later. The CLI does not poll, retry or follow response links automatically.
@@ -47,60 +47,60 @@ For `emails` and `generic`, pass a nonempty `meta.next` from a completed result 
 Snov charges credits for domain search starts according to its current plan/API rules. Inspect a dry run and avoid repeatedly starting the same search while waiting. Results are read once from fixed Snov endpoints; unverified email results still need verification before use. Legacy `domain search` and `domain count` retain their existing v1 requests and flags.
 
 ```bash
-node tools/clis/snov.js domain start --kind emails --domain example.com --dry-run
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/snov.js domain start --kind emails --domain example.com --dry-run
 ```
 
 ### Find a specific person's email
 
 ```bash
-node tools/clis/snov.js email find --domain example.com --first-name John --last-name Doe
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/snov.js email find --domain example.com --first-name John --last-name Doe
 ```
 
 ### Verify an email
 
 ```bash
-node tools/clis/snov.js email verify --email john@example.com
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/snov.js email verify --email john@example.com
 ```
 
 ### Find prospect by email
 
 ```bash
-node tools/clis/snov.js prospect find --email john@example.com
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/snov.js prospect find --email john@example.com
 ```
 
 ### Add prospect to a list
 
 ```bash
-node tools/clis/snov.js prospect add --email john@example.com --first-name John --last-name Doe --list-id 12345
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/snov.js prospect add --email john@example.com --first-name John --last-name Doe --list-id 12345
 ```
 
 ### Manage prospect lists
 
 ```bash
 # List all lists
-node tools/clis/snov.js lists list
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/snov.js lists list
 
 # Get prospects in a list
-node tools/clis/snov.js lists prospects --id 12345 --page 1 --per-page 50
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/snov.js lists prospects --id 12345 --page 1 --per-page 50
 ```
 
 ### Check domain technology stack
 
 ```bash
-node tools/clis/snov.js technology check --domain example.com
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/snov.js technology check --domain example.com
 ```
 
 ### Manage drip campaigns
 
 ```bash
 # List campaigns
-node tools/clis/snov.js drips list
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/snov.js drips list
 
 # Get campaign details
-node tools/clis/snov.js drips get --id 12345
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/snov.js drips get --id 12345
 
 # Add prospect to drip campaign
-node tools/clis/snov.js drips add-prospect --id 12345 --email john@example.com
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/snov.js drips add-prospect --id 12345 --email john@example.com
 ```
 
 ## Rate Limits

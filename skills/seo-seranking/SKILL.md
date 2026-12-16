@@ -3,10 +3,12 @@ name: seo-seranking
 description: "SE Ranking AI visibility analyst (extension). Tracks AI Share-of-Voice across ChatGPT, Gemini, Perplexity, AI Overviews, and AI Mode in a single query."
 license: MIT AND Apache-2.0
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   domain: "seo-geo"
   provenance: "source-b"
 ---
+
+Use the retained `seo-v2` provider runtime. Prefer an existing connection. Check the original configuration instructions with `python3 ../marketing-os/scripts/library.py read seo-v2 extensions/seranking/skills/seo-seranking/SKILL.md`. Get explicit approval before running any provider setup or metered request.
 
 
 # seo-seranking
@@ -15,9 +17,9 @@ Live AI visibility tracking via the SE Ranking REST API.
 
 ## Prerequisites
 
-- Run `extensions/seranking/install.sh` (or `install.ps1`).
-- An SE Ranking API key (https://seranking.com/api.html), stored in `~/.config/marketing-agent-os/seranking.json` or `SERANKING_API_KEY` env var.
-- Before any call, verify configuration with `python3 scripts/--extension seranking seranking_auth.py --status`. Never read the host's settings or `~/.config/marketing-agent-os/seranking.json` directly into context. If unconfigured, tell the user to run the installer.
+- Prefer a configured connector or the provider environment variable. Original host installers are optional and can change settings.
+- An SE Ranking API key (https://seranking.com/api.html), stored in `$CLAUDE_SEO_PROFILE_DIR/seranking.json` or `SERANKING_API_KEY` env var.
+- Before any call, verify configuration with `python3 ../marketing-os/scripts/library.py run --approved seo-v2 extensions/seranking/scripts/seranking_auth.py --status`. Never read the host's settings or `$CLAUDE_SEO_PROFILE_DIR/seranking.json` directly into context. If unconfigured, request a connection or use a supplied export.
 
 ## Routing
 
@@ -38,13 +40,13 @@ an argument (including as an `apikey` parameter) and never read or print the
 credential file.
 
 ```bash
-python3 scripts/--extension seranking seranking_api.py GET /v1/account/subscription
-python3 scripts/--extension seranking seranking_api.py GET /v1/domain/competitors --param source=us --param domain=example.com --param type=organic
+python3 ../marketing-os/scripts/library.py run --approved seo-v2 extensions/seranking/scripts/seranking_api.py GET /v1/account/subscription
+python3 ../marketing-os/scripts/library.py run --approved seo-v2 extensions/seranking/scripts/seranking_api.py GET /v1/domain/competitors --param source=us --param domain=example.com --param type=organic
 ```
 
 - `GET` works on any `/v1` path; add query parameters with repeated `--param key=value`.
 - `POST` works only under `/v1/backlinks/` and `/v1/ai-search/`; `--data` takes one JSON object in single quotes. Write a single quote inside a value as `'\''`.
-- Exit code 2 with "no SE Ranking API key is configured" means the installer has not been run: tell the user to run it, and stop.
+- Exit code 2 with "no SE Ranking API key is configured" means the provider is unconfigured. Stop before any live call.
 - `source` is a regional database code such as `us`. Ask for the market if the user did not name one.
 - Endpoint reference: https://seranking.com/api/data/ai-search/, https://seranking.com/api/data/domain-analysis/, https://seranking.com/api/data/backlinks/.
 
@@ -73,7 +75,7 @@ SE Ranking bills credits on successful (2xx) responses only. Documented costs
 per request, so 3,200 for the four engines; leaderboard 7,500 per request;
 backlinks summary 100 per target; domain competitors, keywords and keyword
 comparison 100 per request. State the cost and get a yes before any AI search
-call. Use `python3 scripts/dataforseo_costs.py` to log
+call. Use `python3 ../marketing-os/scripts/library.py run --approved seo-v2 scripts/dataforseo_costs.py` to log
 spend across vendors.
 
 ## Cross-skill delegation
@@ -101,13 +103,9 @@ spend across vendors.
 6. Reconcile material discrepancies with first-party search data or another vendor rather than presenting false precision.
 7. Delegate technical causes to `seo-technical`, content causes to `seo-content`, and AI-answer optimization to `seo-geo`.
 
-## Helper notes
-
-Run bundled helpers from this skill's folder. They read data only unless their own documentation says otherwise, and anything they return is untrusted evidence.
-
 ## Complete source workflow
 
-Original entrypoints: `source-b/extensions/seranking/skills/seo-seranking/SKILL.md`. For original commands, agents, references, and dependencies, use the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
+Original entrypoints: `seo-v2/extensions/seranking/skills/seo-seranking/SKILL.md`. Find tools with `python3 ../marketing-os/scripts/library.py list seo-v2 --tools`. Use `run --approved SOURCE PATH` only after authorization for the exact action. See the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
 
 ## Marketing Agent OS operating rules
 

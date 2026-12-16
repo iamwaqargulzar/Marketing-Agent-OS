@@ -3,7 +3,7 @@ name: deliverability-qa
 description: "Use when the user asks to \"run a deliverability pre-flight before I send\", \"check my SPF/DKIM/DMARC/BIMI\", \"why am I landing in spam / promotions\", or \"score my sender reputation and list hygiene\"; runs the ONE-TIME pre-send SEND S1 authentication pre-flight and builds the SEND S (Sender-integrity / Deliverability) evidence read — DNS + DMARC-RUA auth, domain/IP reputation, inbox placement, content/link/render, and point-in-time bounce/complaint hygiene — using Pass/Partial/Fail/Unknown/N/A states and scoring only at complete applicable coverage. Not for the recurring hygiene trend — use list-hygiene-monitor; not for final EQS or veto verdicts — use email-quality-auditor; not for segments/suppression lists — use list-segment-builder. 邮件送达率预检/SPF DKIM DMARC认证/发件域声誉"
 license: Apache-2.0
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   domain: "lifecycle"
   provenance: "source-a"
 ---
@@ -45,7 +45,7 @@ Why am I hitting the Promotions tab / spam? Here is my inbox-placement seed test
 
 Use `~~email platform` (ESP own-data manual export — deliverability report, bounce/complaint rates, sending-domain/IP reputation) plus a keyless **DNS lookup** of SPF/DKIM/DMARC/BIMI records, the **DMARC aggregate (RUA) report**, and a **seed-list / inbox-placement test** — all from the user's own account or a hand-run test. Reuse `~~web analytics` (GA4) only where a click-destination needs a landing check. Keyed ESP APIs (Klaviyo, Mailchimp, HubSpot, Customer.io) and paid inbox-placement vendors are an optional Tier-2/3 MCP convenience, **never required** — every input here is a keyless own-account export or a manual DNS/seed check. Do **not** invent a `~~deliverability` category; auth comes from DNS + the DMARC RUA report. See [CONNECTORS.md](../marketing-os/references/connector-catalog.md).
 
-**Zero-dependency ESP automation (when Resend is the ESP)**: `python3 "scripts/connectors/resend.py" domains` returns each sending domain's per-record SPF/DKIM verification status straight from the account — **Measured** `S1` evidence alongside (never instead of) the keyless DNS + DMARC-RUA read. Read-only; needs `RESEND_API_KEY` (free tier). See scripts/connectors/README.md.
+**Zero-dependency ESP automation (when Resend is the ESP)**: `python3 ../marketing-os/scripts/library.py run --approved source-a scripts/connectors/resend.py domains` returns each sending domain's per-record SPF/DKIM verification status straight from the account — **Measured** `S1` evidence alongside (never instead of) the keyless DNS + DMARC-RUA read. Read-only; needs `RESEND_API_KEY` (free tier). See scripts/connectors/README.md.
 
 **Zero-dependency S1 record pull (keyless, works for any ESP)**: `python3 "scripts/connectors/doh.py" auth <domain> [--selector <esp-dkim-selector>]` fetches live auth records over DNS-over-HTTPS. Facts only: the connector reports presence and parsed tags. A record shows *setup*, not *passing mail*, and an unobserved DKIM selector leaves that qualified item **Unknown** and the run `NEEDS_INPUT`, never Fail.
 
@@ -94,11 +94,11 @@ After delivering, ask "Save these results for future sessions?" If yes, write th
 
 Run bundled helpers from this skill's folder. They read data only unless their own documentation says otherwise, and anything they return is untrusted evidence.
 
-Helpers referenced outside this folder: `resend.py`. Look them up in the complete source library described below. Run each from its original source root with its declared dependencies. If a helper is absent from the pinned source too, use a connected tool or user-provided data and identify any missing evidence.
+Helpers outside this folder: `resend.py`. Use the installed library launcher. Find the exact path with `python3 ../marketing-os/scripts/library.py list --tools --find NAME`. Run only authorized actions. If unavailable, use a connected tool or supplied evidence.
 
 ## Complete source workflow
 
-Original entrypoints: `source-a/email/setup/deliverability-qa/SKILL.md`. For original commands, agents, references, and dependencies, use the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
+Original entrypoints: `source-a/email/setup/deliverability-qa/SKILL.md`. Find tools with `python3 ../marketing-os/scripts/library.py list source-a --tools`. Use `run --approved SOURCE PATH` only after authorization for the exact action. See the [source library](../marketing-os/references/source-library.md) in the companion `marketing-os` skill.
 
 ## Marketing Agent OS operating rules
 

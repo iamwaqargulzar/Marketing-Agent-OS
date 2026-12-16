@@ -172,6 +172,6 @@ flags; omitted flags retain United States and English. Preview the paid request
 with `--dry-run`:
 
 ```bash
-node tools/clis/dataforseo.js serp google --keyword chaussures \
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/dataforseo.js serp google --keyword chaussures \
   --location-code 2250 --language-code fr --dry-run
 ```

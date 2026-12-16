@@ -76,7 +76,7 @@ Authorization: Basic {base64(api_key:secret_key)}
 ```
 
 The Export API returns a ZIP archive. To keep stdout valid JSON without decoding
-binary bytes as text, `node tools/clis/amplitude.js export events` returns
+binary bytes as text, `python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/amplitude.js export events` returns
 `{ "status": 200, "contentType": "application/zip", "encoding": "base64", "body": "..." }`.
 After saving that JSON as `export.json`, restore the archive with:
 
@@ -100,7 +100,7 @@ The CLI defaults to new users (`_new`) returning with an active event (`_active`
 `--event` is a compatibility alias for `--return-event`; an explicit `--return-event` wins.
 
 ```bash
-node tools/clis/amplitude.js retention get --start 20240101 --end 20240131 \
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/amplitude.js retention get --start 20240101 --end 20240131 \
   --start-event signup_completed --return-event purchase --dry-run
 ```
 
@@ -169,7 +169,7 @@ account exists. At least one identity is required; when both are known, include
 both to send them together. Device IDs are identifiers, not a privacy guarantee.
 
 ```bash
-node tools/clis/amplitude.js track event --device-id visitor-device-123 \
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/amplitude.js track event --device-id visitor-device-123 \
   --event-type "Viewed Pricing" --properties '{"experiment":"pricing-b"}' --dry-run
 ```
 

@@ -8,6 +8,7 @@ param(
     [string[]]$Skill = @(),
     [switch]$Force,
     [switch]$DryRun,
+    [switch]$WithRuntimeDeps,
     [switch]$List
 )
 
@@ -17,6 +18,7 @@ $arguments = @($installer, '--agent', $Agent, '--scope', $Scope, '--project', $P
 foreach ($name in $Skill) { $arguments += @('--skill', $name) }
 if ($Force) { $arguments += '--force' }
 if ($DryRun) { $arguments += '--dry-run' }
+if ($WithRuntimeDeps) { $arguments += '--with-runtime-deps' }
 if ($List) { $arguments += '--list' }
 
 if (Get-Command py -ErrorAction SilentlyContinue) {

@@ -89,7 +89,7 @@ GET https://api.github.com/rate_limit
 
 ```bash
 # 100 stargazers, enrich each one, only keep those with email or company set
-node tools/clis/github-prospects.js stargazers vercel/next.js \
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/github-prospects.js stargazers vercel/next.js \
   --limit 100 --enrich --format csv > nextjs-stars.csv
 ```
 
@@ -100,7 +100,7 @@ Filter the CSV in your spreadsheet by `company` set OR `email` set OR `blog` set
 People who fork your repo have already shown direct interest. High-conversion outreach prospects.
 
 ```bash
-node tools/clis/github-prospects.js forks yourorg/yourrepo \
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/github-prospects.js forks yourorg/yourrepo \
   --enrich --with-email --format csv > my-fork-prospects.csv
 ```
 
@@ -109,7 +109,7 @@ node tools/clis/github-prospects.js forks yourorg/yourrepo \
 Watchers are smaller in number but higher in intent — they're tracking changes, not just bookmarking.
 
 ```bash
-node tools/clis/github-prospects.js watchers tldraw/tldraw \
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/github-prospects.js watchers tldraw/tldraw \
   --enrich --with-company --format csv > tldraw-watchers.csv
 ```
 
@@ -117,21 +117,21 @@ node tools/clis/github-prospects.js watchers tldraw/tldraw \
 
 ```bash
 # Stargazers
-node tools/clis/github-prospects.js stargazers <owner/repo> \
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/github-prospects.js stargazers <owner/repo> \
   [--limit N] [--enrich] [--with-email] [--with-company] \
   [--with-blog] [--type User|Organization] [--format csv|json]
 
 # Forks
-node tools/clis/github-prospects.js forks <owner/repo> [...same flags]
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/github-prospects.js forks <owner/repo> [...same flags]
 
 # Watchers (subscribers in API terms)
-node tools/clis/github-prospects.js watchers <owner/repo> [...same flags]
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/github-prospects.js watchers <owner/repo> [...same flags]
 
 # Single user lookup
-node tools/clis/github-prospects.js user <username>
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/github-prospects.js user <username>
 
 # Check rate limit
-node tools/clis/github-prospects.js rate-limit
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/github-prospects.js rate-limit
 ```
 
 **Flags**:

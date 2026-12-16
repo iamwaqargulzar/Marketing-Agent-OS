@@ -32,20 +32,20 @@ API facts below were checked against the [LinkedIn Marketing API docs](https://l
 ### Ad accounts
 
 ```bash
-node tools/clis/linkedin-ads.js accounts list
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/linkedin-ads.js accounts list
 # GET https://api.linkedin.com/rest/adAccounts?q=search
 ```
 
 ### Campaigns (scoped to an ad account)
 
 ```bash
-node tools/clis/linkedin-ads.js campaigns list --account-id 507404993 --status ACTIVE
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/linkedin-ads.js campaigns list --account-id 507404993 --status ACTIVE
 # GET /rest/adAccounts/{accountId}/adCampaigns?q=search&search=(status:(values:List(ACTIVE)))
 
-node tools/clis/linkedin-ads.js campaigns create --account-id 507404993 --campaign-group-id 600 --name "ABM retargeting" --daily-budget 50
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/linkedin-ads.js campaigns create --account-id 507404993 --campaign-group-id 600 --name "ABM retargeting" --daily-budget 50
 # POST /rest/adAccounts/{accountId}/adCampaigns   (created PAUSED; add targeting before activating)
 
-node tools/clis/linkedin-ads.js campaigns update --account-id 507404993 --id 123456 --status PAUSED
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/linkedin-ads.js campaigns update --account-id 507404993 --id 123456 --status PAUSED
 # POST /rest/adAccounts/{accountId}/adCampaigns/{campaignId}
 # X-RestLi-Method: PARTIAL_UPDATE   body: {"patch":{"$set":{"status":"PAUSED"}}}
 ```
@@ -53,7 +53,7 @@ node tools/clis/linkedin-ads.js campaigns update --account-id 507404993 --id 123
 ### Reporting
 
 ```bash
-node tools/clis/linkedin-ads.js campaigns analytics --id 123456 --start 2026-09-01 --end 2026-09-30
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/linkedin-ads.js campaigns analytics --id 123456 --start 2026-09-01 --end 2026-09-30
 # GET /rest/adAnalytics?q=analytics&pivot=CAMPAIGN&timeGranularity=ALL
 #     &dateRange=(start:(year:2026,month:9,day:1),end:(year:2026,month:9,day:30))
 #     &campaigns=List(urn%3Ali%3AsponsoredCampaign%3A123456)
@@ -65,14 +65,14 @@ Request metrics explicitly with `fields` (up to 20); otherwise only impressions 
 ### Creatives
 
 ```bash
-node tools/clis/linkedin-ads.js creatives list --account-id 507404993 --campaign-id 123456
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/linkedin-ads.js creatives list --account-id 507404993 --campaign-id 123456
 # GET /rest/adAccounts/{accountId}/creatives?q=criteria&campaigns=List(urn%3Ali%3AsponsoredCampaign%3A123456)
 ```
 
 ### Audience size
 
 ```bash
-node tools/clis/linkedin-ads.js audiences count \
+python3 ../marketing-os/scripts/library.py run --approved source-d tools/clis/linkedin-ads.js audiences count \
   --targeting "(include:(and:List((or:(urn%3Ali%3AadTargetingFacet%3Alocations:List(urn%3Ali%3Ageo%3A103644278))))))"
 # GET /rest/audienceCounts?q=targetingCriteriaV2&targetingCriteria=...
 ```
