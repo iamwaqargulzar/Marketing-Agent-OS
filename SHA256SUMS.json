@@ -2769,7 +2769,7 @@
   "skills/voice-dossier-builder/scripts/connectors/_http.py": "f2c913a16ddc8e9aeb45b980cdbc1d80c83c5a7ee991b671292bde01294d6549",
   "skills/voice-dossier-builder/scripts/connectors/_loader.py": "78f0f31b2fd0fb76c54bd7566df0f3add24ac631e451f1f5e72f862d9e1f73b0",
   "skills/voice-dossier-builder/scripts/connectors/bluesky.py": "bb031536be7bd0832f86a21b048e0b08202d79a4966e45039f009560cbf07862",
-  "tests/test_library.py": "7c8c2042b351225bcfc32dcf9a27e8e0b55381afe518ca25fedd54aed6990e10",
+  "tests/test_library.py": "fae312ef3e5307f608212a73c475e2ed8f635a9f140a2735acd30ba5c4b4b832",
   "tests/test_package.py": "3834a8285c82ae446919a3474a4428ede3fa837af5d305a1fd0b9eb773e50419",
   "tools/REGISTRY.md": "0f7d3d7c40ae4fe25c043f00ec14ecd4c53035349f215f468563b99c7c48f42c",
   "tools/integrations/ahrefs.md": "061cbf191645fc645349d934ecb2952000960e4db49a44f4a79701db6f16026c",

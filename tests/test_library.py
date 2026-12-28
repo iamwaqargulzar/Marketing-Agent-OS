@@ -18,6 +18,15 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def load_installed_module(name, path):
+    """Keep the shared installation pristine for the byte-for-byte ZIP comparison."""
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    with patch.object(sys, "dont_write_bytecode", True):
+        spec.loader.exec_module(module)
+    return module
+
+
 class InstalledLibraryTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -115,9 +124,7 @@ class InstalledLibraryTests(unittest.TestCase):
     def test_scheduled_price_in_installed_helpers(self):
         for skill in ("seo-dataforseo", "seo-cluster", "seo-ecommerce"):
             script = self.skills / skill / "scripts/dataforseo_costs.py"
-            spec = importlib.util.spec_from_file_location("installed_costs", script)
-            costs = importlib.util.module_from_spec(spec)
-            spec.loader.exec_module(costs)
+            costs = load_installed_module("installed_costs", script)
             endpoint = "/v3/serp/google/organic/live/advanced"
             for day, price in ((20, 0.002), (21, 0.004)):
                 actual, items = costs.call_cost(endpoint, 10, as_of=costs.date(2026, 12, day))
@@ -125,9 +132,7 @@ class InstalledLibraryTests(unittest.TestCase):
 
     def test_managed_dependency_checks(self):
         self.invoke("verify", "source-c", "--dependencies", code=2)
-        spec = importlib.util.spec_from_file_location("installed_library", self.tool)
-        library = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(library)
+        library = load_installed_module("installed_library", self.tool)
         for unsafe in ("2.10", "3.0.2", "4.0rc1", ""):
             with self.assertRaisesRegex(ValueError, "Soup Sieve"):
                 library.check_versions("source-b", unsafe, "13.0.0", report=False)
