@@ -3,7 +3,7 @@ name: geo-platform-optimizer
 description: "Platform-specific AI search optimization — audit and optimize for Google AI Overviews, ChatGPT, Perplexity, Gemini, and Bing Copilot individually"
 license: MIT
 metadata:
-  version: "2.4.0"
+  version: "2.4.1"
   domain: "seo-geo"
   provenance: "source-c"
 ---

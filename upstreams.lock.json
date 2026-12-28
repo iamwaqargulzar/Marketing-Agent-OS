@@ -1,9 +1,9 @@
 {
-  "audited_on": "2026-12-16",
+  "audited_on": "2026-12-24",
   "schema_version": 1,
   "sources": {
     "source-a": {
-      "commit": "befb382d3a8f4e7151b49a760dca942541d274c0",
+      "commit": "092fdd692d215942386ba29ac2660473a4506855",
       "file_count": 961,
       "file_modes": {
         ".githooks/pre-commit": "100755",
@@ -34,11 +34,11 @@
       "license": "Apache-2.0",
       "path": "upstreams/source-a",
       "repository": "aaron-he-zhu/aaron-marketing-skills",
-      "tree_sha256": "558c3d6b598e0a66adb2c9b6aa51403fb6214e9791bdde4ecfd2a8db3634a803",
+      "tree_sha256": "ab2dacfb531f37f4245a5af00fe38e4c6b04106fef1b54f679501d1d416f53ce",
       "url": "https://github.com/aaron-he-zhu/aaron-marketing-skills.git"
     },
     "source-b": {
-      "commit": "f599db7b1f4dbc3208ae0991792fc4b52181290a",
+      "commit": "63e1a5905c709e2149f0143d6c29b67892baa140",
       "file_count": 646,
       "file_modes": {
         "extensions/banana/install.sh": "100755",
@@ -85,7 +85,7 @@
       "license": "MIT",
       "path": "upstreams/source-b",
       "repository": "AgriciDaniel/claude-seo",
-      "tree_sha256": "b6ba2440b4ecbf109699a2d4466d28e23a1a7139e7c2482a5533bdb645a51f90",
+      "tree_sha256": "f06dcbc2032045a3b89a709d30a07e14c8882757a8656fbd65336c15b805ced6",
       "url": "https://github.com/AgriciDaniel/claude-seo.git"
     },
     "source-c": {
@@ -102,8 +102,8 @@
       "url": "https://github.com/zubair-trabzada/geo-seo-claude.git"
     },
     "source-d": {
-      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
-      "file_count": 955,
+      "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
+      "file_count": 957,
       "file_modes": {
         "skills/conversion-tracking/scripts/check_recipes.py": "100755",
         "tests/run-official-validator-regression.sh": "100755",
@@ -181,7 +181,7 @@
       "license": "MIT",
       "path": "upstreams/source-d",
       "repository": "coreyhaines31/marketingskills",
-      "tree_sha256": "927d9b7aa6d3e40c41f1096287faba92684da8b5f1b26a04b828039f77d2b16a",
+      "tree_sha256": "fd809feca46a3f3abfa61f9660fd7812f7c487b969e5e84fa30e1a3bdae9f069",
       "url": "https://github.com/coreyhaines31/marketingskills.git"
     }
   }

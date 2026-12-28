@@ -18,3 +18,9 @@ For account reviews, read [references/operating-review.md](references/operating-
 
 - `references/account-evidence.md`
 - `references/operating-review.md`
+
+### Multiple ad accounts
+
+AdPlug is an optional hosted MCP integration. Its upstream guide discloses sponsorship. Choose a connector by the required platforms, permissions and data handling. See the [integration guide](references/shared/tools-integrations-adplug.md) for setup and supported operations.
+
+Confirm the account and reporting scope before access. For changes, show the exact preview, account, budget and affected campaigns. Obtain explicit approval for that preview before executing it. A changed preview needs fresh approval. Keep private connection URLs out of transcripts.

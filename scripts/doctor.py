@@ -27,7 +27,7 @@ UPSTREAM_NAME = re.compile(r"aaron|zubair|trabzada|agrici|corey|haines|marketing
 ATTRIBUTION = re.compile(r"©|CC BY|\(MIT\)|Founding Marketing|citing Grammarly|Aaron Ross|Haines Index|^Source: github\.com|built on \[")
 PROMOTION = re.compile(
     r"skool\.com/ai-marketing|magistermarketing|Verified Partner|marketing-skills\.com/sponsorship|◆"
-    r"|\bhouse tool\b|built by this (?:repository|library)['’]s maintainer", re.I
+    r"|Category Partner|\bhouse tool\b|built by this (?:repository|library)['’]s maintainer", re.I
 )
 
 

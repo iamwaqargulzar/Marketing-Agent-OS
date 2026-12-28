@@ -5,3 +5,7 @@ Read [references/enrichment-and-signals.md](references/enrichment-and-signals.md
 ### Additional references
 
 - `references/enrichment-and-signals.md`
+
+### Suppression and staging
+
+Before any validation or upload, check contact eligibility against authorized suppression data. If that data is unavailable, mark eligibility unknown. Keep suggested ledger changes in the draft until the user authorizes storage. Never infer consent from timing or a lack of prior contact. For a previous campaign, the installed library retains the v2.4.0 workflow under `marketing-v240 skills/prospecting/SKILL.md`.

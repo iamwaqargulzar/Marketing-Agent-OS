@@ -3,7 +3,7 @@ name: seo-publish
 description: "Last step for a blog article that already exists as a Markdown or MDX file: run this plugin's pre-publish SEO and MDX checks, place the file in the user's Git-backed site (Next.js, Astro, Hugo, Jekyll, Docusaurus) using the repo's own frontmatter schema, and prepare a feature branch and Pull Request for review. Does not write or rewrite articles (use content-writer or copy-editing for that). Use when user says \"publish article\", \"seo publish\", \"open blog PR\", \"commit blog post\", or \"ship post to GitHub\"."
 license: MIT AND Apache-2.0
 metadata:
-  version: "2.4.0"
+  version: "2.4.1"
   domain: "seo-geo"
   provenance: "source-b"
 ---

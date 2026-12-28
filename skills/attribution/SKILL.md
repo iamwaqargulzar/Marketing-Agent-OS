@@ -3,7 +3,7 @@ name: attribution
 description: "When the user wants to work out which marketing drives revenue, or asks whether a channel is really working, which numbers to trust, or how to credit podcasts and dark social: attribution models, platforms that over-claim, MMM, incrementality and holdout tests, self-reported attribution. For tracking and UTMs, see analytics. For pixels and CAPI, see conversion-tracking. For CRM revenue, see revops. For AI search blind spots, see ai-seo."
 license: MIT AND Apache-2.0
 metadata:
-  version: "2.4.0"
+  version: "2.4.1"
   domain: "paid-measurement"
   provenance: "source-d"
 ---

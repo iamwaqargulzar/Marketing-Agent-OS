@@ -34,6 +34,14 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Installer smoke test
         run: python scripts/install.py --agent all --scope project --project "${{ runner.temp }}/marketing-agent-os-smoke" --skill marketing-os --dry-run
+      - name: Verify single ZIP installation with managed dependencies
+        if: runner.os == 'Linux'
+        env:
+          MAOS_ENV_HOME: ${{ runner.temp }}/managed
+        run: |
+          python scripts/build_installer.py
+          python "Marketing-Agent-OS-v$(cat VERSION).zip" --project "$RUNNER_TEMP/full" --with-runtime-deps
+          python "$RUNNER_TEMP/full/.agents/skills/marketing-os/scripts/library.py" verify --dependencies
 
   ecosystem-discovery:
     runs-on: ubuntu-latest
@@ -61,6 +69,6 @@ jobs:
           test -f .agents/skills/conversion-tracking/references/verification.md
           test -f .claude/skills/link-building/references/earned-link-plan.md
           test -f .pi/skills/conversion-tracking/references/delivery-options.md
-          for source in source-a source-b source-c source-d seo-v2 marketing-v2; do
+          for source in source-a source-b source-c source-d seo-v2 marketing-v2 marketing-v240; do
             cmp "$GITHUB_WORKSPACE/skills/marketing-os/assets/$source.tar.bz2" ".agents/skills/marketing-os/assets/$source.tar.bz2"
           done

@@ -3,7 +3,7 @@ name: seo-audit
 description: "When the user wants to audit or diagnose SEO, or asks why traffic dropped, a page won't rank, or whether a setup like canonicals, hreflang, or redirects is right: technical SEO, indexing, Google updates, on-page and titles, Core Web Vitals, local SEO. Start here when someone just says their SEO is bad. For pages at scale, see programmatic-seo. For structured data, see schema. For AI search, see ai-seo."
 license: MIT AND Apache-2.0
 metadata:
-  version: "2.4.0"
+  version: "2.4.1"
   domain: "seo-geo"
   provenance: "source-d"
 ---

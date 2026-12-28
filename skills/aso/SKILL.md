@@ -3,7 +3,7 @@ name: aso
 description: "When the user wants to audit or optimize an App Store or Google Play listing, or asks which title, keywords, or screenshots to pick or why downloads are low: subtitle, description, ratings, and comparing listings with competitors. For app ad creative, see ad-creative. For web pages that drive installs, see cro."
 license: MIT AND Apache-2.0
 metadata:
-  version: "2.4.0"
+  version: "2.4.1"
   domain: "seo-geo"
   provenance: "source-d"
 ---

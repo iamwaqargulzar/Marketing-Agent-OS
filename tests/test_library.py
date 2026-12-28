@@ -1,5 +1,8 @@
 """Exercise a single clean install with synthetic inputs, no provider credentials."""
 import hashlib
+import importlib.util
+import io
+from contextlib import redirect_stderr, redirect_stdout
 import json
 import os
 from pathlib import Path
@@ -10,6 +13,7 @@ import sys
 import tarfile
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -30,7 +34,8 @@ class InstalledLibraryTests(unittest.TestCase):
     def invoke(self, *args, stdin=None, code=0, tempdir=None):
         # Never forward actual provider variables to test CLIs.
         env = {k: os.environ[k] for k in ("PATH", "SYSTEMROOT", "WINDIR", "TEMP", "TMP") if k in os.environ}
-        env.update(HOME=str(self.project), USERPROFILE=str(self.project), PYTHONUTF8="1")
+        env.update(HOME=str(self.project), USERPROFILE=str(self.project), PYTHONUTF8="1",
+                   MAOS_ENV_HOME=str(self.project / "empty environments"))
         if tempdir:
             env["TMPDIR"] = str(tempdir)
         result = subprocess.run([sys.executable, str(self.tool), *args], cwd=self.project, env=env,
@@ -58,8 +63,8 @@ class InstalledLibraryTests(unittest.TestCase):
     def test_one_install_and_inventory(self):
         self.assertEqual(len(list(self.skills.glob("*/SKILL.md"))), 244)
         self.assertEqual(len(list((self.router / "references/agents").glob("*.md"))), 25)
-        self.assertEqual(set(self.records), {"source-a", "source-b", "source-c", "source-d", "seo-v2", "marketing-v2"})
-        self.assertEqual(self.invoke("verify").count("files OK"), 6)
+        self.assertEqual(set(self.records), {"source-a", "source-b", "source-c", "source-d", "seo-v2", "marketing-v2", "marketing-v240"})
+        self.assertEqual(self.invoke("verify").count("files OK"), 7)
         self.assertEqual(len(self.invoke("list", "source-d", "--tools", "--find", "tools/clis/").splitlines()), 71)
         self.assertIn("marketing", self.invoke("read", "source-a", "commands/auto.md").lower())
         self.assertIn("seo-publish", self.invoke("read", "source-b", "skills/seo-publish/SKILL.md"))
@@ -91,6 +96,70 @@ class InstalledLibraryTests(unittest.TestCase):
             for relative in re.findall(r'\b(?:python3?|node) ["\x27]?((?:scripts/|tools/clis/)[\w./-]+\.(?:py|mjs|js))\b', text):
                 folder = self.skills / path.relative_to(self.skills).parts[0]
                 self.assertTrue((folder / relative).is_file(), f"{path}: {relative}")
+
+    def test_outbound_and_ads_updates(self):
+        previous = self.invoke("read", "marketing-v240", "skills/cold-email/references/follow-up-sequences.md")
+        self.assertIn("3–5 Total Emails", previous)
+        cadence = self.skills / "cold-email/references/follow-up-sequences.md"
+        self.assertIn("2 to 3 Total Emails", cadence.read_text(encoding="utf-8"))
+        prospecting = (self.skills / "prospecting/SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("Suppression check before validation", prospecting)
+        self.assertIn("rolling sprints", prospecting)
+        guide = self.skills / "ads/references/shared/tools-integrations-adplug.md"
+        text = guide.read_text(encoding="utf-8")
+        self.assertIn("adplug_get_status", text)
+        self.assertIn("preview", text)
+        self.assertNotIn("Verified Partner", text)
+        self.assertIn("Verified Partner", self.invoke("read", "source-d", "tools/integrations/adplug.md"))
+
+    def test_scheduled_price_in_installed_helpers(self):
+        for skill in ("seo-dataforseo", "seo-cluster", "seo-ecommerce"):
+            script = self.skills / skill / "scripts/dataforseo_costs.py"
+            spec = importlib.util.spec_from_file_location("installed_costs", script)
+            costs = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(costs)
+            endpoint = "/v3/serp/google/organic/live/advanced"
+            for day, price in ((20, 0.002), (21, 0.004)):
+                actual, items = costs.call_cost(endpoint, 10, as_of=costs.date(2026, 12, day))
+                self.assertEqual((actual, items), (price, 10))
+
+    def test_managed_dependency_checks(self):
+        self.invoke("verify", "source-c", "--dependencies", code=2)
+        spec = importlib.util.spec_from_file_location("installed_library", self.tool)
+        library = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(library)
+        for unsafe in ("2.10", "3.0.2", "4.0rc1", ""):
+            with self.assertRaisesRegex(ValueError, "Soup Sieve"):
+                library.check_versions("source-b", unsafe, "13.0.0", report=False)
+        for pillow, warned in (("12.3.0", True), ("13.0.0", True), ("13.1.0", False)):
+            with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()) as err:
+                library.check_versions("source-b", "4.1.5", pillow, report=True)
+            self.assertEqual("GHSA-rr9w-vmjp-9cg9" in err.getvalue(), warned)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            target = root / "existing"
+            target.mkdir()
+            (target / ".ready").touch()
+            (root / "requirements.txt").touch()
+            with patch.object(library, "environment", return_value=target), \
+                    patch.object(library.subprocess, "run") as run, \
+                    patch.object(library, "check_environment", side_effect=ValueError("unsafe")):
+                with self.assertRaisesRegex(ValueError, "unsafe"):
+                    library.setup("source-c", {}, root)
+                self.assertIn("soupsieve>=4.0", run.call_args.args[0])
+                self.assertTrue((target / ".ready").is_file())
+                run.reset_mock()
+                with self.assertRaisesRegex(ValueError, "unsafe"):
+                    library.launch("source-c", {}, root, "scripts/fetch_page.py", [], False)
+                run.assert_not_called()
+            with patch.object(library, "environment", return_value=target), \
+                    patch.dict(os.environ, PYTHONHOME="other", PYTHONPATH="other"), \
+                    patch.object(library, "check_environment"), patch.object(library.subprocess, "run") as run:
+                library.launch("source-c", {}, root, "scripts/fetch_page.py", [], False)
+                child = run.call_args.kwargs["env"]
+                self.assertNotIn("PYTHONPATH", child)
+                self.assertNotIn("PYTHONHOME", child)
+                self.assertEqual(child["VIRTUAL_ENV"], str(target))
 
     def test_approval_paths_and_integrity(self):
         self.invoke("run", "source-a", "scripts/registry-events.py", "init", code=2)

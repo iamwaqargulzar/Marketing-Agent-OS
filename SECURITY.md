@@ -8,8 +8,14 @@ Security fixes are applied to the latest release on the `main` branch.
 
 | Version | Supported |
 |---|---|
-| 1.1.x | Yes |
+| Latest release on main | Yes |
 | Earlier versions | No |
+
+## Managed dependencies
+
+The original SEO lockfile includes Soup Sieve 2.10 for Python 3.11.0 through 3.11.4. Managed environments require Python 3.11.5 or newer and Soup Sieve 4.0 or newer. Run the installer with `--with-runtime-deps` to reconcile an existing environment, then run `python3 scripts/library.py verify --dependencies` from the installed `marketing-os` directory. These checks apply to the managed environments. Standalone Python helpers can use a different interpreter.
+
+The [Pillow advisory](https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9) identifies a process crash involving integer division or modulo in ImageMath. As of December 24, 2026, the listed fixed version 13.1.0 was unavailable on PyPI. The GEO requirements also cap Pillow below 13. Avoid these operations on untrusted input. Recheck the available distributions and test both SEO and GEO when a compatible fix ships.
 
 ## Report a vulnerability
 

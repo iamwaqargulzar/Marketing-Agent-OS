@@ -3,7 +3,7 @@ name: seo-backlinks
 description: "Analyze a site's backlink profile, anchors, toxic signals, competitors, gaps, and disavow candidates. Use only when links or referring domains are the requested focus."
 license: MIT AND Apache-2.0
 metadata:
-  version: "2.4.0"
+  version: "2.4.1"
   domain: "seo-geo"
   provenance: "source-b"
 ---

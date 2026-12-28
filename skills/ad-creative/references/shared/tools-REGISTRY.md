@@ -15,6 +15,7 @@ Quick reference for AI agents to discover tool capabilities and integration meth
 
 | Tool | Category | API | MCP | CLI | SDK | Guide |
 |------|----------|:---:|:---:|:---:|:---:|-------|
+| adplug | Ads | - | ✓ | - | - | adplug.md |
 | converly | Conversion Tracking | ✓ | ✓ | ✓ | ✓ | converly.md |
 | ploy | Website | ✓ | ✓ | ✓ | - | ploy.md |
 | aisa | SEO / Data APIs | ✓ | ✓ | ✓ | - | aisa.md |
@@ -292,6 +293,7 @@ Paid advertising platforms and campaign management.
 
 | Tool | Fits | MCP Available |
 |------|----------|:-------------:|
+| **adplug** | Reporting on and changing Google, Meta, LinkedIn, Microsoft, and Reddit Ads across unlimited ad accounts from one hosted MCP server, plus Google Merchant Center feeds, with a preview before each change | ✓ |
 | **google-ads** | Search intent, high-intent traffic | ✓ |
 | **meta-ads** | Demand gen, visual products, B2C | ✓ |
 | **linkedin-ads** | B2B, job title targeting | - |
@@ -705,6 +707,7 @@ Marketing data pipeline tools that connect multiple platforms for unified report
 | **supermetrics** | Cross-platform data pulling | 200+ connectors |
 | **coupler** | Automated data flows to sheets/BI | Scheduled pipelines |
 | **magister** | Ad platform, GA4, and Search Console data read by an agent over MCP | No export to sheets or BI tools; credit-based |
+| **adplug** | Ad platform data read, and approved changes made, by an agent over MCP | No export to sheets or BI tools |
 
 **Choosing**: Supermetrics fits pulling data from many marketing platforms into unified reports. Coupler.io fits automated flows to spreadsheets and BI tools. Magister fits an agent reading connected accounts over MCP, with no export step.
 
@@ -741,6 +744,7 @@ All CLIs follow a consistent pattern:
 
 These tools have Model Context Protocol servers available, enabling direct agent interaction:
 
+- **adplug** - Google Ads, Meta Ads, LinkedIn Ads, Microsoft Ads, Reddit Ads and Google Merchant Center reports and previewed changes (remote MCP at `https://api.adplug.app/mcp`, OAuth)
 - ** converly** - Server-side conversion tracking setup and the conversion log
 - ** ploy** - Site builder agent, sites, forms, visitors, databases, and publishing (remote MCP at `https://ploy.ai/api/mcp`, OAuth, no API token)
 - ** aisa** - SEO, market, social, and search data across providers on one key (OAuth or key)
@@ -880,6 +884,10 @@ Cogny is a hosted MCP gateway focused on marketing channels — one federated MC
 
 Use Cogny when you only need marketing channels and want to avoid running your own OAuth proxy. Prefer native APIs when you need deep, custom control of a single tool.
 
+### AdPlug Integration
+
+AdPlug is a hosted MCP server, with OAuth sign-in, for reporting on and changing Google Ads, Meta Ads, LinkedIn Ads, Microsoft Ads, Reddit Ads and Google Merchant Center, with a preview before each change.
+
 ### Glasser Integration
 
 Glasser is a pay-per-call broker for paid data APIs — SEO metrics, SERP, web/news search, company and person enrichment, email finding, social scraping — under one key. Data APIs only; OAuth tools (GA4, ad platforms, CRMs) are not covered.
@@ -920,7 +928,7 @@ Strategy, copy, cadence, and compliance live in the `prospecting` and `cold-emai
 | 6 | LinkedIn steps | heyreach, lemlist (email + LinkedIn) | API | ✓ |
 | 7 | Book meetings | calendly, savvycal | ✓ | ✓ |
 | 8 | Log in the CRM | hubspot, attio, close, salesforce | ✓ | ✓ (salesforce via composio) |
-| 9 | Retarget target accounts | linkedin-ads (Matched Audiences) | ✓ | via composio |
+| 9 | Retarget target accounts | linkedin-ads (Matched Audiences) | ✓ | via composio or adplug |
 
 **Rules that apply to every run:**
 - **Verify every list before it reaches a sender** (step 4), and re-verify anything older than 30–60 days. Keep hard bounces under 2%.

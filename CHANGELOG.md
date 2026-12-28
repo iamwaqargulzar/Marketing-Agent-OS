@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 2.4.1 — 2026-12-24
+
+- Refresh A, B and D and verify C at its previous commit. Package all 2,635 tracked entries, 244 skills, 19 existing aliases within those skills and 25 agent briefs.
+- Update cold outreach, source attribution, suppression checks and staging. Add AdPlug integration guidance and keep the prior marketing workflows under `marketing-v240`.
+- Refresh SEO release metadata and verify the scheduled DataForSEO estimates. Keep earlier provider tools and scoring workflows available.
+- Recheck managed Python environments on upgrade, repair outdated Soup Sieve installations and guard managed launches. Add offline `verify --dependencies` checks and a warning for the pending Pillow fix.
+
 ## 2.4.0 — 2026-12-16
 
 - Refresh A, B and D and confirm C at its existing pin. The four trees contain 2,633 tracked entries. Keep all 243 previous names and add `seo-publish`.

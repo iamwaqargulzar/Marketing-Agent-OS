@@ -11,7 +11,7 @@ For implementation, see the [tools registry](shared/tools-REGISTRY.md). Key adve
 
 For tracking setup, see the **conversion-tracking** skill; tool guides: [ga4.md](shared/tools-integrations-ga4.md), [segment.md](shared/tools-integrations-segment.md)
 
-To read several ad accounts through one connection instead of one API per platform, the options include reporting connectors ([Supermetrics](shared/tools-integrations-supermetrics.md), [Coupler](shared/tools-integrations-coupler.md)), MCP gateways ([Composio](shared/tools-integrations-composio.md), [Cogny](shared/tools-integrations-cogny.md)), and Magister, which puts ad accounts, GA4, and Search Console behind one MCP server and creates campaigns paused.
+To read several ad accounts through one connection instead of one API per platform, the options include reporting connectors ([Supermetrics](shared/tools-integrations-supermetrics.md), [Coupler](shared/tools-integrations-coupler.md)), MCP gateways ([Composio](shared/tools-integrations-composio.md), [Cogny](shared/tools-integrations-cogny.md)), [AdPlug](shared/tools-integrations-adplug.md), a hosted MCP server for Google, Meta, LinkedIn, Microsoft and Reddit Ads when the agent should also make approved changes, and Magister, which puts ad accounts, GA4, and Search Console behind one MCP server and creates campaigns paused.
 
 ---
 

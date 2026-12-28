@@ -24,9 +24,9 @@ Marketing Agent OS is an open-source collection of 244 portable AI agent skills 
 | Runtime dependency | None for instructions; optional bundled helpers use Python 3 or Node.js, and some need optional packages |
 | License | Apache-2.0 wrapper; each derived skill keeps its source license (MIT or Apache-2.0) in its folder |
 
-Package verification: **2026-12-16**, version **2.4.0**. Native-host checks and ecosystem projection tests are dated separately in the [compatibility matrix](docs/COMPATIBILITY.md). See the [latest upstream review](docs/UPSTREAM_REVIEW-2026-12-16.md) for changes and validation scope.
+Package verification: **2026-12-24**, version **2.4.1**. Native-host checks and ecosystem projection tests are dated separately in the [compatibility matrix](docs/COMPATIBILITY.md). See the [latest upstream review](docs/UPSTREAM_REVIEW-2026-12-24.md) for changes and validation scope.
 
-Version 2.4.0 adds a single installer, a launcher for all four source libraries, article publishing checks, product comparisons, image duplicate detection, SERP overlap, and new marketing workflows. It preserves the prior SEO extensions and provider clients.
+Version 2.4.1 refreshes cold email, prospecting and multi-account advertising workflows, and checks managed Python dependencies during upgrades. The single installer retains all 244 skills, 25 agent briefs and the earlier SEO and marketing workflows.
 
 Added in 2.2.0: Shopify SEO and PostHog analytics workflows, a PostHog specialist agent, and refreshed upstream marketing workflows.
 
@@ -72,7 +72,7 @@ From the source checkout, use Python 3.12 and a new project directory.
 python3 scripts/install.py --project /path/to/project --with-runtime-deps
 ```
 
-With the standalone ZIP, run `python3 Marketing-Agent-OS-v2.4.0.zip --project /path/to/project --with-runtime-deps` directly. Omit the dependency flag for offline installation. See [installation details](INSTALL.md) for prerequisites and the [source library guide](skills/marketing-os/references/source-library.md) for tools, commands and compatibility runtimes.
+With the standalone ZIP, run `python3 Marketing-Agent-OS-v2.4.1.zip --project /path/to/project --with-runtime-deps` directly. Omit the dependency flag for offline installation. See [installation details](INSTALL.md) for prerequisites and the [source library guide](skills/marketing-os/references/source-library.md) for tools, commands and compatibility runtimes.
 
 ### Install with Agent Skills CLI
 
@@ -243,7 +243,7 @@ Each source is pinned by repository URL, commit hash, file count, license, and n
 - [Compatibility matrix](docs/COMPATIBILITY.md)
 - [Audit report](docs/AUDIT.md)
 - [Upstream maintenance](docs/MAINTENANCE.md)
-- [Latest review](docs/UPSTREAM_REVIEW-2026-12-16.md)
+- [Latest review](docs/UPSTREAM_REVIEW-2026-12-24.md)
 - [Source manifest](SOURCE_MANIFEST.md)
 - [Contributing](CONTRIBUTING.md)
 - [Support](SUPPORT.md)

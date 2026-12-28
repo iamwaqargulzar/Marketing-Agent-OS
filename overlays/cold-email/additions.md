@@ -9,3 +9,7 @@ For sending setup, multichannel cadence, or reply triage, read [references/outbo
 ### Additional references
 
 - `references/outbound-operations.md`
+
+### Existing sequences
+
+For an existing v2.4.0 campaign, compare its cadence with the current recommendations before changing follow-ups. The installed library retains the earlier workflow under `marketing-v240 skills/cold-email/references/follow-up-sequences.md`. Keep any approved cadence and suppression rules in force until a change is approved.

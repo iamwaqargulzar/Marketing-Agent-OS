@@ -3,7 +3,7 @@ name: seo-page
 description: "Analyze one supplied URL across on-page, content, technical metadata, schema, images, and performance. Use only for a single-page review."
 license: MIT
 metadata:
-  version: "2.4.0"
+  version: "2.4.1"
   domain: "seo-geo"
   provenance: "source-b"
 ---

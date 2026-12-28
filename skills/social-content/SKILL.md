@@ -3,7 +3,7 @@ name: social-content
 description: "Earlier name for social, kept so existing setups keep working. Use when social content is requested by this exact name."
 license: Apache-2.0
 metadata:
-  version: "2.4.0"
+  version: "2.4.1"
   domain: "marketing"
   provenance: "marketing-agent-os"
 ---

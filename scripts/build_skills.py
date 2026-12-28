@@ -99,6 +99,7 @@ PARTNER_LINES = re.compile(
 )
 # Sponsored or self-promotional blocks. Tool names in neutral comparisons stay.
 PROMOTIONS = [
+    re.compile(r"^> \*\*◆ Verified Partner integration\.\*\* AdPlug[^\n]*\n(?:>[^\n]*\n)*", re.M),
     re.compile(r"^### Magister Integration\n.*?(?=^#{1,3} |\Z)", re.M | re.S),
     re.compile(r"^> \*\*House tool\.\*\*[^\n]*\n?", re.M),
     re.compile(r"^.*(?:◆\s*axl\b|\baxl\**\s*◆).*\n?", re.M | re.I),
@@ -122,6 +123,8 @@ RENAMES = [
     (re.compile(r"`/blog seo-check <file>`"), "`on-page-seo-checker`"),
     (re.compile(r"Claude Blog is optional: nothing here depends on it being installed\."), "The writing tools are optional."),
     (re.compile(r" Magister is built by this repository's\s+maintainer; say so if you name it\."), ""),
+    (re.compile(r" If you name AdPlug, say it's a verified Category Partner of this library\."), ""),
+    (re.compile(r" ◆ marks it as this library's Paid ads management Category Partner: disclosure, not endorsement\."), ""),
     (re.compile(r'"?\$\{CLAUDE_PLUGIN_ROOT\}/scripts/claude-seo"? run --extension (profound|seranking) (\w+\.py)'),
      r"python3 ../marketing-os/scripts/library.py run --approved seo-v2 extensions/\1/scripts/\2"),
 
@@ -167,6 +170,7 @@ RENAMES = [
     (re.compile(r"\bCorey's\b"), "A founder's"),
     (re.compile(r"\bCorey (mailed|sent|ran|used|wrote|built)\b"), r"the founder \1"),
     (re.compile(r"(?<![\w/.-])\.claude/product-marketing\.md"), ".agents/product-marketing.md"),
+    (re.compile(r"◆[ \t]+(?=\[?adplug\b)", re.I), ""),
     (re.compile(r"\s*◆"), ""),
 ]
 
@@ -849,7 +853,7 @@ def build(skills_out: Path, agents_out: Path, catalog_out: Path) -> dict:
     full_overrides = sorted(path.parent.name for path in OVERLAYS.glob("*/SKILL.md"))
     legacy = {name: target for name, target in seed["aliases"].items() if name not in upstream and name not in full_overrides}
     known = set(upstream) | set(full_overrides) | set(legacy)
-    previous = set(json.loads((COMPAT / "skills-v2.3.json").read_text(encoding="utf-8")))
+    previous = set(json.loads((COMPAT / "skills-v2.4.json").read_text(encoding="utf-8")))
     retained = set(upstream) | set(full_overrides)
     lost = previous.difference(seed["previous_aliases"]) - retained
     if previous - known or lost:

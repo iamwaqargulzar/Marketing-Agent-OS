@@ -8,6 +8,7 @@ import io
 import json
 import os
 from pathlib import Path, PurePosixPath
+import re
 import shutil
 import subprocess
 import sys
@@ -21,6 +22,7 @@ if not (ROOT / "references/runtime.json").is_file():
 
 INTERPRETERS = {".py": "python", ".js": "node", ".mjs": "node", ".cjs": "node",
                 ".sh": "bash", ".ps1": "pwsh"}
+MANAGED = ("source-b", "source-c", "seo-v2")
 
 
 def interpreter(name: str) -> str | None:
@@ -80,25 +82,59 @@ def python_bin(directory: Path) -> Path:
     return directory / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
 
 
+def check_versions(source: str, soup: str, pillow: str, *, report: bool) -> None:
+    # Accept stable distributions only. Missing metadata must not pass as safe.
+    def release(version: str) -> tuple[int, ...]:
+        if not re.fullmatch(r"[0-9]+(?:\.[0-9]+)*", version):
+            return ()
+        return tuple(map(int, version.split(".")))
+
+    if release(soup) < (4,):
+        raise ValueError(f"{source} needs Soup Sieve >=4.0 (found {soup!r}). "
+                         "Run the installer with --with-runtime-deps to repair it.")
+    if report:
+        print(f"{source}: Soup Sieve {soup}, Pillow {pillow}")
+        if release(pillow) < (13, 1):
+            print(f"{source}: Pillow {pillow} predates the 13.1.0 fix for GHSA-rr9w-vmjp-9cg9. "
+                  "Avoid ImageMath division and modulo on untrusted images.", file=sys.stderr)
+
+
+def check_environment(source: str, target: Path, *, report: bool = True) -> None:
+    python = python_bin(target)
+    if not python.is_file():
+        raise ValueError(f"Missing managed Python for {source}. Install with --with-runtime-deps.")
+    # Inspect this interpreter, independent of the caller's cwd and PYTHONPATH.
+    probe = ("from importlib.metadata import version; "
+             "print(version('soupsieve'), version('Pillow'))")
+    versions = subprocess.check_output([str(python), "-I", "-c", probe], text=True).split()
+    if len(versions) != 2:
+        raise ValueError(f"Invalid version metadata for {source}")
+    check_versions(source, *versions, report=report)
+    if report:
+        subprocess.run([str(python), "-I", "-m", "pip", "check"], check=True)
+
+
 def setup(source: str, record: dict, root: Path) -> None:
     requirements = root / "requirements.txt"
     if not requirements.is_file():
         raise ValueError("No Python requirements for this source")
     target = environment(source, record)
-    if (target / ".ready").exists():
-        print(target)
-        return
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.mkdir(mode=0o700)
+    reuse = (target / ".ready").is_file()
+    if not reuse:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.mkdir(mode=0o700)
     try:
-        venv.EnvBuilder(with_pip=True).create(target)
+        if not reuse:
+            venv.EnvBuilder(with_pip=True).create(target)
         python = str(python_bin(target))
-        subprocess.run([python, "-m", "pip", "install", "-r", str(requirements),
+        # Reconcile reused environments too. A ready marker can outlive a downgrade.
+        subprocess.run([python, "-I", "-m", "pip", "install", "-r", str(requirements),
                         "soupsieve>=4.0"], cwd=root, check=True)
-        subprocess.run([python, "-m", "pip", "check"], check=True)
+        check_environment(source, target)
         (target / ".ready").touch()
     except BaseException:
-        shutil.rmtree(target)
+        if not reuse:
+            shutil.rmtree(target)
         raise
     print(target)
 
@@ -112,6 +148,11 @@ def launch(source: str, record: dict, root: Path, name: str, args: list[str],
     if program == "python":
         target = environment(source, record)
         if (target / ".ready").is_file():
+            if source in MANAGED:
+                check_environment(source, target, report=False)
+                # Load the packages we just checked, even under another active venv.
+                env.pop("PYTHONPATH", None)
+                env.pop("PYTHONHOME", None)
             binary = python_bin(target)
             env["VIRTUAL_ENV"] = str(target)
             env["PATH"] = str(binary.parent) + os.pathsep + env.get("PATH", "")
@@ -145,6 +186,9 @@ def main() -> int:
         if cmd == "list":
             sub.add_argument("--tools", action="store_true")
             sub.add_argument("--find", default="")
+        if cmd == "verify":
+            sub.add_argument("--dependencies", action="store_true",
+                             help="Also check managed Python environments offline.")
         if cmd in {"run", "read"}:
             sub.add_argument("path")
         if cmd == "run":
@@ -160,6 +204,8 @@ def main() -> int:
             files = entries(archive, record["file_count"])
             if args.command == "verify":
                 print(f"{source} {record['commit']} {len(files)} files OK")
+                if args.dependencies and source in MANAGED:
+                    check_environment(source, environment(source, record))
             elif args.command == "list":
                 for name in files:
                     if args.tools and not interpreter(name):

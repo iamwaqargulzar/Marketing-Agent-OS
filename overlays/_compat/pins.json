@@ -12,5 +12,12 @@
     "file_count": 906,
     "source": "source-d",
     "sha256": "a17cf45220494d476953c5d863f003d72bc2a2444cb18eee2fc135bf01912f20"
+  },
+  "marketing-v240": {
+    "source": "source-d",
+    "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+    "file_count": 955,
+    "sha256": "834381434a967a97e1ac0e8bf8c20f6c326cc07c754fc306285a76a136bb2de7",
+    "tree_sha256": "927d9b7aa6d3e40c41f1096287faba92684da8b5f1b26a04b828039f77d2b16a"
   }
 }
