@@ -3,7 +3,7 @@ name: referrals
 description: "When the user wants referral and affiliate programs or word of mouth, or asks what to reward, how much to pay, or which loop to start with: refer-a-friend incentives, commissions and payouts, partner programs, 'made with' badges, review campaigns. For launch virality, see launch. For creator deals, see influencer-marketing."
 license: MIT AND Apache-2.0
 metadata:
-  version: "2.4.1"
+  version: "2.4.2"
   domain: "social-growth"
   provenance: "source-d"
 ---

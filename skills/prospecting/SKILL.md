@@ -3,7 +3,7 @@ name: prospecting
 description: "When the user wants to find and qualify prospects for outbound, or asks who to target first, which signal to prioritize, or where to spot buyers with the problem: buying signals, enrichment, verification, account research. Verify emails before a sequence, never scrape LinkedIn: define audiences in Sales Navigator and pull contacts from licensed data. For outreach, see cold-email. For competitor research, see competitor-profiling."
 license: MIT AND Apache-2.0
 metadata:
-  version: "2.4.1"
+  version: "2.4.2"
   domain: "gtm-sales"
   provenance: "source-d"
 ---
@@ -125,7 +125,7 @@ These apply to every branch. **Read first, every engagement.**
 
 1. **No bulk scraping** of LinkedIn, Google Maps, paywalled sites, or rate-limited APIs. Browser is an assisted research tool, not a scraper.
 2. **No CAPTCHA, login wall, or bot protection bypass.** If a site requires it, work with what's publicly visible.
-3. **Public business contact channels only.** Use info@, hello@, contact@, and named-role emails (founder, owner) where they're published on the business's own site. Personal/private emails require a lawful basis (existing relationship, opt-in, etc.).
+3. **Public business contact channels only.** Use named-role emails (founder, owner) where they're published on the business's own site. Skip role addresses (info@, hello@, contact@) unless they're approved for a specific campaign or a Local SMB publishes one as its main contact. Personal/private emails require a lawful basis (existing relationship, opt-in, etc.).
 4. **GDPR / CAN-SPAM / CASL aware.** Capture and retain the source URL and date for every contact you add to a list — required for downstream outreach compliance.
 5. **No reselling extracted data** from Google Maps, LinkedIn, or any platform whose terms prohibit it. List building for the user's own outreach is fine; productizing the list to sell is not.
 6. **Rate limit yourself.** Even on public sources, space requests. Don't fingerprint as a bot.

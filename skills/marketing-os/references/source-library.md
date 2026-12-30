@@ -11,6 +11,7 @@ Run the examples from the installed `marketing-os` folder or use the absolute pa
 | `seo-v2` | `skills/seo-backlinks/SKILL.md` | Retained Ahrefs, SE Ranking, Profound, Moz, Keywords Everywhere and previous scoring workflows |
 | `marketing-v2` | `tools/REGISTRY.md` | Previous marketing workflows, integrations and commands for compatibility |
 | `marketing-v240` | `skills/cold-email/SKILL.md` | Marketing workflows from v2.4.0 for reproducing earlier campaigns |
+| `marketing-v241` | `tools/clis/README.md` | Prior command behavior and reference material from v2.4.1, including the earlier SearchApi output format |
 
 ## Discover and inspect
 
@@ -37,8 +38,11 @@ python3 scripts/library.py run --approved source-a scripts/skill-dashboard.py --
 python3 scripts/library.py run --approved source-b scripts/serp_overlap.py results.json
 python3 scripts/library.py run --approved source-c scripts/crm_dashboard.py --pipeline
 python3 scripts/library.py run --approved source-d tools/clis/tapline.js credits --dry-run
+python3 scripts/library.py run --approved source-d tools/clis/google-search-console.js search devices --site-url https://example.org/ --filter-dimension country --filter-operator equals --filter-expression usa --dry-run
 python3 scripts/library.py run --approved seo-v2 extensions/profound/scripts/profound_api.py --help
 ```
+
+The Search Console example previews the request without a token. Remove `--dry-run` only for an approved live query. The current Meta Ads client defaults to `v26.0` and accepts a supported version via `META_API_VERSION`. Preview campaign changes and check the account, status and ad set budget sharing before execution. Use the archived versions for reproducing past work. Their platform API versions may have expired.
 
 The launcher runs a fresh copy of the selected tree. It preserves stdin, stdout, exit status, the caller's directory and environment. Use absolute paths for projects and saved output. Add `--source-cwd` before SOURCE only for tools expecting the original repository root. Temporary root changes disappear at exit. Set an explicit project root for registries and dashboards. The web dashboard entry is `source-c scripts/webapp/app.py` and uses the user's home directory for its CRM. Inspect and authorize that data access first.
 
@@ -50,4 +54,4 @@ The launcher uses standard Python. Use Python 3.12 for the optional environments
 
 Node.js, Bash, PowerShell, browser binaries, system libraries, credentials and host-specific services depend on the selected tool. There is no automatic browser download, account configuration or live provider check. A successful archive verification establishes file identity, not live service availability. The original archives remain in `assets/` with exact source modes and link targets.
 
-Use `python3 scripts/library.py verify --dependencies` after managed setup to check all archives, dependency consistency and installed versions offline. Setup rechecks existing environments and repairs outdated Soup Sieve installations. Managed launches reject Soup Sieve below 4.0 and ignore inherited `PYTHONPATH` and `PYTHONHOME` so another environment cannot replace the checked packages. Setup and verification warn about Pillow versions predating 13.1.0. Avoid ImageMath division or modulo with untrusted images. Archive verification alone works without the optional environments.
+Use `python3 scripts/library.py verify --dependencies` after managed setup to check all archives, dependency consistency and installed versions offline. Setup checks existing environments for newer compatible releases of Pillow and Soup Sieve. Managed launches reject Soup Sieve below 4.0 and ignore inherited `PYTHONPATH` and `PYTHONHOME` so another environment cannot replace the checked packages. Setup and verification warn about Pillow versions predating 13.1.0. Avoid ImageMath division or modulo with untrusted images. Archive verification alone works without the optional environments.

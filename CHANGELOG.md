@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 2.4.2 — 2026-12-30
+
+- Refresh A and D and verify B and C at their existing pins. Keep all 244 skill names, 19 aliases and 25 agent briefs. Include the v2.4.1 marketing library as `marketing-v241` alongside the three existing compatibility archives.
+- Update lead routing, retention math, attribution testing, consent configuration, cold-email replies, prospecting, product schema and sitemap error reporting.
+- Add Search Console device reports, filters and tokenless previews. Refresh Meta Ads versioning, audience sizes and budget sharing. Improve Paddle price validation, Semrush exit codes and SearchApi image filtering.
+- Check for newer compatible Pillow and Soup Sieve releases when refreshing existing managed environments. Keep the Pillow advisory visible while compatible fixes are unavailable.
+
 ## 2.4.1 — 2026-12-24
 
 - Refresh A, B and D and verify C at its previous commit. Package all 2,635 tracked entries, 244 skills, 19 existing aliases within those skills and 25 agent briefs.

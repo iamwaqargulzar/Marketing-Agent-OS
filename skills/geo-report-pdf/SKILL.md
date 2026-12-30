@@ -3,7 +3,7 @@ name: geo-report-pdf
 description: "Generate a professional PDF report from a GEO audit using pandoc + Chrome headless. Converts GEO-AUDIT-REPORT.md into a styled, client-ready PDF with a cover page, color-coded score tables, severity-tagged findings, and a 90-day roadmap."
 license: MIT
 metadata:
-  version: "2.4.1"
+  version: "2.4.2"
   domain: "seo-geo"
   provenance: "source-c"
 ---

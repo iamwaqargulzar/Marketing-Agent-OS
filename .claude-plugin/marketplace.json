@@ -4,14 +4,14 @@
     "name": "Marketing Agent OS contributors"
   },
   "metadata": {
-    "version": "2.4.1"
+    "version": "2.4.2"
   },
   "plugins": [
     {
       "name": "marketing-agent-os",
       "source": "./",
       "description": "All-in-one marketing Agent Skills package",
-      "version": "2.4.1"
+      "version": "2.4.2"
     }
   ]
 }

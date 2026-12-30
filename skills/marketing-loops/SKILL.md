@@ -3,7 +3,7 @@ name: marketing-loops
 description: "When the user wants a recurring marketing job an AI agent runs on a cadence or trigger, or asks what a weekly or daily automated check should do, remember, and when it should stop: SEO and ads checks, churn watches, outbound triage. For one-off ideas, see marketing-ideas. For the test loop, see ab-testing."
 license: MIT AND Apache-2.0
 metadata:
-  version: "2.4.1"
+  version: "2.4.2"
   domain: "marketing"
   provenance: "source-d"
 ---

@@ -3,7 +3,7 @@ name: analytics
 description: "When the user wants to set up or audit analytics, or asks whether a metric or number is calculated right, what to track, or how to name events: tracking plans, GA4, GTM, Mixpanel, PostHog, UTMs. Rate metrics divide matching closed windows, never full-period spend by partial-period results. For conversions in ad platforms, see conversion-tracking. For attribution or platforms that over-claim, see attribution. For tests, see ab-testing."
 license: MIT AND Apache-2.0
 metadata:
-  version: "2.4.1"
+  version: "2.4.2"
   domain: "paid-measurement"
   provenance: "source-d"
 ---
@@ -338,8 +338,8 @@ Include source, cohort dates, follow-up window, visitors, buyers, conversion rat
 - User deletion capabilities
 
 ### Implementation
-- Use consent mode (wait for consent)
-- IP anonymization
+- Use Consent Mode with all four signals (`ad_storage`, `ad_user_data`, `ad_personalization`, `analytics_storage`), and require consent on non-Google tags, which GTM otherwise fires even when consent is denied. See [references/gtm-implementation.md](references/gtm-implementation.md#consent-management)
+- IP anonymization in tools that store IP addresses (not needed in GA4, which doesn't log or store them)
 - Only collect what you need
 - Integrate with consent management platform
 

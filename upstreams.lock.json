@@ -1,9 +1,9 @@
 {
-  "audited_on": "2026-12-24",
+  "audited_on": "2026-12-30",
   "schema_version": 1,
   "sources": {
     "source-a": {
-      "commit": "092fdd692d215942386ba29ac2660473a4506855",
+      "commit": "a36f7f577217242a13006a0bb39992746e65274f",
       "file_count": 961,
       "file_modes": {
         ".githooks/pre-commit": "100755",
@@ -34,7 +34,7 @@
       "license": "Apache-2.0",
       "path": "upstreams/source-a",
       "repository": "aaron-he-zhu/aaron-marketing-skills",
-      "tree_sha256": "ab2dacfb531f37f4245a5af00fe38e4c6b04106fef1b54f679501d1d416f53ce",
+      "tree_sha256": "3ace83a043897b7ac2b37595ddadf132e7ed5593e602290a6da395412e7451ef",
       "url": "https://github.com/aaron-he-zhu/aaron-marketing-skills.git"
     },
     "source-b": {
@@ -102,8 +102,8 @@
       "url": "https://github.com/zubair-trabzada/geo-seo-claude.git"
     },
     "source-d": {
-      "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
-      "file_count": 957,
+      "commit": "47035bbd89c1b472dc54c011189d234d68e9c234",
+      "file_count": 964,
       "file_modes": {
         "skills/conversion-tracking/scripts/check_recipes.py": "100755",
         "tests/run-official-validator-regression.sh": "100755",
@@ -181,7 +181,7 @@
       "license": "MIT",
       "path": "upstreams/source-d",
       "repository": "coreyhaines31/marketingskills",
-      "tree_sha256": "fd809feca46a3f3abfa61f9660fd7812f7c487b969e5e84fa30e1a3bdae9f069",
+      "tree_sha256": "706d06d8012259f7749b024407707a3805bb03eabffe35ba87ded6a728b82cbd",
       "url": "https://github.com/coreyhaines31/marketingskills.git"
     }
   }

@@ -3,7 +3,7 @@ name: seo-local
 description: "Audit local SEO, including Google Business Profile, NAP consistency, citations, reviews, local schema, location pages, and multi-location structure. Use when the user asks about local SEO, a local business, the map pack, or a GBP profile; use seo-maps for geo-grid rank tracking."
 license: MIT
 metadata:
-  version: "2.4.1"
+  version: "2.4.2"
   domain: "seo-geo"
   provenance: "source-b"
 ---

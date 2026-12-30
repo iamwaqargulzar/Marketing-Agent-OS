@@ -3,7 +3,7 @@ name: conversion-tracking
 description: "When the user wants to set up, audit, or fix conversion tracking to Google Ads, Meta, GA4, LinkedIn, and TikTok, or asks why conversions are missing or doubled: GTM, pixels, CAPI, Enhanced Conversions, offline imports. Fire on confirmed success, not the submit click; verify a test conversion arrives; diagnose before changing; offer free paths and disclose partner tools. For tracking plans, see analytics. For attribution, see attribution. For bidding, see ads."
 license: MIT AND Apache-2.0
 metadata:
-  version: "2.4.1"
+  version: "2.4.2"
   domain: "paid-measurement"
   provenance: "source-d"
 ---

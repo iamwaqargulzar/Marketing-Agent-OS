@@ -3,7 +3,7 @@ name: seo-cluster
 description: "Cluster keywords by SERP overlap and design hub-and-spoke content architecture with internal links. Use for planning; `/seo cluster execute` then writes the posts with a blog-write skill when it is installed, or content briefs when it is not."
 license: MIT
 metadata:
-  version: "2.4.1"
+  version: "2.4.2"
   domain: "seo-geo"
   provenance: "source-b"
 ---

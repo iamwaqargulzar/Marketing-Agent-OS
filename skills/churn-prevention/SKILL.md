@@ -3,7 +3,7 @@ name: churn-prevention
 description: "When the user wants to reduce churn, or asks why customers cancel, whether to offer a discount or pause: cancellation flows, exit surveys, save offers, dunning and failed-payment recovery. For win-back emails, see emails. For in-app upgrade screens, see paywalls."
 license: MIT AND Apache-2.0
 metadata:
-  version: "2.4.1"
+  version: "2.4.2"
   domain: "lifecycle"
   provenance: "source-d"
 ---
@@ -352,13 +352,17 @@ For the complete dunning playbook with provider-specific setup, see [references/
 
 | Metric | Formula | Target |
 |--------|---------|--------|
-| Monthly churn rate | Churned customers / Start-of-month customers | <5% B2C, <2% B2B |
-| Revenue churn (net) | (Lost MRR - Expansion MRR) / Start MRR | Negative (net expansion) |
+| Monthly churn rate | Start-of-month customers who left / Start-of-month customers | <5% B2C, <2% B2B |
+| Revenue churn (net) | (Churned MRR + Contraction MRR - Expansion MRR) / Start MRR | Negative (net expansion) |
+| Gross revenue retention (GRR) | (Start MRR - Churned MRR - Contraction MRR) / Start MRR | Your own trend, by segment |
+| Net revenue retention (NRR) | 1 - Revenue churn (net) | Over 100% (net expansion) |
 | Cancel flow save rate | Saved / Total cancel sessions | 25-35% |
 | Offer acceptance rate | Accepted offers / Shown offers | 15-25% |
 | Pause reactivation rate | Reactivated / Total paused | 60-80% |
 | Dunning recovery rate | Recovered / Total failed payments | 50-60% |
 | Time to cancel | Days from first churn signal to cancel | Track trend |
+
+Leave customers who joined during the period out of every churn and retention rate, and don't multiply monthly churn by 12 to get an annual figure. A save rate counts accepted offers, not customers kept because of them. For worked examples, annual contracts, why billing tools disagree, and measuring a save flow against a control group, see [references/retention-math.md](references/retention-math.md).
 
 ### Cohort Analysis
 

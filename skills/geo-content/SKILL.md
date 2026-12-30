@@ -3,7 +3,7 @@ name: geo-content
 description: "Content quality and E-E-A-T assessment for AI citability — evaluate experience, expertise, authoritativeness, trustworthiness, and content structure"
 license: MIT
 metadata:
-  version: "2.4.1"
+  version: "2.4.2"
   domain: "seo-geo"
   provenance: "source-c"
 ---

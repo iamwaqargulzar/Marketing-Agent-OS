@@ -126,10 +126,14 @@ def setup(source: str, record: dict, root: Path) -> None:
     try:
         if not reuse:
             venv.EnvBuilder(with_pip=True).create(target)
-        python = str(python_bin(target))
+        pip = [str(python_bin(target)), "-I", "-m", "pip", "install"]
         # Reconcile reused environments too. A ready marker can outlive a downgrade.
-        subprocess.run([python, "-I", "-m", "pip", "install", "-r", str(requirements),
-                        "soupsieve>=4.0"], cwd=root, check=True)
+        subprocess.run([*pip, "-r", str(requirements), "soupsieve>=4.0"], cwd=root, check=True)
+        if reuse and source in MANAGED:
+            # A previously installed Pillow can satisfy the range but miss a
+            # security update. Preserve each source's bounds and other pins.
+            subprocess.run([*pip, "--upgrade", "--constraint", str(requirements),
+                            "Pillow", "soupsieve>=4.0"], cwd=root, check=True)
         check_environment(source, target)
         (target / ".ready").touch()
     except BaseException:

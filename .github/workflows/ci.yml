@@ -69,6 +69,6 @@ jobs:
           test -f .agents/skills/conversion-tracking/references/verification.md
           test -f .claude/skills/link-building/references/earned-link-plan.md
           test -f .pi/skills/conversion-tracking/references/delivery-options.md
-          for source in source-a source-b source-c source-d seo-v2 marketing-v2 marketing-v240; do
+          for source in source-a source-b source-c source-d seo-v2 marketing-v2 marketing-v240 marketing-v241; do
             cmp "$GITHUB_WORKSPACE/skills/marketing-os/assets/$source.tar.bz2" ".agents/skills/marketing-os/assets/$source.tar.bz2"
           done
